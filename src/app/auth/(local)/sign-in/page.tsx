@@ -18,11 +18,11 @@ const LoginPage = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      const formData = {
+      const bodyData = {
         email,
         password,
       };
-      console.log("Form submitted:", formData);
+      console.log("Form submitted:", bodyData);
       toast.success("Login successful");
     } catch (error) {
       toast.error("Login failed");

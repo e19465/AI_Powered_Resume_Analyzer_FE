@@ -19,12 +19,12 @@ const SignUpPage = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      const formData = {
+      const bodyData = {
         email,
         password,
-        confirmPassword,
+        re_password: confirmPassword,
       };
-      console.log("Form submitted:", formData);
+      console.log("Form submitted:", bodyData);
       toast.success("Sign up successful");
     } catch (error) {
       toast.error("Sign up failed");
