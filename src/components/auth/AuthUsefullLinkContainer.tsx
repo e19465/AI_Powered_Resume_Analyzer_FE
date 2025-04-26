@@ -71,9 +71,9 @@ const AuthUsefullLinkContainer = ({
       {/* Verify email link */}
       {showVerifyEmailLink && (
         <AuthUsefullLink
-          href="/auth/verify-email"
+          href="/auth/activate-account"
           text="Confirm"
-          question="Already received the verification email?"
+          question="Already received the activation email?"
         />
       )}
     </div>
