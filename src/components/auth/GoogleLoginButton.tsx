@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const GoogleLoginButton = () => {
   return (
-    <>
+    <div className="w-full mt-4">
       <button className="btn btn-outline w-full hover:bg-base-200 border-base-300 shadow-primary shadow-sm transition-all duration-300 flex items-center justify-center gap-3 py-4">
         <span className="w-6 h-6 relative">
           <Image
@@ -21,7 +21,7 @@ const GoogleLoginButton = () => {
         <span className="text-sm text-base-content/70">or</span>
         <div className="h-[1px] flex-1 bg-primary/40"></div>
       </div>
-    </>
+    </div>
   );
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import AuthUsefullLinkContainer from "@/components/auth/AuthUsefullLinkContainer";
 import AuthPasswordField from "@/components/auth/AuthPasswordField";
 import AuthEmailField from "@/components/auth/AuthEmailField";
