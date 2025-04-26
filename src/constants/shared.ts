@@ -3,7 +3,7 @@ export const LocalStorageKeys = {
 };
 
 export const AppSettings = {
-  DEFAULT_THEME: "dark",
+  DEFAULT_THEME: "nord",
 };
 
 // Theme set from daisyui

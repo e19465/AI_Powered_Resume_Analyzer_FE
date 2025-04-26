@@ -1,4 +1,6 @@
 import { ReactNode } from "react";
+import AuthFormTitle from "./AuthComponentTitle";
+import GoogleLoginButton from "./GoogleLoginButton";
 ///////////////////////////////////////////////////////////////
 
 interface AuthLayoutProps {
@@ -6,25 +8,29 @@ interface AuthLayoutProps {
   imageUrl: string;
 }
 
+///////////////////////////////////////////////////////////////
+
 const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-base-100">
-      <div className="w-full max-w-6xl mx-auto px-4">
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 p-4 rounded-md shadow-lg border border-primary">
+    <div className="min-h-screen w-full flex items-center justify-center bg-base-300">
+      <div className="w-full max-w-5xl mx-auto px-4">
+        <div className="h-auto flex flex-col md:flex-row items-stretch justify-center gap-0 p-4 rounded-md border border-base-200 shadow-lg shadow-primary bg-base-100/50 backdrop-blur-sm">
           {/* Image Container - Hidden on small and medium screens */}
-          <div className="hidden lg:block w-full lg:w-1/2">
-            <div className="relative aspect-square overflow-hidden flex items-center justify-center rounded-md shadow-md bg-gray-200">
+          <div className="hidden md:block w-full md:w-1/2">
+            <div className="h-full relative w-full overflow-hidden flex flex-col items-center justify-center rounded-l-md shadow-md bg-gradient-to-r from-primary to-primary/50">
               <img
                 src={imageUrl}
                 alt="Auth illustration"
                 className="w-[80%] h-[80%] object-cover rounded-lg"
               />
+              <AuthFormTitle />
             </div>
           </div>
 
           {/* Form Container */}
-          <div className="w-full lg:w-1/2">
-            <div className="bg-base-100 p-8 rounded-lg shadow-lg">
+          <div className="w-full min-h-[500px] h-auto md:w-1/2">
+            <div className="h-full rounded-r-md bg-base-100/80 flex flex-col items-center justify-center px-4 pb-4">
+              <GoogleLoginButton />
               {children}
             </div>
           </div>
