@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
 ///////////////////////////////////////////////////////////////
 
-const LoginForm = () => {
+const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -77,4 +77,4 @@ const LoginForm = () => {
   );
 };
 
-export default LoginForm;
+export default LoginPage;
