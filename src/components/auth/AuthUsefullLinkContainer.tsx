@@ -1,5 +1,6 @@
 import React from "react";
 import AuthUsefullLink from "./AuthUsefullLink";
+import { AuthPageUrls } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 type AuthUsefullLinkContainerProps = {
@@ -26,7 +27,7 @@ const AuthUsefullLinkContainer = ({
       {/* Sign in link */}
       {showSignInLink && (
         <AuthUsefullLink
-          href="/auth/sign-in"
+          href={AuthPageUrls.signIn}
           text="Sign in"
           question="Already have an account?"
         />
@@ -35,7 +36,7 @@ const AuthUsefullLinkContainer = ({
       {/* Sign up link */}
       {showSignUpLink && (
         <AuthUsefullLink
-          href="/auth/sign-up"
+          href={AuthPageUrls.signUp}
           text="Sign up"
           question="Don't have an account?"
         />
@@ -44,7 +45,7 @@ const AuthUsefullLinkContainer = ({
       {/* Forgot password link */}
       {showForgotPasswordLink && (
         <AuthUsefullLink
-          href="/auth/forgot-password"
+          href={AuthPageUrls.forgotPassword}
           text="Reset"
           question="Forgot your password?"
         />
@@ -53,7 +54,7 @@ const AuthUsefullLinkContainer = ({
       {/* Send activation email link */}
       {showSendActivationEmailLink && (
         <AuthUsefullLink
-          href="/auth/send-activation-email"
+          href={AuthPageUrls.sendActivationEmail}
           text="Resend"
           question="Didn't receive the activation email?"
         />
@@ -62,7 +63,7 @@ const AuthUsefullLinkContainer = ({
       {/* Reset password link */}
       {showResetPasswordLink && (
         <AuthUsefullLink
-          href="/auth/reset-password"
+          href={AuthPageUrls.resetPassword}
           text="Reset"
           question="Forgot your password?"
         />
@@ -71,7 +72,7 @@ const AuthUsefullLinkContainer = ({
       {/* Verify email link */}
       {showVerifyEmailLink && (
         <AuthUsefullLink
-          href="/auth/activate-account"
+          href={AuthPageUrls.activateAccount}
           text="Confirm"
           question="Already received the activation email?"
         />
