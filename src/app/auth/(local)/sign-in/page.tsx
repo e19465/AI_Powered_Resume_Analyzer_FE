@@ -71,7 +71,7 @@ const LoginPage = () => {
       <AuthUsefullLinkContainer
         showSignUpLink={true}
         showForgotPasswordLink={true}
-        showSendVerificationEmailLink={true}
+        showSendActivationEmailLink={true}
       />
     </AuthFormContainer>
   );

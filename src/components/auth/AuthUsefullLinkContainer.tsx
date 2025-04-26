@@ -6,7 +6,7 @@ type AuthUsefullLinkContainerProps = {
   showSignInLink?: boolean;
   showSignUpLink?: boolean;
   showForgotPasswordLink?: boolean;
-  showSendVerificationEmailLink?: boolean;
+  showSendActivationEmailLink?: boolean;
   showResetPasswordLink?: boolean;
   showVerifyEmailLink?: boolean;
 };
@@ -17,7 +17,7 @@ const AuthUsefullLinkContainer = ({
   showSignInLink = false,
   showSignUpLink = false,
   showForgotPasswordLink = false,
-  showSendVerificationEmailLink = false,
+  showSendActivationEmailLink = false,
   showResetPasswordLink = false,
   showVerifyEmailLink = false,
 }: AuthUsefullLinkContainerProps) => {
@@ -50,12 +50,12 @@ const AuthUsefullLinkContainer = ({
         />
       )}
 
-      {/* Send verification email link */}
-      {showSendVerificationEmailLink && (
+      {/* Send activation email link */}
+      {showSendActivationEmailLink && (
         <AuthUsefullLink
-          href="/auth/send-verification-email"
+          href="/auth/send-activation-email"
           text="Resend"
-          question="Didn't receive the verification email?"
+          question="Didn't receive the activation email?"
         />
       )}
 
@@ -72,8 +72,8 @@ const AuthUsefullLinkContainer = ({
       {showVerifyEmailLink && (
         <AuthUsefullLink
           href="/auth/verify-email"
-          text="Verify"
-          question="Didn't verify your email yet?"
+          text="Confirm"
+          question="Already received the verification email?"
         />
       )}
     </div>
