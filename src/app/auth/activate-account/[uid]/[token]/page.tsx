@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { use } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { AuthPageUrls } from "@/constants/pageUrls";
 import { CheckCircle, XCircle, Loader2, Sparkles } from "lucide-react";
@@ -17,6 +16,7 @@ interface ActivateAccountPageProps {
 
 const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
   const resolvedParams = use(params);
+  const { uid, token } = resolvedParams;
   const [loading, setLoading] = useState(true);
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [activationStatus, setActivationStatus] = useState<
@@ -24,11 +24,17 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
   >(null);
 
   const titles = [
-    "Activating account",
+    "Initializing account activation",
+    "Verifying credentials",
+    "Securing your account",
+    "Processing activation",
+    "Almost complete",
+    "Wait for a moment",
     "Almost done",
     "Hold on tight",
     "Just one more step",
     "Please wait",
+    "Finalizing setup",
     "Processing",
   ];
 
@@ -50,14 +56,15 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
   useEffect(() => {
     const activateAccount = async () => {
       try {
-        const { uid, token } = resolvedParams;
         if (!uid || !token) {
           setActivationStatus("error");
           setLoading(false);
           return;
         }
-        // throw new Error("Activation failed");
-        await new Promise((resolve) => setTimeout(resolve, 20000));
+        // await new Promise((resolve) => setTimeout(resolve, 20000));
+
+        // TODO: Call the API to activate the account
+
         setActivationStatus("success");
       } catch (error) {
         console.error("Activation error:", error);
@@ -70,10 +77,11 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
     activateAccount();
   }, [resolvedParams]);
 
+  // For the loading animation
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
-    }, 2000);
+    }, 2500);
 
     return () => clearInterval(interval);
   }, []);
@@ -172,7 +180,7 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="text-sm text-gray-500 mb-8 tracking-wider uppercase font-medium"
           >
-            Activation in progress...
+            Account Activation Process
           </motion.p>
         )}
 
@@ -278,18 +286,17 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
                   transition={{ delay: 0.2 }}
                   className="text-green-600 text-2xl font-bold"
                 >
-                  Account activated successfully!
+                  Account Successfully Activated
                 </motion.p>
-
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
                   className="text-gray-600 text-sm"
                 >
-                  You may sign in now
+                  Your account has been successfully verified and is now ready
+                  for use
                 </motion.p>
-
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -299,7 +306,7 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
                     href={AuthPageUrls.signIn}
                     className="inline-flex items-center px-6 py-3 bg-indigo-800 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200 font-medium"
                   >
-                    Go to Sign In
+                    Proceed to Sign In
                   </ProgressLink>
                 </motion.div>
               </motion.div>
@@ -328,15 +335,16 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
                   transition={{ delay: 0.2 }}
                   className="text-red-600 text-2xl font-bold"
                 >
-                  Activation failed
+                  Activation Failed
                 </motion.p>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="text-gray-600"
+                  className="text-gray-600 max-w-md"
                 >
-                  Please try again or contact support
+                  We were unable to activate your account. This may be due to an
+                  expired or invalid activation link.
                 </motion.p>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -347,7 +355,7 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
                     href={AuthPageUrls.sendActivationEmail}
                     className="inline-flex items-center px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200 font-medium"
                   >
-                    Resend Activation Email
+                    Request New Activation Link
                   </ProgressLink>
                 </motion.div>
               </motion.div>
