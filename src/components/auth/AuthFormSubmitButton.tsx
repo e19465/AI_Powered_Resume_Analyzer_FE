@@ -1,11 +1,14 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
+///////////////////////////////////////////////////////////////
 
 interface AuthFormSubmitButtonProps {
   text: string;
   loading?: boolean;
   loadingText?: string;
 }
+
+///////////////////////////////////////////////////////////////
 
 const AuthFormSubmitButton = ({
   text,

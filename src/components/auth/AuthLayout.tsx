@@ -8,6 +8,8 @@ interface AuthLayoutProps {
   imageUrl: string;
 }
 
+///////////////////////////////////////////////////////////////
+
 const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-base-300">

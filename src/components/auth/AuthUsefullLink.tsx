@@ -1,11 +1,14 @@
 import React from "react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
+///////////////////////////////////////////////////////////////
 
 type AuthUsefullLinkProps = {
   href: string;
   text: string;
   question: string;
 };
+
+///////////////////////////////////////////////////////////////
 
 const AuthUsefullLink = ({ href, text, question }: AuthUsefullLinkProps) => {
   return (

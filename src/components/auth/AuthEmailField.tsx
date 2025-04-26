@@ -1,4 +1,5 @@
 import { Mail } from "lucide-react";
+///////////////////////////////////////////////////////////////
 
 interface AuthEmailFieldProps {
   value: string;
@@ -7,6 +8,8 @@ interface AuthEmailFieldProps {
   placeholder?: string;
   label?: string;
 }
+
+///////////////////////////////////////////////////////////////
 
 const AuthEmailField = ({
   value,

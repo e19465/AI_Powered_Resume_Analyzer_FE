@@ -1,5 +1,6 @@
 import React from "react";
 import AuthUsefullLink from "./AuthUsefullLink";
+///////////////////////////////////////////////////////////////
 
 type AuthUsefullLinkContainerProps = {
   showSignInLink?: boolean;
@@ -9,6 +10,8 @@ type AuthUsefullLinkContainerProps = {
   showResetPasswordLink?: boolean;
   showVerifyEmailLink?: boolean;
 };
+
+///////////////////////////////////////////////////////////////
 
 const AuthUsefullLinkContainer = ({
   showSignInLink = false,

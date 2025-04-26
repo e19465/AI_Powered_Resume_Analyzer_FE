@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Lock, Eye, EyeOff } from "lucide-react";
+///////////////////////////////////////////////////////////////
 
 interface AuthPasswordFieldProps {
   value: string;
@@ -8,6 +9,8 @@ interface AuthPasswordFieldProps {
   placeholder?: string;
   label?: string;
 }
+
+///////////////////////////////////////////////////////////////
 
 const AuthPasswordField = ({
   value,
