@@ -1,10 +1,10 @@
 export const AuthPageUrls = {
-  signIn: "/sign-in",
-  signUp: "/sign-up",
-  forgotPassword: "/forgot-password",
-  resetPassword: "/reset-password",
-  activateAccount: "/activate-account",
-  sendActivationEmail: "/send-activation-email",
+  signIn: "/auth/sign-in",
+  signUp: "/auth/sign-up",
+  forgotPassword: "/auth/forgot-password",
+  resetPassword: "/auth/reset-password",
+  activateAccount: "/auth/activate-account",
+  sendActivationEmail: "/auth/send-activation-email",
 };
 
 export const CommonPageUrls = {
