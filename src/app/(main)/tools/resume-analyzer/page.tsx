@@ -8,6 +8,7 @@ import AnalyzerResults from "@/components/analyzer/AnalyzerResults";
 import { FileSearch, Loader2, Sparkles } from "lucide-react";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
 import AnimatedContainer from "@/components/animated/AnimatedContainer";
+import { SLOGAN } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 const response = {
@@ -147,10 +148,13 @@ const ResumeAnalyzerPage = () => {
             <motion.h1
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-3xl font-bold mb-8 w-full text-center bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 bg-clip-text text-transparent"
+              className="text-3xl font-bold mb-3 w-full text-center bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 bg-clip-text text-transparent"
             >
-              Resume Analyzer
+              Analyze Your Resume
             </motion.h1>
+            <span className="text-lg font-bold mb-8 w-full text-center bg-gradient-to-r from-purple-600 via-green-600 to-indigo-600 bg-clip-text text-transparent">
+              {SLOGAN}
+            </span>
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
