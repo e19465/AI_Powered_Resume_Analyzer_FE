@@ -8,5 +8,9 @@ export const AuthPageUrls = {
 };
 
 export const CommonPageUrls = {
-  home: "/",
+  Home: "/",
+};
+
+export const DashboardPageUrls = {
+  dashboard: "/dashboard",
 };

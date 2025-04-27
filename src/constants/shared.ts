@@ -8,8 +8,10 @@ export const AppSettings = {
 
 // Theme set from daisyui
 export const THEMES = [
+  "nord",
   "light",
   "dark",
+  "coffee",
   "cupcake",
   "bumblebee",
   "emerald",
@@ -35,9 +37,7 @@ export const THEMES = [
   "acid",
   "lemonade",
   "night",
-  "coffee",
   "winter",
   "dim",
-  "nord",
   "sunset",
 ];

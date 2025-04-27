@@ -3,17 +3,8 @@
 import { Inter } from "next/font/google";
 import AuthLayout from "@/components/auth/AuthLayout";
 import { usePathname } from "next/navigation";
+import { AuthImageLinks } from "@/constants/imageLinks";
 const inter = Inter({ subsets: ["latin"] });
-
-// Dummy image URLs for different auth pages
-const AUTH_IMAGES = {
-  signIn: "/images/login.png",
-  signUp: "/images/register.png",
-  forgotPassword: "/images/forgot_password.webp",
-  resetPassword: "/images/reset_password.webp",
-  activateAccount: "/images/account_activation.webp",
-  sendActivationEmail: "/images/send_activation_email.webp",
-};
 
 export default function LocalAuthLayout({
   children,
@@ -24,18 +15,18 @@ export default function LocalAuthLayout({
 
   // Get the current path to determine which image to use
   const imageUrl = pathname.includes("sign-in")
-    ? AUTH_IMAGES.signIn
+    ? AuthImageLinks.SignIn
     : pathname.includes("sign-up")
-    ? AUTH_IMAGES.signUp
+    ? AuthImageLinks.SignUp
     : pathname.includes("forgot-password")
-    ? AUTH_IMAGES.forgotPassword
+    ? AuthImageLinks.ForgotPassword
     : pathname.includes("reset-password")
-    ? AUTH_IMAGES.resetPassword
+    ? AuthImageLinks.ResetPassword
     : pathname.includes("activate-account")
-    ? AUTH_IMAGES.activateAccount
+    ? AuthImageLinks.ActivateAccount
     : pathname.includes("send-activation-email")
-    ? AUTH_IMAGES.sendActivationEmail
-    : AUTH_IMAGES.signIn; // Default to sign-in image if no match
+    ? AuthImageLinks.SendActivationEmail
+    : AuthImageLinks.SignIn; // Default to sign-in image if no match
 
   return (
     <div className={inter.className}>
