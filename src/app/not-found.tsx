@@ -12,7 +12,7 @@ import {
   Octagon,
 } from "lucide-react";
 import { ProgressLink } from "@/components/nprogress/NProgressHandler";
-import { CommonPageUrls } from "@/constants/pageUrls";
+import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 const NotFound404Page = () => {
@@ -195,7 +195,7 @@ const NotFound404Page = () => {
               className="mt-8"
             >
               <ProgressLink
-                href={CommonPageUrls.home}
+                href={COMMON_PAGE_URLS.HOME}
                 className="btn btn-primary btn-lg gap-2 bg-gradient-to-r from-primary to-primary-focus hover:from-primary-focus hover:to-primary text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Home className="w-5 h-5" />
