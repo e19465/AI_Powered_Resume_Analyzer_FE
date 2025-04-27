@@ -8,9 +8,9 @@ interface LayoutProps {
 
 export default function LandingLayout({ children }: LayoutProps) {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
-      <section className="pt-16 h-auto">{children}</section>
+      <section className="pt-16 h-auto flex-grow">{children}</section>
       <Footer />
     </div>
   );
