@@ -70,7 +70,7 @@ const HeroSection = () => {
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <ProgressLink
                 href={AUTH_PAGE_URLS.SIGN_UP}
-                className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-base-200 hover:border-base-200 rounded-lg px-6"
+                className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-primary hover:border-base-200 rounded-lg px-6"
               >
                 <motion.div
                   whileHover={{ scale: 1.05 }}
