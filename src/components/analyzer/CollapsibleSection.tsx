@@ -3,12 +3,14 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
+///////////////////////////////////////////////////////////////
 
 interface CollapsibleSectionProps {
   title: string;
   children: React.ReactNode;
   isOpen?: boolean;
 }
+///////////////////////////////////////////////////////////////
 
 const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
   title,

@@ -1,11 +1,14 @@
-import React from "react";
+"use client";
+
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
+///////////////////////////////////////////////////////////////
 
 interface FileListItemProps {
   file: File;
   onRemove: () => void;
 }
+///////////////////////////////////////////////////////////////
 
 const FileListItem: React.FC<FileListItemProps> = ({ file, onRemove }) => {
   return (

@@ -4,6 +4,7 @@ import React, { useCallback } from "react";
 import { motion } from "framer-motion";
 import { Upload } from "lucide-react";
 import FileListItem from "./FileListItem";
+///////////////////////////////////////////////////////////////
 
 const ACCEPTED_FILE_TYPES = {
   "application/pdf": [".pdf"],
@@ -18,6 +19,7 @@ interface UploadAreaProps {
   onFilesChange: (files: File[]) => void;
 }
 
+///////////////////////////////////////////////////////////////
 const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
   const handleFileChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {

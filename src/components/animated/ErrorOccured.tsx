@@ -11,6 +11,7 @@ interface ErrorOccuredProps {
   linkText: string;
   linkHref: string;
 }
+///////////////////////////////////////////////////////////////
 
 const ErrorOccured = ({
   title,

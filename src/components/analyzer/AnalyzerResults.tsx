@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import ResultCard from "./ResultCard";
+///////////////////////////////////////////////////////////////
 
 interface AnalysisResult {
   resume_id: number;
@@ -12,6 +13,7 @@ interface AnalysisResult {
   strengths: string[];
   improvements: string[];
 }
+///////////////////////////////////////////////////////////////
 
 const AnalyzerResults = ({
   results,

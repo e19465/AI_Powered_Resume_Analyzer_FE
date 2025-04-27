@@ -8,6 +8,7 @@ import AnalyzerResults from "@/components/analyzer/AnalyzerResults";
 import { FileSearch, Loader2, Sparkles } from "lucide-react";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
 import AnimatedContainer from "@/components/animated/AnimatedContainer";
+///////////////////////////////////////////////////////////////
 
 const response = {
   success: true,

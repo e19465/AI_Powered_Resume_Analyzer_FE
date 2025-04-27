@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
 import { motion } from "framer-motion";
+///////////////////////////////////////////////////////////////
 
 interface ScoreBarProps {
   score: number;
 }
+///////////////////////////////////////////////////////////////
 
 const getScoreColor = (score: number): string => {
   if (score <= 2) return "bg-error";
@@ -14,6 +15,8 @@ const getScoreColor = (score: number): string => {
   if (score <= 9) return "bg-success";
   return "bg-info";
 };
+
+///////////////////////////////////////////////////////////////
 
 const ScoreBar: React.FC<ScoreBarProps> = ({ score }) => {
   const percentage = (score / 10) * 100;

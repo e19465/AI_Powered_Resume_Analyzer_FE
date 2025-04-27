@@ -1,10 +1,13 @@
-import React from "react";
+"use client";
+
 import { motion } from "framer-motion";
+///////////////////////////////////////////////////////////////
 
 interface JobDescriptionTextareaProps {
   value: string;
   onChange: (value: string) => void;
 }
+///////////////////////////////////////////////////////////////
 
 const JobDescriptionTextarea: React.FC<JobDescriptionTextareaProps> = ({
   value,

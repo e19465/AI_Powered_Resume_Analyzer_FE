@@ -10,6 +10,7 @@ interface LoadingAnimatedProps {
   titles: string[];
   heading: string;
 }
+///////////////////////////////////////////////////////////////
 
 const LoadingAnimated = ({ titles, heading }: LoadingAnimatedProps) => {
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);

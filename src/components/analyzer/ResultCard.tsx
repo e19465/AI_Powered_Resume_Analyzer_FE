@@ -6,6 +6,7 @@ import { ExternalLink, Trophy } from "lucide-react";
 import ScoreBar from "./ScoreBar";
 import CollapsibleSection from "./CollapsibleSection";
 import ResultsUl from "./ResultsUl";
+///////////////////////////////////////////////////////////////
 
 interface AnalysisResult {
   resume_id: number;
@@ -20,6 +21,7 @@ interface ResultCardProps {
   result: AnalysisResult;
   isBestMatch: boolean;
 }
+///////////////////////////////////////////////////////////////
 
 const ResultCard: React.FC<ResultCardProps> = ({ result, isBestMatch }) => {
   return (
