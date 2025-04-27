@@ -11,11 +11,14 @@ import {
   Hexagon,
 } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
+import { AUTH_PAGE_URLS, TOOL_PAGE_URLS } from "@/constants/pageUrls";
 import { SLOGAN } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 const HeroSection = () => {
+  //TODO: implement actual authentication
+  const isSignedIn = true;
+
   return (
     <section className="w-full min-h-[60vh] flex items-center justify-center px-4 py-8 md:py-16 bg-base-300 relative overflow-hidden">
       <BackgroundShapes />
@@ -69,7 +72,11 @@ const HeroSection = () => {
             {/* CTA Button */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <ProgressLink
-                href={AUTH_PAGE_URLS.SIGN_UP}
+                href={
+                  isSignedIn
+                    ? TOOL_PAGE_URLS.RESUME_ANALYZER
+                    : AUTH_PAGE_URLS.SIGN_UP
+                }
                 className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-primary hover:border-base-200 rounded-lg px-6"
               >
                 <motion.div
