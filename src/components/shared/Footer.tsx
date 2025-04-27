@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import { SharedImageLinks } from "@/constants/imageLinks";
 import Image from "next/image";
-import { SocialMediaLinks } from "@/constants/shared";
+import { SLOGAN, SocialMediaLinks } from "@/constants/shared";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -28,9 +28,7 @@ const Footer = () => {
                 className="h-12 w-auto rounded-md"
               />
               <h2 className="text-xl font-bold">Resume Analyzer</h2>
-              <h6 className="text-sm text-gray-500 uppercase">
-                hire smarter | apply better
-              </h6>
+              <h6 className="text-sm text-gray-500 uppercase">{SLOGAN}</h6>
             </motion.div>
           </div>
 

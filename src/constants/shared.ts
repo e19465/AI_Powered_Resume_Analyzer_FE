@@ -46,3 +46,5 @@ export const SocialMediaLinks = {
   Github: "https://github.com/e19465",
   Linkedin: "https://www.linkedin.com/in/sasindu-dilshan/",
 };
+
+export const SLOGAN = "HIRE SMARTER | APPLY BETTER";

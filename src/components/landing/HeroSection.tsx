@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import { AuthPageUrls } from "@/constants/pageUrls";
+import { SLOGAN } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 const HeroSection = () => {
@@ -48,6 +49,12 @@ const HeroSection = () => {
                 AI-Powered Resume Analysis
               </h1>
               <div className="divider divider-primary w-24 mx-auto md:mx-0"></div>
+            </div>
+
+            <div className="flex flex-col items-start gap-2">
+              <h3 className="text-xl md:text-2xl font-bold tracking-wide bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                {SLOGAN}
+              </h3>
             </div>
 
             <div className="prose prose-lg">
