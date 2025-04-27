@@ -22,6 +22,7 @@ import MobileMenu from "./MobileMenu";
 import Modal from "./Modal";
 import { useState } from "react";
 import ThemeChange from "./ThemeChange";
+import { usePathname } from "next/navigation";
 ///////////////////////////////////////////////////////////////
 
 // Signed in links
@@ -60,6 +61,8 @@ const notSignedInLinks = [
 const Navbar = () => {
   const isSignedIn = true; // Dummy authentication state
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const pathname = usePathname();
+  const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;
 
   return (
     <nav className="navbar w-full h-auto bg-base-100 shadow-lg fixed top-0 left-0 right-0 z-50">
@@ -125,16 +128,24 @@ const Navbar = () => {
               <ThemeChange />
 
               {/* Signed in links */}
-              {signedInLinks.map(({ name, path, icon }) => (
-                <ProgressLink
-                  key={path}
-                  href={path}
-                  className="flex items-center gap-2 text-base-content hover:scale-105 transition-transform duration-200"
-                >
-                  {icon}
-                  <span>{name}</span>
-                </ProgressLink>
-              ))}
+              {signedInLinks
+                .filter(
+                  (link) =>
+                    !(
+                      isInDashboard &&
+                      link.path === DASHBOARD_PAGE_URLS.DASHBOARD
+                    )
+                )
+                .map(({ name, path, icon }) => (
+                  <ProgressLink
+                    key={path}
+                    href={path}
+                    className="flex items-center gap-2 text-base-content hover:scale-105 transition-transform duration-200"
+                  >
+                    {icon}
+                    <span>{name}</span>
+                  </ProgressLink>
+                ))}
 
               {/* Logout Button */}
               <button
