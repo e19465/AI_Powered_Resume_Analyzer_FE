@@ -50,8 +50,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         </div>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-y-auto flex flex-col min-h-[calc(100vh-8rem)]">
-          <div className="flex-1 min-h-full">{children}</div>
+        <main className="flex-1 overflow-y-auto flex flex-col min-h-full overflow-x-hidden">
+          <div className="w-full h-auto">{children}</div>
           <Footer />
         </main>
       </div>

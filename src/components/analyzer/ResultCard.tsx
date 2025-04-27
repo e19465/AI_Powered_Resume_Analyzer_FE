@@ -40,14 +40,14 @@ const ResultCard: React.FC<ResultCardProps> = ({ result, isBestMatch }) => {
                 href={result.file_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-primary transition-colors"
+                className="flex items-center gap-2 hover:text-primary transition-colors text-sm"
               >
                 {result.original_filename}
                 <ExternalLink className="w-4 h-4" />
               </a>
             </h3>
             {isBestMatch && (
-              <div className="flex items-center gap-1 bg-primary/10 text-primary px-3 py-1 rounded-full">
+              <div className="flex items-center justify-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full min-w-[130px]">
                 <Trophy className="w-4 h-4" />
                 <span className="text-sm font-medium">Best Match</span>
               </div>

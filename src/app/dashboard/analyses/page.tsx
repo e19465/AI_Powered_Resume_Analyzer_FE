@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import AnalysisDashboardCard from "@/components/dashboard/AnalysisDashboardCard";
+import AnalysisDashboardCard from "@/components/dashboard/analysis/AnalysisDashboardCard";
 import { motion } from "framer-motion";
 ///////////////////////////////////////////////////////////////
 
