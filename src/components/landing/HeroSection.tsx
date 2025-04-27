@@ -26,13 +26,13 @@ const HeroSection = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="w-full md:w-1/2 max-w-lg mx-auto"
+            className="w-full md:w-1/2 max-w-lg mx-auto md:ml-auto md:mr-0"
           >
             <div className="relative">
               <img
                 src={SHARED_IMAGE_LINKS.HERO}
                 alt="Business Illustration"
-                className="w-full h-auto max-h-[400px] object-contain"
+                className="w-full h-auto max-h-[500px] object-contain"
               />
             </div>
           </motion.div>
