@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Trophy } from "lucide-react";
 import ScoreBar from "./ScoreBar";
 import CollapsibleSection from "./CollapsibleSection";
+import ResultsUl from "./ResultsUl";
 
 interface AnalysisResult {
   resume_id: number;
@@ -58,23 +59,11 @@ const ResultCard: React.FC<ResultCardProps> = ({ result, isBestMatch }) => {
 
         <div className="space-y-4 mt-6">
           <CollapsibleSection title="Strengths">
-            <ul className="list-disc list-inside space-y-2 text-base-content/90">
-              {result.strengths.map((strength, index) => (
-                <li key={index} className="leading-relaxed">
-                  {strength}
-                </li>
-              ))}
-            </ul>
+            <ResultsUl sentences={result.strengths} />
           </CollapsibleSection>
 
           <CollapsibleSection title="Improvement Suggestions">
-            <ul className="list-disc list-inside space-y-2 text-base-content/90">
-              {result.improvements.map((improvement, index) => (
-                <li key={index} className="leading-relaxed">
-                  {improvement}
-                </li>
-              ))}
-            </ul>
+            <ResultsUl sentences={result.improvements} />
           </CollapsibleSection>
         </div>
       </div>
