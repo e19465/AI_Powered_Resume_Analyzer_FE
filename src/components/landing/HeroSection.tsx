@@ -12,6 +12,79 @@ import {
 } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import { AuthPageUrls } from "@/constants/pageUrls";
+///////////////////////////////////////////////////////////////
+
+const HeroSection = () => {
+  return (
+    <section className="w-full min-h-[60vh] flex items-center justify-center px-4 py-8 md:py-16 bg-base-300 relative overflow-hidden">
+      <BackgroundShapes />
+      <div className="container mx-auto relative z-10">
+        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+          {/* Image Section */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="w-full md:w-1/2 max-w-lg mx-auto"
+          >
+            <div className="relative">
+              <img
+                src={SharedImageLinks.Hero}
+                alt="Business Illustration"
+                className="w-full h-auto max-h-[400px] object-contain"
+              />
+            </div>
+          </motion.div>
+
+          {/* Text Section */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="w-full md:w-1/2 text-center md:text-left space-y-6 p-6"
+          >
+            <div className="space-y-2">
+              <h1 className="text-3xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-tight">
+                AI-Powered Resume Analysis
+              </h1>
+              <div className="divider divider-primary w-24 mx-auto md:mx-0"></div>
+            </div>
+
+            <div className="prose prose-lg">
+              <p className="text-base-content/80 leading-relaxed">
+                Elevate your resume with AI-powered analysis. Get instant
+                feedback on your CV's effectiveness, optimize it for job
+                applications, and help recruiters find the perfect match for
+                their positions.
+              </p>
+            </div>
+
+            {/* CTA Button */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <ProgressLink
+                href={AuthPageUrls.signUp}
+                className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-base-200 hover:border-base-200 rounded-lg px-6"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center"
+                >
+                  Get Started
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </motion.div>
+              </ProgressLink>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;
+
+///////////////////////////////////////////////////////////////
 
 const BackgroundShapes = () => {
   const shapes = [
@@ -133,73 +206,3 @@ const BackgroundShapes = () => {
     </div>
   );
 };
-
-const HeroSection = () => {
-  return (
-    <section className="w-full min-h-[60vh] flex items-center justify-center px-4 py-8 md:py-16 bg-base-300 relative overflow-hidden">
-      <BackgroundShapes />
-      <div className="container mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
-          {/* Image Section */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="w-full md:w-1/2 max-w-lg mx-auto"
-          >
-            <div className="relative">
-              <img
-                src={SharedImageLinks.Hero}
-                alt="Business Illustration"
-                className="w-full h-auto max-h-[400px] object-contain"
-              />
-            </div>
-          </motion.div>
-
-          {/* Text Section */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-full md:w-1/2 text-center md:text-left space-y-6 p-6"
-          >
-            <div className="space-y-2">
-              <h1 className="text-3xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-tight">
-                AI-Powered Resume Analysis
-              </h1>
-              <div className="divider divider-primary w-24 mx-auto md:mx-0"></div>
-            </div>
-
-            <div className="prose prose-lg">
-              <p className="text-base-content/80 leading-relaxed">
-                Elevate your resume with AI-powered analysis. Get instant
-                feedback on your CV's effectiveness, optimize it for job
-                applications, and help recruiters find the perfect match for
-                their positions.
-              </p>
-            </div>
-
-            {/* CTA Button */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <ProgressLink
-                href={AuthPageUrls.signUp}
-                className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-base-200 hover:border-base-200 rounded-lg px-6"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center"
-                >
-                  Get Started
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </motion.div>
-              </ProgressLink>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default HeroSection;

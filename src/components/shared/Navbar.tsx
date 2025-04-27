@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { LayoutDashboard, LogOut, LogIn, Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { LayoutDashboard, LogOut, LogIn } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import {
   AuthPageUrls,
@@ -10,16 +10,11 @@ import {
   DashboardPageUrls,
 } from "@/constants/pageUrls";
 import { SharedImageLinks } from "@/constants/imageLinks";
-import { useState, useRef, useEffect } from "react";
 import MobileMenu from "./MobileMenu";
+///////////////////////////////////////////////////////////////
 
 const Navbar = () => {
   const isSignedIn = true; // Dummy authentication state
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
 
   return (
     <nav className="navbar w-full h-auto bg-base-100 shadow-lg fixed top-0 left-0 right-0 z-50">
@@ -104,7 +99,7 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Mobile Hamburger Menu */}
+        {/* Mobile Menu */}
         <MobileMenu />
       </div>
     </nav>
