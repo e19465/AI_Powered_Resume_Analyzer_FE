@@ -1,31 +1,48 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
 import ResultCard from "./ResultCard";
 
 interface AnalysisResult {
-  filename: string;
-  fileUrl: string;
+  resume_id: number;
+  original_filename: string;
+  file_url: string;
   score: number;
   strengths: string[];
   improvements: string[];
-  isBestMatch: boolean;
 }
 
-const AnalyzerResults = ({ results }: { results: AnalysisResult[] }) => {
-  console.log("results", results);
+const AnalyzerResults = ({
+  results,
+  bestMatch,
+}: {
+  results: AnalysisResult[];
+  bestMatch: number;
+}) => {
+  // Sort results by score in descending order
+  const sortedResults = [...results].sort((a, b) => b.score - a.score);
+
   return (
     <div className="space-y-6">
-      {results.length > 0 ? (
+      {sortedResults.length > 0 ? (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="space-y-6"
         >
-          {results.map((result, index) => (
-            <ResultCard key={index} {...result} />
+          {sortedResults.map((result, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+            >
+              <ResultCard
+                result={result}
+                isBestMatch={result.resume_id === bestMatch}
+              />
+            </motion.div>
           ))}
         </motion.div>
       ) : null}

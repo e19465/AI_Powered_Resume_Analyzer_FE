@@ -138,7 +138,12 @@ const ResumeAnalyzerPage = () => {
           </motion.button>
         </div>
 
-        {results && <AnalyzerResults results={results.data.results} />}
+        {results && (
+          <AnalyzerResults
+            results={results.data.results}
+            bestMatch={results.data.best_match}
+          />
+        )}
       </div>
     </div>
   );
