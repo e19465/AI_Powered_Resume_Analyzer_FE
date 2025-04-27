@@ -27,9 +27,28 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
       const validFiles = newFiles.filter((file) =>
         Object.keys(ACCEPTED_FILE_TYPES).includes(file.type)
       );
-      onFilesChange(validFiles);
+      onFilesChange([...files, ...validFiles]);
     },
-    [onFilesChange]
+    [onFilesChange, files]
+  );
+
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+  }, []);
+
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const droppedFiles = Array.from(e.dataTransfer.files);
+      const validFiles = droppedFiles.filter((file) =>
+        Object.keys(ACCEPTED_FILE_TYPES).includes(file.type)
+      );
+      onFilesChange([...files, ...validFiles]);
+    },
+    [onFilesChange, files]
   );
 
   const removeFile = useCallback(
@@ -50,6 +69,8 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
             <label
               htmlFor="dropzone-file"
               className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-base-200 transition-colors"
+              onDragOver={handleDragOver}
+              onDrop={handleDrop}
             >
               <div className="flex flex-col items-center justify-center pt-5 pb-6">
                 <Upload className="w-8 h-8 mb-2" />

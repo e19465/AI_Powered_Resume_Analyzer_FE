@@ -13,4 +13,7 @@ export const SHARED_IMAGE_LINKS = {
   GITHUB: "/icons/github.svg",
   LINKEDIN: "/icons/linkedin.svg",
   GOOGLE: "/icons/google.svg",
+  DOCS: "/icons/docs.svg",
+  DOCX: "/icons/docx.svg",
+  PDF: "/icons/pdf.svg",
 };
