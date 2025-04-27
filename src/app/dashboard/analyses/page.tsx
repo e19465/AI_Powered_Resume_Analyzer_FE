@@ -42,11 +42,6 @@ const response: ResponseData = {
 };
 
 const PreviousAnalysesPage = () => {
-  const handleDelete = (analysis_uuid: string) => {
-    // TODO: Implement delete functionality
-    console.log("Delete analysis:", analysis_uuid);
-  };
-
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-8">Previous Analyses</h1>
@@ -64,7 +59,6 @@ const PreviousAnalysesPage = () => {
               date={analysis.date}
               score={analysis.avg_score}
               analysis_uuid={analysis.analysis_uuid}
-              onDelete={handleDelete}
             />
           </motion.div>
         ))}
