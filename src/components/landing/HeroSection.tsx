@@ -75,7 +75,7 @@ const HeroSection = () => {
                 href={
                   isSignedIn
                     ? TOOL_PAGE_URLS.RESUME_ANALYZER
-                    : AUTH_PAGE_URLS.SIGN_UP
+                    : AUTH_PAGE_URLS.SIGN_IN
                 }
                 className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-primary hover:border-base-200 rounded-lg px-6"
               >
