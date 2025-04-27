@@ -41,3 +41,8 @@ export const THEMES = [
   "dim",
   "sunset",
 ];
+
+export const SocialMediaLinks = {
+  Github: "https://github.com/e19465",
+  Linkedin: "https://www.linkedin.com/in/sasindu-dilshan/",
+};

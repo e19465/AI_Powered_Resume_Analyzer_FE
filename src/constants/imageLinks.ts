@@ -10,4 +10,7 @@ export const AuthImageLinks = {
 export const SharedImageLinks = {
   Logo: "/icons/logo.svg",
   Hero: "/images/hero.png",
+  Github: "/icons/github.svg",
+  Linkedin: "/icons/linkedin.svg",
+  Google: "/icons/google.svg",
 };
