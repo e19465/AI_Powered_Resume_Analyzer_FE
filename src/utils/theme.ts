@@ -1,9 +1,9 @@
-import { AppSettings, LocalStorageKeys } from "@/constants/shared";
+import { AppSettings, LOCAL_STORAGE_KEYS } from "@/constants/shared";
 
 export function getTheme(): string {
   if (typeof window !== "undefined" && typeof localStorage !== "undefined") {
     return (
-      localStorage.getItem(LocalStorageKeys.SELECTED_THEME) ||
+      localStorage.getItem(LOCAL_STORAGE_KEYS.SELECTED_THEME) ||
       AppSettings.DEFAULT_THEME
     );
   }
@@ -12,6 +12,6 @@ export function getTheme(): string {
 
 export function setTheme(theme: string): void {
   if (typeof window !== "undefined" && typeof localStorage !== "undefined") {
-    localStorage.setItem(LocalStorageKeys.SELECTED_THEME, theme);
+    localStorage.setItem(LOCAL_STORAGE_KEYS.SELECTED_THEME, theme);
   }
 }

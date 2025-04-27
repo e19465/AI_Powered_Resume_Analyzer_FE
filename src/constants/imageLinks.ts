@@ -1,16 +1,16 @@
-export const AuthImageLinks = {
-  SignIn: "/images/login.png",
-  SignUp: "/images/register.png",
-  ForgotPassword: "/images/forgot_password.webp",
-  ResetPassword: "/images/reset_password.webp",
-  ActivateAccount: "/images/account_activation.webp",
-  SendActivationEmail: "/images/send_activation_email.webp",
+export const AUTH_IMAGE_LINKS = {
+  SIGN_IN: "/images/login.png",
+  SIGN_UP: "/images/register.png",
+  FORGOT_PASSWORD: "/images/forgot_password.webp",
+  RESET_PASSWORD: "/images/reset_password.webp",
+  ACTIVATE_ACCOUNT: "/images/account_activation.webp",
+  SEND_ACTIVATION_EMAIL: "/images/send_activation_email.webp",
 };
 
-export const SharedImageLinks = {
-  Logo: "/icons/logo.svg",
-  Hero: "/images/hero.png",
-  Github: "/icons/github.svg",
-  Linkedin: "/icons/linkedin.svg",
-  Google: "/icons/google.svg",
+export const SHARED_IMAGE_LINKS = {
+  LOGO: "/icons/logo.svg",
+  HERO: "/images/hero.png",
+  GITHUB: "/icons/github.svg",
+  LINKEDIN: "/icons/linkedin.svg",
+  GOOGLE: "/icons/google.svg",
 };

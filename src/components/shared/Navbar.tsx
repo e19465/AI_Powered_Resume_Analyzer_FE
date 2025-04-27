@@ -13,11 +13,11 @@ import {
 } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import {
-  AuthPageUrls,
-  CommonPageUrls,
-  DashboardPageUrls,
+  AUTH_PAGE_URLS,
+  COMMON_PAGE_URLS,
+  DASHBOARD_PAGE_URLS,
 } from "@/constants/pageUrls";
-import { SharedImageLinks } from "@/constants/imageLinks";
+import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
 import MobileMenu from "./MobileMenu";
 import Modal from "./Modal";
 import { useState } from "react";
@@ -28,17 +28,17 @@ import ThemeChange from "./ThemeChange";
 const signedInLinks = [
   {
     name: "Dashboard",
-    path: DashboardPageUrls.dashboard,
+    path: DASHBOARD_PAGE_URLS.DASHBOARD,
     icon: <LayoutDashboard className="w-5 h-5" />,
   },
   // {
   //   name: "Profile",
-  //   path: DashboardPageUrls.profile,
+  //   path: DASHBOARD_PAGE_URLS.profile,
   //   icon: <User className="w-5 h-5" />,
   // },
   // {
   //   name: "Settings",
-  //   path: DashboardPageUrls.settings,
+  //   path: DASHBOARD_PAGE_URLS.settings,
   //   icon: <Settings className="w-5 h-5" />,
   // },
 ];
@@ -47,12 +47,12 @@ const signedInLinks = [
 const notSignedInLinks = [
   {
     name: "Sign In",
-    path: AuthPageUrls.signIn,
+    path: AUTH_PAGE_URLS.SIGN_IN,
     icon: <LogIn className="w-5 h-5" />,
   },
   {
     name: "Sign Up",
-    path: AuthPageUrls.signUp,
+    path: AUTH_PAGE_URLS.SIGN_UP,
     icon: <UserPlus className="w-5 h-5" />,
   },
 ];
@@ -72,7 +72,7 @@ const Navbar = () => {
             transition={{ duration: 0.5 }}
           >
             <ProgressLink
-              href={CommonPageUrls.Home}
+              href={COMMON_PAGE_URLS.HOME}
               className="flex items-center gap-4 hover:opacity-90"
             >
               <motion.div
@@ -81,14 +81,14 @@ const Navbar = () => {
                 className="p-1 bg-gradient-to-br from-primary to-secondary rounded-xl shadow-lg"
               >
                 <Image
-                  src={SharedImageLinks.Logo}
+                  src={SHARED_IMAGE_LINKS.LOGO}
                   alt="Resume Analyzer Logo"
                   width={48}
                   height={48}
                   className="rounded-lg hidden sm:block"
                 />
                 <Image
-                  src={SharedImageLinks.Logo}
+                  src={SHARED_IMAGE_LINKS.LOGO}
                   alt="Resume Analyzer Logo"
                   width={36}
                   height={36}

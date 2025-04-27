@@ -1,6 +1,6 @@
 "use client";
 
-import { CommonPageUrls } from "@/constants/pageUrls";
+import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
 import { motion } from "framer-motion";
 import {
   Home,
@@ -205,7 +205,7 @@ const ServerErrorPage = () => {
               className="mt-8"
             >
               <Link
-                href={CommonPageUrls.home}
+                href={COMMON_PAGE_URLS.HOME}
                 className="btn btn-primary btn-lg gap-2 bg-gradient-to-r from-primary to-primary-focus hover:from-primary-focus hover:to-primary text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Home className="w-5 h-5" />

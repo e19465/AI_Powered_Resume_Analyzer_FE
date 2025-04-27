@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { use } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { AuthPageUrls } from "@/constants/pageUrls";
+import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
 import { CheckCircle, XCircle, Loader2, Sparkles } from "lucide-react";
 import { ProgressLink } from "@/components/nprogress/NProgressHandler";
 ///////////////////////////////////////////////////////////////
@@ -303,7 +303,7 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
                   transition={{ delay: 0.4 }}
                 >
                   <ProgressLink
-                    href={AuthPageUrls.signIn}
+                    href={AUTH_PAGE_URLS.SIGN_IN}
                     className="inline-flex items-center px-6 py-3 bg-indigo-800 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200 font-medium"
                   >
                     Proceed to Sign In
@@ -352,7 +352,7 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
                   transition={{ delay: 0.4 }}
                 >
                   <ProgressLink
-                    href={AuthPageUrls.sendActivationEmail}
+                    href={AUTH_PAGE_URLS.SEND_ACTIVATION_EMAIL}
                     className="inline-flex items-center px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200 font-medium"
                   >
                     Request New Activation Link

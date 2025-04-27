@@ -7,7 +7,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { DashboardPageUrls, AuthPageUrls } from "@/constants/pageUrls";
+import { DASHBOARD_PAGE_URLS, AUTH_PAGE_URLS } from "@/constants/pageUrls";
 import { AnimatePresence } from "framer-motion";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -18,17 +18,17 @@ import ThemeChange from "./ThemeChange";
 const signedInLinks = [
   {
     name: "Dashboard",
-    path: DashboardPageUrls.dashboard,
+    path: DASHBOARD_PAGE_URLS.DASHBOARD,
     icon: <LayoutDashboard className="w-5 h-5" />,
   },
   //   {
   //     name: "Profile",
-  //     path: DashboardPageUrls.profile,
+  //     path: DASHBOARD_PAGE_URLS.profile,
   //     icon: <User className="w-5 h-5" />,
   //   },
   //   {
   //     name: "Settings",
-  //     path: DashboardPageUrls.settings,
+  //     path: DASHBOARD_PAGE_URLS.settings,
   //     icon: <Settings className="w-5 h-5" />,
   //   },
 ];
@@ -37,12 +37,12 @@ const signedInLinks = [
 const notSignedInLinks = [
   {
     name: "Sign In",
-    path: AuthPageUrls.signIn,
+    path: AUTH_PAGE_URLS.SIGN_IN,
     icon: <LogIn className="w-5 h-5" />,
   },
   {
     name: "Sign Up",
-    path: AuthPageUrls.signUp,
+    path: AUTH_PAGE_URLS.SIGN_UP,
     icon: <UserPlus className="w-5 h-5" />,
   },
 ];

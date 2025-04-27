@@ -1,4 +1,4 @@
-export const LocalStorageKeys = {
+export const LOCAL_STORAGE_KEYS = {
   SELECTED_THEME: "selected-theme",
 };
 
@@ -42,9 +42,9 @@ export const THEMES = [
   "sunset",
 ];
 
-export const SocialMediaLinks = {
-  Github: "https://github.com/e19465",
-  Linkedin: "https://www.linkedin.com/in/sasindu-dilshan/",
+export const SOCIAL_MEDIA_LINKS = {
+  GITHUB: "https://github.com/e19465",
+  LINKEDIN: "https://www.linkedin.com/in/sasindu-dilshan/",
 };
 
 export const SLOGAN = "HIRE SMARTER | APPLY BETTER";

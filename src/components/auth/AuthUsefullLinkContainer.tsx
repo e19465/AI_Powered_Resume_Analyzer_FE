@@ -1,6 +1,6 @@
 import React from "react";
 import AuthUsefullLink from "./AuthUsefullLink";
-import { AuthPageUrls } from "@/constants/pageUrls";
+import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 type AuthUsefullLinkContainerProps = {
@@ -27,7 +27,7 @@ const AuthUsefullLinkContainer = ({
       {/* Sign in link */}
       {showSignInLink && (
         <AuthUsefullLink
-          href={AuthPageUrls.signIn}
+          href={AUTH_PAGE_URLS.SIGN_IN}
           text="Sign in"
           question="Already have an account?"
         />
@@ -36,7 +36,7 @@ const AuthUsefullLinkContainer = ({
       {/* Sign up link */}
       {showSignUpLink && (
         <AuthUsefullLink
-          href={AuthPageUrls.signUp}
+          href={AUTH_PAGE_URLS.SIGN_UP}
           text="Sign up"
           question="Don't have an account?"
         />
@@ -45,7 +45,7 @@ const AuthUsefullLinkContainer = ({
       {/* Forgot password link */}
       {showForgotPasswordLink && (
         <AuthUsefullLink
-          href={AuthPageUrls.forgotPassword}
+          href={AUTH_PAGE_URLS.FORGOT_PASSWORD}
           text="Reset"
           question="Forgot your password?"
         />
@@ -54,7 +54,7 @@ const AuthUsefullLinkContainer = ({
       {/* Send activation email link */}
       {showSendActivationEmailLink && (
         <AuthUsefullLink
-          href={AuthPageUrls.sendActivationEmail}
+          href={AUTH_PAGE_URLS.SEND_ACTIVATION_EMAIL}
           text="Resend"
           question="Didn't receive the activation email?"
         />
@@ -63,7 +63,7 @@ const AuthUsefullLinkContainer = ({
       {/* Reset password link */}
       {showResetPasswordLink && (
         <AuthUsefullLink
-          href={AuthPageUrls.resetPassword}
+          href={AUTH_PAGE_URLS.RESET_PASSWORD}
           text="Reset"
           question="Forgot your password?"
         />
@@ -72,7 +72,7 @@ const AuthUsefullLinkContainer = ({
       {/* Verify email link */}
       {showVerifyEmailLink && (
         <AuthUsefullLink
-          href={AuthPageUrls.activateAccount}
+          href={AUTH_PAGE_URLS.ACTIVATE_ACCOUNT}
           text="Confirm"
           question="Already received the activation email?"
         />

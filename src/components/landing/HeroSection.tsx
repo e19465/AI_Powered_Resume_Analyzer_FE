@@ -1,6 +1,6 @@
 "use client";
 
-import { SharedImageLinks } from "@/constants/imageLinks";
+import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -11,7 +11,7 @@ import {
   Hexagon,
 } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import { AuthPageUrls } from "@/constants/pageUrls";
+import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
 import { SLOGAN } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
@@ -30,7 +30,7 @@ const HeroSection = () => {
           >
             <div className="relative">
               <img
-                src={SharedImageLinks.Hero}
+                src={SHARED_IMAGE_LINKS.HERO}
                 alt="Business Illustration"
                 className="w-full h-auto max-h-[400px] object-contain"
               />
@@ -69,7 +69,7 @@ const HeroSection = () => {
             {/* CTA Button */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <ProgressLink
-                href={AuthPageUrls.signUp}
+                href={AUTH_PAGE_URLS.SIGN_UP}
                 className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-base-200 hover:border-base-200 rounded-lg px-6"
               >
                 <motion.div

@@ -1,5 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
-import { AuthPageUrls } from "@/constants/pageUrls";
+import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
 import { globalErrorHandler } from "@/helpers/responseHandler";
 import AuthService from "@/services/AuthService";
 
@@ -49,7 +49,7 @@ axiosInstance.interceptors.response.use(
         sessionStorage.clear();
 
         // Redirect to login page
-        window.location.href = AuthPageUrls.signIn;
+        window.location.href = AUTH_PAGE_URLS.SIGN_IN;
 
         return Promise.reject(refreshError);
       }

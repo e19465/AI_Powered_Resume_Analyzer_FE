@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import { SharedImageLinks } from "@/constants/imageLinks";
+import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
 import Image from "next/image";
-import { SLOGAN, SocialMediaLinks } from "@/constants/shared";
+import { SLOGAN, SOCIAL_MEDIA_LINKS } from "@/constants/shared";
+import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
+///////////////////////////////////////////////////////////////
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -23,7 +25,7 @@ const Footer = () => {
               className="flex flex-col items-center gap-2 justify-center"
             >
               <img
-                src={SharedImageLinks.Logo}
+                src={SHARED_IMAGE_LINKS.LOGO}
                 alt="Resume Analyzer Logo"
                 className="h-12 w-auto rounded-md"
               />
@@ -43,7 +45,7 @@ const Footer = () => {
                 viewport={{ once: true }}
               >
                 <ProgressLink
-                  href="/about-us"
+                  href={COMMON_PAGE_URLS.ABOUT}
                   className="hover:text-primary transition-colors"
                 >
                   About Us
@@ -56,7 +58,7 @@ const Footer = () => {
                 viewport={{ once: true }}
               >
                 <ProgressLink
-                  href="/privacy-policy"
+                  href={COMMON_PAGE_URLS.PRIVACY_POLICY}
                   className="hover:text-primary transition-colors"
                 >
                   Privacy Policy
@@ -69,7 +71,7 @@ const Footer = () => {
                 viewport={{ once: true }}
               >
                 <ProgressLink
-                  href="/contact-us"
+                  href={COMMON_PAGE_URLS.CONTACT}
                   className="hover:text-primary transition-colors"
                 >
                   Contact Us
@@ -83,28 +85,28 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
             <div className="flex space-x-4">
               <motion.a
-                href={SocialMediaLinks.Github}
+                href={SOCIAL_MEDIA_LINKS.GITHUB}
                 target="_blank"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 className="hover:text-primary transition-colors"
               >
                 <Image
-                  src={SharedImageLinks.Github}
+                  src={SHARED_IMAGE_LINKS.GITHUB}
                   alt="Github"
                   width={24}
                   height={24}
                 />
               </motion.a>
               <motion.a
-                href={SocialMediaLinks.Linkedin}
+                href={SOCIAL_MEDIA_LINKS.LINKEDIN}
                 target="_blank"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 className="hover:text-primary transition-colors"
               >
                 <Image
-                  src={SharedImageLinks.Linkedin}
+                  src={SHARED_IMAGE_LINKS.LINKEDIN}
                   alt="Linkedin"
                   width={24}
                   height={24}

@@ -7,7 +7,7 @@ import AuthFormSubmitButton from "@/components/auth/AuthFormSubmitButton";
 import { toast } from "react-toastify";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
 import { useRouter } from "next/navigation";
-import { AuthPageUrls } from "@/constants/pageUrls";
+import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 interface ResetPasswordPageProps {
@@ -26,7 +26,7 @@ const ResetPasswordPage = ({ params }: ResetPasswordPageProps) => {
 
   if (!uid || !token) {
     toast.error("Invalid reset password link");
-    router.push(AuthPageUrls.forgotPassword);
+    router.push(AUTH_PAGE_URLS.FORGOT_PASSWORD);
   }
 
   const handleSubmit = (e: any) => {

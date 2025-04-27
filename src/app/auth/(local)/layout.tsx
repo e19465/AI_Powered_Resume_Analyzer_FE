@@ -3,7 +3,7 @@
 import { Inter } from "next/font/google";
 import AuthLayout from "@/components/auth/AuthLayout";
 import { usePathname } from "next/navigation";
-import { AuthImageLinks } from "@/constants/imageLinks";
+import { AUTH_IMAGE_LINKS } from "@/constants/imageLinks";
 const inter = Inter({ subsets: ["latin"] });
 
 export default function LocalAuthLayout({
@@ -15,18 +15,18 @@ export default function LocalAuthLayout({
 
   // Get the current path to determine which image to use
   const imageUrl = pathname.includes("sign-in")
-    ? AuthImageLinks.SignIn
+    ? AUTH_IMAGE_LINKS.SIGN_IN
     : pathname.includes("sign-up")
-    ? AuthImageLinks.SignUp
+    ? AUTH_IMAGE_LINKS.SIGN_UP
     : pathname.includes("forgot-password")
-    ? AuthImageLinks.ForgotPassword
+    ? AUTH_IMAGE_LINKS.FORGOT_PASSWORD
     : pathname.includes("reset-password")
-    ? AuthImageLinks.ResetPassword
+    ? AUTH_IMAGE_LINKS.RESET_PASSWORD
     : pathname.includes("activate-account")
-    ? AuthImageLinks.ActivateAccount
+    ? AUTH_IMAGE_LINKS.ACTIVATE_ACCOUNT
     : pathname.includes("send-activation-email")
-    ? AuthImageLinks.SendActivationEmail
-    : AuthImageLinks.SignIn; // Default to sign-in image if no match
+    ? AUTH_IMAGE_LINKS.SEND_ACTIVATION_EMAIL
+    : AUTH_IMAGE_LINKS.SIGN_IN; // Default to sign-in image if no match
 
   return (
     <div className={inter.className}>
