@@ -21,6 +21,7 @@ import { SharedImageLinks } from "@/constants/imageLinks";
 import MobileMenu from "./MobileMenu";
 import Modal from "./Modal";
 import { useState } from "react";
+import ThemeChange from "./ThemeChange";
 ///////////////////////////////////////////////////////////////
 
 // Signed in links
@@ -117,9 +118,13 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center justify-center gap-8">
+        <div className="hidden md:flex items-center justify-center gap-6">
           {isSignedIn ? (
             <>
+              {/* Theme Change Button */}
+              <ThemeChange />
+
+              {/* Signed in links */}
               {signedInLinks.map(({ name, path, icon }) => (
                 <ProgressLink
                   key={path}
@@ -130,6 +135,8 @@ const Navbar = () => {
                   <span>{name}</span>
                 </ProgressLink>
               ))}
+
+              {/* Logout Button */}
               <button
                 className="flex items-center gap-2 text-primary hover:scale-105 transition-transform duration-200 cursor-pointer"
                 onClick={() => setIsModalOpen(true)}
@@ -140,6 +147,9 @@ const Navbar = () => {
             </>
           ) : (
             <>
+              {/* Theme Change Button */}
+              <ThemeChange />
+              {/* Not signed in links */}
               {notSignedInLinks.map(({ name, path, icon }) => (
                 <ProgressLink
                   key={path}

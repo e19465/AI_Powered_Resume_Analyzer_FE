@@ -12,6 +12,7 @@ import { AnimatePresence } from "framer-motion";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
+import ThemeChange from "./ThemeChange";
 
 // Signed in links
 const signedInLinks = [
@@ -74,6 +75,9 @@ const MobileMenu = () => {
     >
       {isSignedIn ? (
         <>
+          {/* Theme Change Button (always visible) */}
+          <ThemeChange />
+
           {/* Logout Button (always visible) */}
           <button
             className="flex items-center justify-center p-2 text-primary hover:scale-110 transition-transform duration-200"

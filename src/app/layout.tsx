@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { getTheme } from "@/utils/theme";
 import { ToastContainer } from "react-toastify";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import NProgressDoneComponent from "@/components/nprogress/NProgressDoneComponent";
+import ThemeProvider from "@/components/shared/ThemeProvider";
 ///////////////////////////////////////////////////////////////
 
 const geistSans = Geist({
@@ -27,11 +27,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const theme = getTheme();
-  console.log("Applying theme:", theme); // Debugging line
   return (
-    <html lang="en" data-theme={theme}>
+    <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <ThemeProvider />
         <ToastContainer theme="light" />
         <NProgressDoneComponent />
         {children}
