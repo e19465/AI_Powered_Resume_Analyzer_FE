@@ -67,7 +67,7 @@ const ThemeChange: React.FC = () => {
       {themesVisible && (
         <div
           ref={themeContainerRef}
-          className="absolute top-7 right-2 w-48 bg-base-200 rounded-md shadow-lg py-1 h-[400px] overflow-y-auto flex flex-col gap-1 z-50"
+          className="absolute top-7 right-2 w-48 bg-base-200 rounded-md shadow-lg py-1 h-[400px] overflow-y-auto flex flex-col gap-1 z-50 pl-2"
         >
           <h2 className="text-sm font-semibold w-full text-center p-2 bg-base-300">
             Select Theme
@@ -78,7 +78,11 @@ const ThemeChange: React.FC = () => {
               className={`
                 w-full
                 group flex gap-1 items-center p-2 rounded-lg transition-colors
-                ${theme === t ? "bg-base-200" : "hover:bg-base-200/50"}
+                ${
+                  theme === t
+                    ? "bg-base-200 border-2 border-primary"
+                    : "hover:bg-base-200/50"
+                }
               `}
               onClick={() => handleSetTheme(t)}
             >
