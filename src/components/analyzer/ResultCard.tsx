@@ -27,7 +27,7 @@ const ResultCard: React.FC<ResultCardProps> = ({ result, isBestMatch }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className={`card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow duration-300 ${
-        isBestMatch ? "ring-2 ring-primary" : ""
+        isBestMatch ? "ring-4 ring-primary" : "ring-1 ring-primary/20"
       }`}
     >
       <div className="card-body">

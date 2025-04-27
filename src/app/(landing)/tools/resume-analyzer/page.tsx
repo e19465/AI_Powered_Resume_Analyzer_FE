@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import UploadArea from "@/components/analyzer/UploadArea";
 import JobDescriptionTextarea from "@/components/analyzer/JobDescriptionTextarea";
 import AnalyzerResults from "@/components/analyzer/AnalyzerResults";
-import { FileSearch, Loader2 } from "lucide-react";
+import { FileSearch, Loader2, Sparkles } from "lucide-react";
+import LoadingAnimated from "@/components/animated/LoadingAnimated";
+import AnimatedContainer from "@/components/animated/AnimatedContainer";
 
 const response = {
   success: true,
@@ -66,6 +68,7 @@ const ResumeAnalyzerPage = () => {
   const [jobDescription, setJobDescription] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [results, setResults] = useState<any>(response);
+  const [isLoading, setIsLoading] = useState(true);
 
   const handleFilesChange = (newFiles: File[]) => {
     setFiles(newFiles);
@@ -94,57 +97,122 @@ const ResumeAnalyzerPage = () => {
     }
   };
 
+  const titles = [
+    "Analyzing",
+    "Please Wait",
+    "We're on it",
+    "Processing",
+    "Finalizing",
+    "Parsing Resume Data",
+    "Extracting Key Information",
+    "Evaluating Work Experience",
+    "Assessing Skill Set",
+    "Matching Against Industry Standards",
+    "Performing AI-Powered Analysis",
+    "Reviewing Achievements & Certifications",
+    "Identifying Strengths & Improvements",
+    "Generating Detailed Insights",
+    "Preparing Final Assessment",
+  ];
+
+  useEffect(() => {
+    const activateAccount = async () => {
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 10000));
+        // TODO: Call the API to activate the account
+        setIsLoading(false);
+      } catch (error) {
+        console.error("Activation error:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    activateAccount();
+  }, []);
+
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <motion.h1
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-3xl font-bold mb-8"
-      >
-        Resume Analyzer
-      </motion.h1>
-
-      <div className="space-y-8">
-        <UploadArea files={files} onFilesChange={handleFilesChange} />
-        <JobDescriptionTextarea
-          value={jobDescription}
-          onChange={handleJobDescriptionChange}
-        />
-
-        <div className="flex justify-end">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className={`btn btn-primary gap-2 ${
-              (files.length === 0 || !jobDescription.trim() || isAnalyzing) &&
-              "btn-disabled"
-            }`}
-            onClick={handleAnalyze}
-            disabled={
-              files.length === 0 || !jobDescription.trim() || isAnalyzing
-            }
-          >
-            {isAnalyzing ? (
-              <>
-                <Loader2 className="w-5 h-5 animate-spin" />
-                Analyzing...
-              </>
-            ) : (
-              <>
-                <FileSearch className="w-5 h-5" />
-                Analyze Resumes
-              </>
-            )}
-          </motion.button>
-        </div>
-
-        {results && (
-          <AnalyzerResults
-            results={results.data.results}
-            bestMatch={results.data.best_match}
+    <div className="h-auto w-full overflow-x-hidden">
+      {isLoading ? (
+        <AnimatedContainer>
+          <LoadingAnimated
+            titles={titles}
+            heading="Resume Analysis In Progress"
           />
-        )}
-      </div>
+        </AnimatedContainer>
+      ) : (
+        <div className="container mx-auto px-4 py-8 max-w-4xl h-auto">
+          <div className="relative flex flex-col items-center">
+            <motion.h1
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-3xl font-bold mb-8 w-full text-center bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 bg-clip-text text-transparent"
+            >
+              Resume Analyzer
+            </motion.h1>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+              className="absolute top-1 right-[20%]"
+            >
+              <Sparkles className="w-6 h-6 text-indigo-500" />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4 }}
+              className="absolute top-1 left-[20%]"
+            >
+              <Sparkles className="w-5 h-5 text-purple-500" />
+            </motion.div>
+          </div>
+
+          <div className="space-y-8">
+            <UploadArea files={files} onFilesChange={handleFilesChange} />
+            <JobDescriptionTextarea
+              value={jobDescription}
+              onChange={handleJobDescriptionChange}
+            />
+
+            <div className="flex justify-end">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className={`btn btn-primary gap-2 ${
+                  (files.length === 0 ||
+                    !jobDescription.trim() ||
+                    isAnalyzing) &&
+                  "btn-disabled"
+                }`}
+                onClick={handleAnalyze}
+                disabled={
+                  files.length === 0 || !jobDescription.trim() || isAnalyzing
+                }
+              >
+                {isAnalyzing ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  <>
+                    <FileSearch className="w-5 h-5" />
+                    Analyze Resumes
+                  </>
+                )}
+              </motion.button>
+            </div>
+
+            {results && (
+              <AnalyzerResults
+                results={results.data.results}
+                bestMatch={results.data.best_match}
+              />
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
