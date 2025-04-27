@@ -87,7 +87,7 @@ const Navbar = () => {
                   <ProgressLink
                     key={path}
                     href={path}
-                    className="flex items-center gap-2 text-base-content hover:scale-105 transition-transform duration-200"
+                    className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary"
                   >
                     {icon}
                     <span>{name}</span>

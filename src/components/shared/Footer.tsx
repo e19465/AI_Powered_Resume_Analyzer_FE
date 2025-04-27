@@ -12,7 +12,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-base-200 text-base-content">
+    <footer className="w-full bg-base-300/100 text-base-content border-t border-primary/20">
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 place-items-center">
           {/* Logo and Brand */}

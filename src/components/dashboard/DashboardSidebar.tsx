@@ -25,29 +25,9 @@ const menuItems = [
     icon: <LayoutDashboard className="w-5 h-5" />,
   },
   {
-    name: "Uploads",
-    path: "/dashboard/uploads",
-    icon: <Upload className="w-5 h-5" />,
-  },
-  {
-    name: "Resumes",
-    path: "/dashboard/resumes",
-    icon: <FileText className="w-5 h-5" />,
-  },
-  {
-    name: "Analytics",
-    path: "/dashboard/analytics",
+    name: "Analyses",
+    path: "/dashboard/analyses",
     icon: <BarChart2 className="w-5 h-5" />,
-  },
-  {
-    name: "Settings",
-    path: "/dashboard/settings",
-    icon: <Settings className="w-5 h-5" />,
-  },
-  {
-    name: "Help",
-    path: "/dashboard/help",
-    icon: <HelpCircle className="w-5 h-5" />,
   },
 ];
 
