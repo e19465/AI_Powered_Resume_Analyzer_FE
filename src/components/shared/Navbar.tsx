@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { LayoutDashboard, LogOut, LogIn } from "lucide-react";
+import {
+  LayoutDashboard,
+  LogOut,
+  LogIn,
+  // User,
+  // Settings,
+  UserPlus,
+} from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import {
   AuthPageUrls,
@@ -12,6 +19,39 @@ import {
 import { SharedImageLinks } from "@/constants/imageLinks";
 import MobileMenu from "./MobileMenu";
 ///////////////////////////////////////////////////////////////
+
+// Signed in links
+const signedInLinks = [
+  {
+    name: "Dashboard",
+    path: DashboardPageUrls.dashboard,
+    icon: <LayoutDashboard className="w-5 h-5" />,
+  },
+  // {
+  //   name: "Profile",
+  //   path: DashboardPageUrls.profile,
+  //   icon: <User className="w-5 h-5" />,
+  // },
+  // {
+  //   name: "Settings",
+  //   path: DashboardPageUrls.settings,
+  //   icon: <Settings className="w-5 h-5" />,
+  // },
+];
+
+// Not signed in links
+const notSignedInLinks = [
+  {
+    name: "Sign In",
+    path: AuthPageUrls.signIn,
+    icon: <LogIn className="w-5 h-5" />,
+  },
+  {
+    name: "Sign Up",
+    path: AuthPageUrls.signUp,
+    icon: <UserPlus className="w-5 h-5" />,
+  },
+];
 
 const Navbar = () => {
   const isSignedIn = true; // Dummy authentication state
@@ -73,29 +113,37 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden md:flex items-center justify-center gap-8">
           {isSignedIn ? (
             <>
-              <ProgressLink
-                href={DashboardPageUrls.dashboard}
-                className="btn gap-2 normal-case bg-gradient-to-r from-info/50 to-info/30 hover:from-info/30 hover:to-info/50 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-info/20 hover:border-info/30 rounded-lg px-6"
-              >
-                <LayoutDashboard className="w-5 h-5" />
-                <span>Dashboard</span>
-              </ProgressLink>
-              <button className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-base-300 hover:border-base-200 rounded-lg px-6">
+              {signedInLinks.map(({ name, path, icon }) => (
+                <ProgressLink
+                  key={path}
+                  href={path}
+                  className="flex items-center gap-2 text-base-content hover:scale-105 transition-transform duration-200"
+                >
+                  {icon}
+                  <span>{name}</span>
+                </ProgressLink>
+              ))}
+              <button className="flex items-center gap-2 text-primary hover:scale-105 transition-transform duration-200 cursor-pointer">
                 <LogOut className="w-5 h-5" />
-                Logout
+                <span>Logout</span>
               </button>
             </>
           ) : (
-            <ProgressLink
-              href={AuthPageUrls.signIn}
-              className="btn gap-2 normal-case bg-gradient-to-r from-accent to-accent-focus hover:from-accent-focus hover:to-accent text-accent-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-accent/20 hover:border-accent-focus/20 rounded-lg px-6"
-            >
-              <LogIn className="w-5 h-5" />
-              Sign In
-            </ProgressLink>
+            <>
+              {notSignedInLinks.map(({ name, path, icon }) => (
+                <ProgressLink
+                  key={path}
+                  href={path}
+                  className="flex items-center gap-2 text-base-content hover:scale-105 transition-transform duration-200"
+                >
+                  {icon}
+                  <span>{name}</span>
+                </ProgressLink>
+              ))}
+            </>
           )}
         </div>
 

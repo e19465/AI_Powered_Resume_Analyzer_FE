@@ -1,14 +1,50 @@
 "use client";
 
-import { LogIn } from "lucide-react";
+import {
+  LogIn,
+  // User,
+  // Settings,
+  UserPlus,
+} from "lucide-react";
 import { motion } from "framer-motion";
-import { DashboardPageUrls } from "@/constants/pageUrls";
+import { DashboardPageUrls, AuthPageUrls } from "@/constants/pageUrls";
 import { AnimatePresence } from "framer-motion";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import { AuthPageUrls } from "@/constants/pageUrls";
-///////////////////////////////////////////////////////////////
+
+// Signed in links
+const signedInLinks = [
+  {
+    name: "Dashboard",
+    path: DashboardPageUrls.dashboard,
+    icon: <LayoutDashboard className="w-5 h-5" />,
+  },
+  //   {
+  //     name: "Profile",
+  //     path: DashboardPageUrls.profile,
+  //     icon: <User className="w-5 h-5" />,
+  //   },
+  //   {
+  //     name: "Settings",
+  //     path: DashboardPageUrls.settings,
+  //     icon: <Settings className="w-5 h-5" />,
+  //   },
+];
+
+// Not signed in links
+const notSignedInLinks = [
+  {
+    name: "Sign In",
+    path: AuthPageUrls.signIn,
+    icon: <LogIn className="w-5 h-5" />,
+  },
+  {
+    name: "Sign Up",
+    path: AuthPageUrls.signUp,
+    icon: <UserPlus className="w-5 h-5" />,
+  },
+];
 
 const MobileMenu = () => {
   const isSignedIn = true;
@@ -31,15 +67,6 @@ const MobileMenu = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Menu links array
-  const menuLinks = [
-    {
-      name: "Dashboard",
-      path: DashboardPageUrls.dashboard,
-      icon: <LayoutDashboard className="w-5 h-5" />,
-    },
-  ];
-
   return (
     <div
       className="flex flex-row items-center justify-end gap-1 relative md:hidden"
@@ -49,7 +76,7 @@ const MobileMenu = () => {
         <>
           {/* Logout Button (always visible) */}
           <button
-            className="flex items-center justify-center p-2 rounded-lg hover:bg-base-200 transition-colors text-error"
+            className="flex items-center justify-center p-2 text-primary hover:scale-110 transition-transform duration-200"
             onClick={onItemClick}
             title="Logout"
           >
@@ -58,7 +85,7 @@ const MobileMenu = () => {
 
           {/* Hamburger/X Menu Button */}
           <button
-            className="flex items-center justify-center p-2 rounded-lg hover:bg-base-200 transition-colors"
+            className="flex items-center justify-center p-2 hover:scale-110 transition-transform duration-200"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             title={isMenuOpen ? "Close Menu" : "Open Menu"}
           >
@@ -73,17 +100,17 @@ const MobileMenu = () => {
           <AnimatePresence>
             {isMenuOpen && (
               <motion.div
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.2 }}
-                className="absolute top-full right-0 mt-2 w-48 bg-base-100 rounded-lg shadow-lg z-50 border border-base-300"
+                className="absolute top-full right-0 mt-2 w-48 bg-base-100 rounded-lg shadow-lg z-50"
               >
-                {menuLinks.map(({ name, path, icon }, index) => (
+                {signedInLinks.map(({ name, path, icon }) => (
                   <ProgressLink
-                    key={index}
+                    key={path}
                     href={path}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-base-200 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200"
                     onClick={() => {
                       setIsMenuOpen(false);
                       onItemClick();
@@ -98,15 +125,19 @@ const MobileMenu = () => {
           </AnimatePresence>
         </>
       ) : (
-        // Sign In Button
-        <ProgressLink
-          href={AuthPageUrls.signIn}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-base-200 transition-colors"
-          onClick={onItemClick}
-        >
-          <LogIn className="w-5 h-5" />
-          <span>Sign In</span>
-        </ProgressLink>
+        <>
+          {notSignedInLinks.map(({ name, path, icon }) => (
+            <ProgressLink
+              key={path}
+              href={path}
+              className="flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200"
+              onClick={onItemClick}
+            >
+              {icon}
+              <span>{name}</span>
+            </ProgressLink>
+          ))}
+        </>
       )}
     </div>
   );
