@@ -67,7 +67,7 @@ const ThemeChange: React.FC = () => {
       {themesVisible && (
         <div
           ref={themeContainerRef}
-          className="absolute top-7 right-2 w-48 bg-base-200 rounded-md shadow-lg py-1 h-[400px] overflow-y-auto flex flex-col gap-1 z-50 pl-2"
+          className="absolute top-7 right-2 w-48 bg-base-200 rounded-md shadow-lg py-1 h-[400px] overflow-y-auto flex flex-col gap-1 z-[1000] pl-2"
         >
           <h2 className="text-sm font-semibold w-full text-center p-2 bg-base-300">
             Select Theme

@@ -1,7 +1,7 @@
 "use client";
 
 import { Inter } from "next/font/google";
-import AuthLayout from "@/components/auth/AuthLayout";
+import AuthLayout from "@/components/Layouts/AuthLayout";
 import { usePathname } from "next/navigation";
 import { AUTH_IMAGE_LINKS } from "@/constants/imageLinks";
 const inter = Inter({ subsets: ["latin"] });

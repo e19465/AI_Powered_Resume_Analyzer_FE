@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
-import AuthFormTitle from "./AuthComponentTitle";
-import GoogleLoginButton from "./GoogleLoginButton";
+import AuthFormTitle from "../auth/AuthComponentTitle";
+import GoogleLoginButton from "../auth/GoogleLoginButton";
 ///////////////////////////////////////////////////////////////
 
 interface AuthLayoutProps {
