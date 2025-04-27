@@ -9,6 +9,7 @@ import {
   // User,
   // Settings,
   UserPlus,
+  Power,
 } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import {
@@ -18,6 +19,8 @@ import {
 } from "@/constants/pageUrls";
 import { SharedImageLinks } from "@/constants/imageLinks";
 import MobileMenu from "./MobileMenu";
+import Modal from "./Modal";
+import { useState } from "react";
 ///////////////////////////////////////////////////////////////
 
 // Signed in links
@@ -55,6 +58,7 @@ const notSignedInLinks = [
 
 const Navbar = () => {
   const isSignedIn = true; // Dummy authentication state
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <nav className="navbar w-full h-auto bg-base-100 shadow-lg fixed top-0 left-0 right-0 z-50">
@@ -126,7 +130,10 @@ const Navbar = () => {
                   <span>{name}</span>
                 </ProgressLink>
               ))}
-              <button className="flex items-center gap-2 text-primary hover:scale-105 transition-transform duration-200 cursor-pointer">
+              <button
+                className="flex items-center gap-2 text-primary hover:scale-105 transition-transform duration-200 cursor-pointer"
+                onClick={() => setIsModalOpen(true)}
+              >
                 <LogOut className="w-5 h-5" />
                 <span>Logout</span>
               </button>
@@ -149,6 +156,19 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         <MobileMenu />
+
+        {isModalOpen && (
+          <Modal
+            dialogQuestion="Are you sure you want to logout?"
+            handleClose={() => setIsModalOpen(false)}
+            isModelOpen={isModalOpen}
+            isLoading={false}
+            Icon={Power}
+            loadingText="Logging out..."
+            notLoadingText="Logout"
+            handleAccept={() => {}}
+          />
+        )}
       </div>
     </nav>
   );
