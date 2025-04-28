@@ -127,34 +127,39 @@ const SingleAnalysisPage = () => {
             <EmptyState />
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6">
-              {response.data.results.map((result, index) => (
-                <motion.div
-                  key={result.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
-                  }}
-                  className="relative"
-                >
-                  <DeleteIconButton
-                    onClick={() => handleOpenModal(result.analysis)}
-                  />
-                  <ResultCard
-                    result={{
-                      resume_id: result.resume_details.id,
-                      original_filename:
-                        result.resume_details.original_filename,
-                      file_url: result.resume_details.file,
-                      score: result.score,
-                      strengths: result.strengths,
-                      improvements: result.improvements,
+              {[...response.data.results]
+                .sort(
+                  (a, b) =>
+                    (b.is_best_match ? 1 : 0) - (a.is_best_match ? 1 : 0)
+                )
+                .map((result, index) => (
+                  <motion.div
+                    key={result.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.1,
                     }}
-                    isBestMatch={result.is_best_match}
-                  />
-                </motion.div>
-              ))}
+                    className="relative"
+                  >
+                    <DeleteIconButton
+                      onClick={() => handleOpenModal(result.analysis)}
+                    />
+                    <ResultCard
+                      result={{
+                        resume_id: result.resume_details.id,
+                        original_filename:
+                          result.resume_details.original_filename,
+                        file_url: result.resume_details.file,
+                        score: result.score,
+                        strengths: result.strengths,
+                        improvements: result.improvements,
+                      }}
+                      isBestMatch={result.is_best_match}
+                    />
+                  </motion.div>
+                ))}
             </div>
           )}
         </div>
