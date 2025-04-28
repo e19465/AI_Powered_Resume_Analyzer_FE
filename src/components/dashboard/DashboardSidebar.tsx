@@ -52,7 +52,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         <nav className="flex-1 overflow-y-auto p-4">
           <ul className="space-y-2">
             {menuItems.map((item) => {
-              const isActive = pathname === item.path;
+              const isActive =
+                pathname === item.path ||
+                (pathname.startsWith(item.path + "/") &&
+                  item.path !== "/dashboard");
               return (
                 <motion.li
                   key={item.path}
