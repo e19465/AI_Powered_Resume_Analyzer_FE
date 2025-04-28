@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ProgressLink } from "../../nprogress/NProgressHandler";
 import { useState } from "react";
 import Modal from "../../shared/Modal";
+import DeleteIconButton from "@/components/shared/DeleteIconButton";
 ///////////////////////////////////////////////////////////////
 
 interface AnalysisDashboardCardProps {
@@ -25,9 +26,16 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
 }) => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [analysisToDelete, setAnalysisToDelete] = useState<string | null>(null);
 
   const handleDelete = async () => {
     //TODO: Implement delete functionality
+    alert(analysisToDelete);
+  };
+
+  const handleOpenModal = (analysis: string): void => {
+    setAnalysisToDelete(analysis);
+    setIsModalOpen(true);
   };
 
   return (
@@ -52,15 +60,7 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
           </div>
 
           {/* Delete button - only shows on hover */}
-          <motion.button
-            whileHover={{ scale: 1.1, rotate: 5 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsModalOpen(true)}
-            className="absolute top-2 right-2 p-2 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-red-600 cursor-pointer"
-            data-tip="Delete"
-          >
-            <Trash2 size={20} />
-          </motion.button>
+          <DeleteIconButton onClick={() => handleOpenModal(analysis_uuid)} />
         </div>
 
         <div className="card-body p-4">

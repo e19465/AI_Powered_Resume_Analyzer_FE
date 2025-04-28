@@ -8,6 +8,7 @@ import DeleteAnalysisButton from "@/components/dashboard/analysis/DeleteAnalysis
 import EmptyState from "@/components/dashboard/analysis/EmptyState";
 import Modal from "@/components/shared/Modal";
 import { Trash2 } from "lucide-react";
+import DeleteIconButton from "@/components/shared/DeleteIconButton";
 
 const response = {
   success: true,
@@ -87,11 +88,24 @@ const response = {
 
 const SingleAnalysisPage = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isDeleteAllModalOpen, setIsDeleteAllModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAllAnalysesLoading, setIsAllAnalysesLoading] = useState(false);
+  const [analysisToDelete, setAnalysisToDelete] = useState<string | null>(null);
 
-  const handleDelete = () => {
+  const handleDeleteSingleAnalysis = () => {
     // TODO: Implement delete functionality
-    console.log("Delete analysis");
+    alert(analysisToDelete);
+  };
+
+  const handleDeleteAllAnalyses = () => {
+    // TODO: Implement delete functionality
+    alert("Delete all analyses");
+  };
+
+  const handleOpenModal = (analysis: string): void => {
+    setAnalysisToDelete(analysis);
+    setIsDeleteModalOpen(true);
   };
 
   return (
@@ -122,7 +136,11 @@ const SingleAnalysisPage = () => {
                     duration: 0.5,
                     delay: index * 0.1,
                   }}
+                  className="relative"
                 >
+                  <DeleteIconButton
+                    onClick={() => handleOpenModal(result.analysis)}
+                  />
                   <ResultCard
                     result={{
                       resume_id: result.resume_details.id,
@@ -142,7 +160,7 @@ const SingleAnalysisPage = () => {
         </div>
 
         {/* Bottom Section - Delete Button */}
-        <DeleteAnalysisButton onClick={() => setIsDeleteModalOpen(true)} />
+        <DeleteAnalysisButton onClick={() => setIsDeleteAllModalOpen(true)} />
       </motion.div>
 
       {isDeleteModalOpen && (
@@ -152,10 +170,24 @@ const SingleAnalysisPage = () => {
           handleClose={() => setIsDeleteModalOpen(false)}
           dialogQuestion="Are you sure you want to delete this analysis?"
           dialogText="This action cannot be undone. This analysis result with all data will be gone forever."
-          handleAccept={handleDelete}
+          handleAccept={handleDeleteSingleAnalysis}
           Icon={Trash2}
           loadingText="Deleting analysis..."
           notLoadingText="Delete Analysis"
+        />
+      )}
+
+      {isDeleteAllModalOpen && (
+        <Modal
+          isModelOpen={isDeleteAllModalOpen}
+          handleClose={() => setIsDeleteAllModalOpen(false)}
+          dialogQuestion="Are you sure you want to delete all analyses?"
+          dialogText="This action cannot be undone. All the data associated with this analysis will be lost permanently."
+          handleAccept={handleDeleteAllAnalyses}
+          Icon={Trash2}
+          loadingText="Deleting all analyses..."
+          notLoadingText="Delete All Analyses"
+          isLoading={isAllAnalysesLoading}
         />
       )}
     </>
