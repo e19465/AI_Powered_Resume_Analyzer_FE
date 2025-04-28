@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { motion } from "framer-motion";
 import JobDescription from "@/components/dashboard/analysis/JobDescription";
 import ResultCard from "@/components/analyzer/ResultCard";
@@ -9,6 +9,10 @@ import EmptyState from "@/components/dashboard/analysis/EmptyState";
 import Modal from "@/components/shared/Modal";
 import { Trash2 } from "lucide-react";
 import DeleteIconButton from "@/components/shared/DeleteIconButton";
+import DashboardPageContainer from "@/components/dashboard/DashboardPageContainer";
+interface SingleAnalysisPageProps {
+  params: Promise<{ analysis_uuid: string }>;
+}
 
 const response = {
   success: true,
@@ -82,11 +86,260 @@ const response = {
           uploaded_at: "2025-04-27T13:13:22.576493Z",
         },
       },
+      {
+        id: 31,
+        resume: 71,
+        job_description: 49,
+        score: 1.0,
+        strengths: [
+          "Project management and leadership experience in marketing roles",
+          "Strong educational background in business management",
+          "Effective communication and organizational skills",
+        ],
+        improvements: [
+          "Tailor the resume to highlight technical skills relevant to software engineering (e.g., programming languages, software development methodologies, tools).",
+          "Remove marketing-specific content (e.g., campaign management, brand consistency) and replace with software engineering projects or technical achievements.",
+          "Add certifications, coursework, or self-taught skills in computer science, algorithms, or software development.",
+          "Fix formatting inconsistencies (e.g., repeated contact info, unclear work experience timelines).",
+          "Include quantifiable achievements (e.g., software projects, code contributions, problem-solving examples).",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: false,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 71,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759601/resumes/4ce1b75b-714f-4237-bc3d-26c2fbe423bb.pdf",
+          original_filename: "Blue Simple Professional CV Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
+      {
+        id: 32,
+        resume: 72,
+        job_description: 49,
+        score: 7.5,
+        strengths: [
+          "Relevant full-stack development experience with technologies like Django, React, Express.js, MongoDB, and AWS.",
+          "Hands-on project contributions showcasing both frontend and backend skills (APIs, security with JWT, cloud integration).",
+          "Demonstrated teamwork through collaborative projects and leadership in hardware-software integration (e.g., Pera Ride).",
+          "Strong academic background with a 3.45 GPA in Computer Engineering.",
+          "Exposure to coding competitions (e.g., ACES), highlighting problem-solving abilities.",
+        ],
+        improvements: [
+          "Clarify education timeline (e.g., correct dates for university vs. school).",
+          "Improve formatting consistency (e.g., fix inconsistent spacing, standardize case usage).",
+          "Add quantifiable achievements in projects (e.g., performance metrics, user impact).",
+          "Simplify non-technical sections (e.g., reduce focus on football/societies).",
+          "Specify programming languages and tools under 'Technical Skills' instead of broad terms.",
+          "Ensure GitHub profile is accessible and includes relevant project repositories.",
+          "Remove references section unless explicitly requested by employer.",
+          "Fix spacing errors (e.g., 'M a r c h 2 0 2 4') for readability.",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: true,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 72,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759602/resumes/7cbf7bbf-c3a5-42ed-a4ab-a9e8dfb3c980.pdf",
+          original_filename: "Blue and White Clean and Professional Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
+      {
+        id: 33,
+        resume: 71,
+        job_description: 49,
+        score: 1.0,
+        strengths: [
+          "Project management and leadership experience in marketing roles",
+          "Strong educational background in business management",
+          "Effective communication and organizational skills",
+        ],
+        improvements: [
+          "Tailor the resume to highlight technical skills relevant to software engineering (e.g., programming languages, software development methodologies, tools).",
+          "Remove marketing-specific content (e.g., campaign management, brand consistency) and replace with software engineering projects or technical achievements.",
+          "Add certifications, coursework, or self-taught skills in computer science, algorithms, or software development.",
+          "Fix formatting inconsistencies (e.g., repeated contact info, unclear work experience timelines).",
+          "Include quantifiable achievements (e.g., software projects, code contributions, problem-solving examples).",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: false,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 71,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759601/resumes/4ce1b75b-714f-4237-bc3d-26c2fbe423bb.pdf",
+          original_filename: "Blue Simple Professional CV Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
+      {
+        id: 34,
+        resume: 72,
+        job_description: 49,
+        score: 7.5,
+        strengths: [
+          "Relevant full-stack development experience with technologies like Django, React, Express.js, MongoDB, and AWS.",
+          "Hands-on project contributions showcasing both frontend and backend skills (APIs, security with JWT, cloud integration).",
+          "Demonstrated teamwork through collaborative projects and leadership in hardware-software integration (e.g., Pera Ride).",
+          "Strong academic background with a 3.45 GPA in Computer Engineering.",
+          "Exposure to coding competitions (e.g., ACES), highlighting problem-solving abilities.",
+        ],
+        improvements: [
+          "Clarify education timeline (e.g., correct dates for university vs. school).",
+          "Improve formatting consistency (e.g., fix inconsistent spacing, standardize case usage).",
+          "Add quantifiable achievements in projects (e.g., performance metrics, user impact).",
+          "Simplify non-technical sections (e.g., reduce focus on football/societies).",
+          "Specify programming languages and tools under 'Technical Skills' instead of broad terms.",
+          "Ensure GitHub profile is accessible and includes relevant project repositories.",
+          "Remove references section unless explicitly requested by employer.",
+          "Fix spacing errors (e.g., 'M a r c h 2 0 2 4') for readability.",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: true,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 72,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759602/resumes/7cbf7bbf-c3a5-42ed-a4ab-a9e8dfb3c980.pdf",
+          original_filename: "Blue and White Clean and Professional Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
+      {
+        id: 35,
+        resume: 71,
+        job_description: 49,
+        score: 1.0,
+        strengths: [
+          "Project management and leadership experience in marketing roles",
+          "Strong educational background in business management",
+          "Effective communication and organizational skills",
+        ],
+        improvements: [
+          "Tailor the resume to highlight technical skills relevant to software engineering (e.g., programming languages, software development methodologies, tools).",
+          "Remove marketing-specific content (e.g., campaign management, brand consistency) and replace with software engineering projects or technical achievements.",
+          "Add certifications, coursework, or self-taught skills in computer science, algorithms, or software development.",
+          "Fix formatting inconsistencies (e.g., repeated contact info, unclear work experience timelines).",
+          "Include quantifiable achievements (e.g., software projects, code contributions, problem-solving examples).",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: false,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 71,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759601/resumes/4ce1b75b-714f-4237-bc3d-26c2fbe423bb.pdf",
+          original_filename: "Blue Simple Professional CV Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
+      {
+        id: 36,
+        resume: 72,
+        job_description: 49,
+        score: 7.5,
+        strengths: [
+          "Relevant full-stack development experience with technologies like Django, React, Express.js, MongoDB, and AWS.",
+          "Hands-on project contributions showcasing both frontend and backend skills (APIs, security with JWT, cloud integration).",
+          "Demonstrated teamwork through collaborative projects and leadership in hardware-software integration (e.g., Pera Ride).",
+          "Strong academic background with a 3.45 GPA in Computer Engineering.",
+          "Exposure to coding competitions (e.g., ACES), highlighting problem-solving abilities.",
+        ],
+        improvements: [
+          "Clarify education timeline (e.g., correct dates for university vs. school).",
+          "Improve formatting consistency (e.g., fix inconsistent spacing, standardize case usage).",
+          "Add quantifiable achievements in projects (e.g., performance metrics, user impact).",
+          "Simplify non-technical sections (e.g., reduce focus on football/societies).",
+          "Specify programming languages and tools under 'Technical Skills' instead of broad terms.",
+          "Ensure GitHub profile is accessible and includes relevant project repositories.",
+          "Remove references section unless explicitly requested by employer.",
+          "Fix spacing errors (e.g., 'M a r c h 2 0 2 4') for readability.",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: true,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 72,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759602/resumes/7cbf7bbf-c3a5-42ed-a4ab-a9e8dfb3c980.pdf",
+          original_filename: "Blue and White Clean and Professional Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
+      {
+        id: 37,
+        resume: 71,
+        job_description: 49,
+        score: 1.0,
+        strengths: [
+          "Project management and leadership experience in marketing roles",
+          "Strong educational background in business management",
+          "Effective communication and organizational skills",
+        ],
+        improvements: [
+          "Tailor the resume to highlight technical skills relevant to software engineering (e.g., programming languages, software development methodologies, tools).",
+          "Remove marketing-specific content (e.g., campaign management, brand consistency) and replace with software engineering projects or technical achievements.",
+          "Add certifications, coursework, or self-taught skills in computer science, algorithms, or software development.",
+          "Fix formatting inconsistencies (e.g., repeated contact info, unclear work experience timelines).",
+          "Include quantifiable achievements (e.g., software projects, code contributions, problem-solving examples).",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: false,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 71,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759601/resumes/4ce1b75b-714f-4237-bc3d-26c2fbe423bb.pdf",
+          original_filename: "Blue Simple Professional CV Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
+      {
+        id: 38,
+        resume: 72,
+        job_description: 49,
+        score: 7.5,
+        strengths: [
+          "Relevant full-stack development experience with technologies like Django, React, Express.js, MongoDB, and AWS.",
+          "Hands-on project contributions showcasing both frontend and backend skills (APIs, security with JWT, cloud integration).",
+          "Demonstrated teamwork through collaborative projects and leadership in hardware-software integration (e.g., Pera Ride).",
+          "Strong academic background with a 3.45 GPA in Computer Engineering.",
+          "Exposure to coding competitions (e.g., ACES), highlighting problem-solving abilities.",
+        ],
+        improvements: [
+          "Clarify education timeline (e.g., correct dates for university vs. school).",
+          "Improve formatting consistency (e.g., fix inconsistent spacing, standardize case usage).",
+          "Add quantifiable achievements in projects (e.g., performance metrics, user impact).",
+          "Simplify non-technical sections (e.g., reduce focus on football/societies).",
+          "Specify programming languages and tools under 'Technical Skills' instead of broad terms.",
+          "Ensure GitHub profile is accessible and includes relevant project repositories.",
+          "Remove references section unless explicitly requested by employer.",
+          "Fix spacing errors (e.g., 'M a r c h 2 0 2 4') for readability.",
+        ],
+        analysis_date: "2025-04-27T13:14:08.411169Z",
+        is_best_match: true,
+        analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+        resume_details: {
+          id: 72,
+          user: 2,
+          file: "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759602/resumes/7cbf7bbf-c3a5-42ed-a4ab-a9e8dfb3c980.pdf",
+          original_filename: "Blue and White Clean and Professional Resume.pdf",
+          uploaded_at: "2025-04-27T13:13:22.576493Z",
+        },
+      },
     ],
   },
 };
 
-const SingleAnalysisPage = () => {
+const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
+  const resolvedParams = use(params);
+  const { analysis_uuid } = resolvedParams;
+
+  console.log("Analysis UUID: ", analysis_uuid);
+
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isDeleteAllModalOpen, setIsDeleteAllModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -109,7 +362,7 @@ const SingleAnalysisPage = () => {
   };
 
   return (
-    <>
+    <DashboardPageContainer>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -195,7 +448,7 @@ const SingleAnalysisPage = () => {
           isLoading={isAllAnalysesLoading}
         />
       )}
-    </>
+    </DashboardPageContainer>
   );
 };
 

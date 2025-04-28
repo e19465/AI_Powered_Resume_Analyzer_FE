@@ -3,6 +3,7 @@
 import React from "react";
 import AnalysisDashboardCard from "@/components/dashboard/analysis/AnalysisDashboardCard";
 import { motion } from "framer-motion";
+import DashboardPageContainer from "@/components/dashboard/DashboardPageContainer";
 ///////////////////////////////////////////////////////////////
 
 // Define types for the response data
@@ -43,7 +44,7 @@ const response: ResponseData = {
 
 const PreviousAnalysesPage = () => {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <DashboardPageContainer>
       <h1 className="text-3xl font-bold mb-8">Previous Analyses</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -63,7 +64,7 @@ const PreviousAnalysesPage = () => {
           </motion.div>
         ))}
       </div>
-    </div>
+    </DashboardPageContainer>
   );
 };
 
