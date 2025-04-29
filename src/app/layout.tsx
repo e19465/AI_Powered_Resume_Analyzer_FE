@@ -4,7 +4,7 @@ import { ToastContainer } from "react-toastify";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import NProgressDoneComponent from "@/components/nprogress/NProgressDoneComponent";
-import ThemeProvider from "@/components/shared/ThemeProvider";
+import ThemeProvider from "@/utils/ThemeProvider";
 ///////////////////////////////////////////////////////////////
 
 const geistSans = Geist({

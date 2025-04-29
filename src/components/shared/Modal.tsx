@@ -55,7 +55,7 @@ const Modal: React.FC<ModalProps> = ({
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="text-2xl font-semibold text-base-content"
+                className="text-2xl font-semibold text-base-content text-center"
               >
                 {dialogQuestion}
               </motion.h2>

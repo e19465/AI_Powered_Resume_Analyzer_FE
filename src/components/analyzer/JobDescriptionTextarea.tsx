@@ -17,7 +17,7 @@ const JobDescriptionTextarea: React.FC<JobDescriptionTextareaProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="card bg-base-100 shadow-xl w-full"
+      className="card bg-base-100 shadow-xl w-full border border-primary/20"
     >
       <div className="card-body">
         <h2 className="card-title">Job Description</h2>
