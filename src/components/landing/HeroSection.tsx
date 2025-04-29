@@ -26,8 +26,9 @@ const HeroSection = () => {
         <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
           {/* Image Section */}
           <motion.div
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false }}
             initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             className="w-full md:w-1/2 max-w-lg mx-auto md:ml-auto md:mr-0"
           >
@@ -42,8 +43,9 @@ const HeroSection = () => {
 
           {/* Text Section */}
           <motion.div
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false }}
             initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="w-full md:w-1/2 text-center md:text-left space-y-6 p-6"
           >

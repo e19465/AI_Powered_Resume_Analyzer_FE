@@ -35,7 +35,7 @@ const TestimonialsSection = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl font-bold mb-4">What Our Users Say</h2>
@@ -50,17 +50,32 @@ const TestimonialsSection = () => {
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{
+                scale: 1.02,
+                y: -5,
+                transition: { duration: 0.2 },
+              }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               className="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow duration-300"
             >
-              <div className="card-body">
+              <motion.div
+                className="card-body"
+                whileHover={{
+                  backgroundColor: "rgba(var(--primary), 0.02)",
+                  transition: { duration: 0.2 },
+                }}
+              >
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="avatar placeholder">
+                  <motion.div
+                    className="avatar placeholder"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.2 }}
+                  >
                     <div className="bg-primary/10 text-primary rounded-full w-12 h-12">
                       {testimonial.avatar}
                     </div>
-                  </div>
+                  </motion.div>
                   <div>
                     <h3 className="font-bold">{testimonial.name}</h3>
                     <p className="text-sm text-base-content/70">
@@ -69,7 +84,7 @@ const TestimonialsSection = () => {
                   </div>
                 </div>
                 <p className="text-base-content/70">{testimonial.content}</p>
-              </div>
+              </motion.div>
             </motion.div>
           ))}
         </div>
