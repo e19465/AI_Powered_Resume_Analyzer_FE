@@ -162,7 +162,7 @@ const Navbar = () => {
                   href={path}
                   className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary"
                 >
-                  <span className="hidden lg:block">{icon}</span>
+                  <span className="hidden">{icon}</span>
                   <span>{name}</span>
                 </ProgressLink>
               ))}

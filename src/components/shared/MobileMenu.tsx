@@ -74,7 +74,7 @@ const notSignedInLinks = [
 ];
 
 const MobileMenu = () => {
-  const isSignedIn = true;
+  const isSignedIn = false;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
