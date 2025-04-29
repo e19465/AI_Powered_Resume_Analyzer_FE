@@ -9,7 +9,7 @@ const LogOutButton = ({ onClick }: { onClick: () => void }) => {
       onClick={onClick}
     >
       <LogOut className="w-5 h-5" />
-      <span className="hidden md:block">Logout</span>
+      <span className="hidden lg:block">Logout</span>
     </button>
   );
 };

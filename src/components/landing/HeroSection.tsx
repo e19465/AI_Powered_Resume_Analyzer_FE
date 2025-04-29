@@ -14,7 +14,10 @@ const HeroSection = () => {
   const isSignedIn = true;
 
   return (
-    <section className="w-full min-h-[60vh] flex items-center justify-center px-4 py-8 md:py-16 bg-base-300 relative overflow-hidden">
+    <section
+      className="w-full min-h-[60vh] flex items-center justify-center px-4 py-8 md:py-16 bg-base-300 relative overflow-hidden"
+      id="hero-section"
+    >
       <HeroBackground />
       <div className="container mx-auto relative z-10">
         <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
@@ -73,12 +76,12 @@ const HeroSection = () => {
                     ? TOOL_PAGE_URLS.RESUME_ANALYZER
                     : AUTH_PAGE_URLS.SIGN_IN
                 }
-                className="btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-primary hover:border-base-200 rounded-lg px-6"
+                className=""
               >
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center"
+                  className="inline-flex items-center btn gap-2 normal-case bg-gradient-to-r from-base-200 to-base-300 hover:from-base-300 hover:to-base-200 text-base-content font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-primary rounded-lg px-6"
                 >
                   Get Started
                   <ArrowRight className="ml-2 h-5 w-5" />

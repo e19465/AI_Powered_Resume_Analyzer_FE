@@ -10,9 +10,19 @@ import {
   // Settings,
   UserPlus,
   Power,
+  Info,
+  Mail,
+  DollarSign,
+  List,
+  FileText,
 } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import { AUTH_PAGE_URLS, DASHBOARD_PAGE_URLS } from "@/constants/pageUrls";
+import {
+  AUTH_PAGE_URLS,
+  COMMON_PAGE_URLS,
+  DASHBOARD_PAGE_URLS,
+  TOOL_PAGE_URLS,
+} from "@/constants/pageUrls";
 import MobileMenu from "./MobileMenu";
 import Modal from "./Modal";
 import { useState } from "react";
@@ -28,8 +38,13 @@ const signedInLinks = [
   {
     name: "Dashboard",
     path: DASHBOARD_PAGE_URLS.DASHBOARD,
-    icon: <LayoutDashboard className="w-5 h-5" />,
+    icon: <LayoutDashboard className="size-4 lg:size-5" />,
   },
+  // {
+  //   name: "Resume Analyzer",
+  //   path: TOOL_PAGE_URLS.RESUME_ANALYZER,
+  //   icon: <FileText className="w-5 h-5" />,
+  // },
   // {
   //   name: "Profile",
   //   path: DASHBOARD_PAGE_URLS.profile,
@@ -40,6 +55,29 @@ const signedInLinks = [
   //   path: DASHBOARD_PAGE_URLS.settings,
   //   icon: <Settings className="w-5 h-5" />,
   // },
+];
+
+const siteLinks = [
+  {
+    name: "About",
+    path: COMMON_PAGE_URLS.ABOUT,
+    icon: <Info className="w-5 h-5" />,
+  },
+  {
+    name: "Contact",
+    path: COMMON_PAGE_URLS.CONTACT,
+    icon: <Mail className="w-5 h-5" />,
+  },
+  {
+    name: "Pricing",
+    path: COMMON_PAGE_URLS.PRICING,
+    icon: <DollarSign className="w-5 h-5" />,
+  },
+  {
+    name: "Features",
+    path: COMMON_PAGE_URLS.FEATURES,
+    icon: <List className="w-5 h-5" />,
+  },
 ];
 
 // Not signed in links
@@ -57,7 +95,7 @@ const notSignedInLinks = [
 ];
 
 const Navbar = () => {
-  const isSignedIn = true; // Dummy authentication state
+  const isSignedIn = false; // Dummy authentication state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const pathname = usePathname();
   const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;
@@ -65,14 +103,30 @@ const Navbar = () => {
   return (
     <>
       <NavbarLayout>
-        <LogoWithText />
+        <div className="flex items-center">
+          <LogoWithText />
+        </div>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center justify-center gap-6">
+        {/* Desktop Navigation 1 */}
+        <div className="hidden md:flex items-center justify-center gap-3 lg:gap-6 flex-grow">
+          {siteLinks.map(({ name, path, icon }) => (
+            <ProgressLink
+              key={path}
+              href={path}
+              className="flex items-center gap-0 lg:gap-2 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
+            >
+              {/* {icon} */}
+              <span>{name}</span>
+            </ProgressLink>
+          ))}
+        </div>
+
+        {/* Desktop Navigation 2 */}
+        <div className="hidden md:flex items-center justify-center gap-2 lg:gap-4">
           {isSignedIn ? (
             <>
-              {/* Theme Change Button */}
               <ThemeChange />
+              {/* Theme Change Button */}
 
               {/* Signed in links */}
               {signedInLinks
@@ -87,7 +141,7 @@ const Navbar = () => {
                   <ProgressLink
                     key={path}
                     href={path}
-                    className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary"
+                    className="flex items-center gap-1 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
                   >
                     {icon}
                     <span>{name}</span>
@@ -106,9 +160,9 @@ const Navbar = () => {
                 <ProgressLink
                   key={path}
                   href={path}
-                  className="flex items-center gap-2 text-base-content hover:scale-105 transition-transform duration-200"
+                  className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary"
                 >
-                  {icon}
+                  <span className="hidden lg:block">{icon}</span>
                   <span>{name}</span>
                 </ProgressLink>
               ))}
@@ -117,7 +171,9 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu */}
-        <MobileMenu />
+        <div className="flex items-center">
+          <MobileMenu />
+        </div>
       </NavbarLayout>
       {isModalOpen && (
         <Modal

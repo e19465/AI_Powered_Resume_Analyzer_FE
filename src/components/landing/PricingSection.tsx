@@ -49,7 +49,7 @@ const pricingTiers = [
 
 const PricingSection = () => {
   return (
-    <section className="py-20 bg-base-100">
+    <section className="py-20 bg-base-100" id="pricing-section">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -61,7 +61,7 @@ const ThemeChange: React.FC = () => {
         title="Change theme"
         className="p-2 cursor-pointer hover:scale-105 transition-transform duration-200"
       >
-        <Palette className="size-6 text-primary" />
+        <Palette className="size-4 lg:size-5 text-primary" />
       </button>
 
       {themesVisible && (
