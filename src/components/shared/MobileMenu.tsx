@@ -1,13 +1,21 @@
 "use client";
 
 import {
+  DollarSign,
+  FileText,
+  Info,
   LogIn,
-  // User,
-  // Settings,
+  Mail,
+  Sparkles,
   UserPlus,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { DASHBOARD_PAGE_URLS, AUTH_PAGE_URLS } from "@/constants/pageUrls";
+import {
+  DASHBOARD_PAGE_URLS,
+  AUTH_PAGE_URLS,
+  COMMON_PAGE_URLS,
+  TOOL_PAGE_URLS,
+} from "@/constants/pageUrls";
 import { AnimatePresence } from "framer-motion";
 import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -17,20 +25,38 @@ import ThemeChange from "./ThemeChange";
 // Signed in links
 const signedInLinks = [
   {
+    name: "Analyze Resume",
+    path: TOOL_PAGE_URLS.RESUME_ANALYZER,
+    icon: <FileText className="w-5 h-5" />,
+  },
+  {
     name: "Dashboard",
     path: DASHBOARD_PAGE_URLS.DASHBOARD,
     icon: <LayoutDashboard className="w-5 h-5" />,
   },
-  //   {
-  //     name: "Profile",
-  //     path: DASHBOARD_PAGE_URLS.profile,
-  //     icon: <User className="w-5 h-5" />,
-  //   },
-  //   {
-  //     name: "Settings",
-  //     path: DASHBOARD_PAGE_URLS.settings,
-  //     icon: <Settings className="w-5 h-5" />,
-  //   },
+];
+
+const siteLinks = [
+  {
+    name: "About",
+    path: COMMON_PAGE_URLS.ABOUT,
+    icon: <Info className="w-5 h-5" />,
+  },
+  {
+    name: "Contact",
+    path: COMMON_PAGE_URLS.CONTACT,
+    icon: <Mail className="w-5 h-5" />,
+  },
+  {
+    name: "Features",
+    path: COMMON_PAGE_URLS.FEATURES,
+    icon: <Sparkles className="w-5 h-5" />,
+  },
+  {
+    name: "Pricing",
+    path: COMMON_PAGE_URLS.PRICING,
+    icon: <DollarSign className="w-5 h-5" />,
+  },
 ];
 
 // Not signed in links
@@ -48,7 +74,7 @@ const notSignedInLinks = [
 ];
 
 const MobileMenu = () => {
-  const isSignedIn = true;
+  const isSignedIn = false;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -73,78 +99,105 @@ const MobileMenu = () => {
       className="flex flex-row items-center justify-end gap-1 relative md:hidden"
       ref={menuRef}
     >
-      {isSignedIn ? (
-        <>
-          {/* Theme Change Button (always visible) */}
-          <ThemeChange />
+      {/* Theme Change Button (always visible) */}
+      <ThemeChange />
 
-          {/* Logout Button (always visible) */}
-          <button
-            className="flex items-center justify-center p-2 text-primary hover:scale-110 transition-transform duration-200"
-            onClick={onItemClick}
-            title="Logout"
-          >
-            <LogOut className="w-5 h-5" />
-          </button>
-
-          {/* Hamburger/X Menu Button */}
-          <button
-            className="flex items-center justify-center p-2 hover:scale-110 transition-transform duration-200"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            title={isMenuOpen ? "Close Menu" : "Open Menu"}
-          >
-            {isMenuOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
-
-          {/* Animated Menu Links */}
-          <AnimatePresence>
-            {isMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: 0 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.2 }}
-                className="absolute top-full right-0 mt-2 w-48 bg-base-100 rounded-lg shadow-lg z-50"
-              >
-                {signedInLinks.map(({ name, path, icon }) => (
-                  <ProgressLink
-                    key={path}
-                    href={path}
-                    className="flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200"
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      onItemClick();
-                    }}
-                  >
-                    {icon}
-                    <span>{name}</span>
-                  </ProgressLink>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </>
-      ) : (
-        <>
-          {notSignedInLinks.map(({ name, path, icon }) => (
-            <ProgressLink
-              key={path}
-              href={path}
-              className="flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200"
-              onClick={onItemClick}
-            >
-              {icon}
-              <span>{name}</span>
-            </ProgressLink>
-          ))}
-        </>
+      {/* Logout Button (visible only when signed in) */}
+      {isSignedIn && (
+        <button
+          className="flex items-center justify-center p-2 text-primary hover:scale-110 transition-transform duration-200"
+          onClick={onItemClick}
+          title="Logout"
+        >
+          <LogOut className="w-5 h-5" />
+        </button>
       )}
+
+      {/* Hamburger/X Menu Button */}
+      <button
+        className="flex items-center justify-center p-2 hover:scale-110 transition-transform duration-200"
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        title={isMenuOpen ? "Close Menu" : "Open Menu"}
+      >
+        {isMenuOpen ? (
+          <X className="w-5 h-5 text-primary" />
+        ) : (
+          <Menu className="w-5 h-5 text-primary" />
+        )}
+      </button>
+
+      {/* Animated Menu Links */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="absolute top-full right-0 mt-2 w-48 bg-base-100 rounded-lg shadow-lg z-50"
+          >
+            {/* Show signed in links only when user is signed in */}
+            {isSignedIn &&
+              signedInLinks.map(({ name, path, icon }) => (
+                <MobileMenuLink
+                  key={path}
+                  name={name}
+                  path={path}
+                  icon={icon}
+                  onClick={onItemClick}
+                />
+              ))}
+
+            {/* Show site links for all users */}
+            {siteLinks.map(({ name, path, icon }) => (
+              <MobileMenuLink
+                key={path}
+                name={name}
+                path={path}
+                icon={icon}
+                onClick={onItemClick}
+              />
+            ))}
+
+            {/* Show auth links only when not signed in */}
+            {!isSignedIn &&
+              notSignedInLinks.map(({ name, path, icon }) => (
+                <MobileMenuLink
+                  key={path}
+                  name={name}
+                  path={path}
+                  icon={icon}
+                  onClick={onItemClick}
+                />
+              ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
 
 export default MobileMenu;
+
+const MobileMenuLink = ({
+  name,
+  path,
+  icon,
+  onClick,
+}: {
+  name: string;
+  path: string;
+  icon: React.ReactNode;
+  onClick: () => void;
+}) => {
+  return (
+    <ProgressLink
+      href={path}
+      className="flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200"
+      onClick={onClick}
+    >
+      {icon}
+      <span>{name}</span>
+    </ProgressLink>
+  );
+};

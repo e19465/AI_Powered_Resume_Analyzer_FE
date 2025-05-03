@@ -9,6 +9,10 @@ export const AUTH_PAGE_URLS = {
 
 export const COMMON_PAGE_URLS = {
   HOME: "/",
+  FEATURES: "/#features-section",
+  HOW_IT_WORKS: "/#how-it-works-section",
+  PRICING: "/#pricing-section",
+  TESTIMONIALS: "/#testimonials-section",
   ABOUT: "/about-us",
   CONTACT: "/contact-us",
   PRIVACY_POLICY: "/privacy-policy",
@@ -18,6 +22,7 @@ export const COMMON_PAGE_URLS = {
 
 export const DASHBOARD_PAGE_URLS = {
   DASHBOARD: "/dashboard",
+  PROFILE: "/dashboard/profile",
 };
 
 export const TOOL_PAGE_URLS = {

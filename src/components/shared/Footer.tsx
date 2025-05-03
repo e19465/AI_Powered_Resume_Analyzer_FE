@@ -21,7 +21,7 @@ const Footer = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               className="flex flex-col items-center gap-2 justify-center"
             >
               <img
@@ -42,7 +42,7 @@ const Footer = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
               >
                 <ProgressLink
                   href={COMMON_PAGE_URLS.ABOUT}
@@ -55,7 +55,7 @@ const Footer = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
               >
                 <ProgressLink
                   href={COMMON_PAGE_URLS.PRIVACY_POLICY}
@@ -68,7 +68,7 @@ const Footer = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
               >
                 <ProgressLink
                   href={COMMON_PAGE_URLS.CONTACT}
@@ -129,7 +129,7 @@ const Footer = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
           >
             © {currentYear} Resume Analyzer. All rights reserved.
           </motion.p>
