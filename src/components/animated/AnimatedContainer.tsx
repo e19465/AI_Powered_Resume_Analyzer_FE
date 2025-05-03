@@ -20,7 +20,7 @@ const AnimatedContainer = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div
-      className="w-full h-full flex flex-col items-center justify-center text-center p-12 bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 relative overflow-hidden"
+      className="w-full h-full flex flex-col items-center justify-center text-center p-12 bg-base-300 relative overflow-hidden"
       suppressHydrationWarning
     >
       <motion.div
@@ -94,7 +94,7 @@ const AnimatedContainer = ({ children }: { children: React.ReactNode }) => {
         ))}
       </motion.div>
 
-      <div className="relative z-10 w-full max-w-2xl bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-8">
+      <div className="relative z-10 w-full max-w-2xl bg-primary/10 backdrop-blur-sm rounded-2xl shadow-xl p-8">
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
