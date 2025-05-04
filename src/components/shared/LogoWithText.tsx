@@ -22,26 +22,26 @@ const LogoWithText = () => {
           <motion.div
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-            className="p-1 bg-gradient-to-br from-primary to-secondary rounded-xl shadow-lg"
+            className="p-0.5 bg-gradient-to-br from-primary to-secondary rounded-lg shadow-md"
           >
             <Image
               src={SHARED_IMAGE_LINKS.LOGO}
               alt="Resume Analyzer Logo"
-              width={48}
-              height={48}
+              width={32}
+              height={32}
               className="rounded-lg hidden sm:block"
             />
             <Image
               src={SHARED_IMAGE_LINKS.LOGO}
               alt="Resume Analyzer Logo"
-              width={36}
-              height={36}
+              width={28}
+              height={28}
               className="rounded-lg sm:hidden"
             />
           </motion.div>
           <div className="flex-col hidden sm:flex">
             <motion.h1
-              className="text-sm sm:text-lg md:text-xl lg:text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
+              className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
@@ -49,7 +49,7 @@ const LogoWithText = () => {
               Resume Analyzer
             </motion.h1>
             <motion.p
-              className="text-[8px] sm:text-[10px] text-base-content/80 font-medium"
+              className="text-[8px] sm:text-[9px] text-base-content/70 font-normal"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
