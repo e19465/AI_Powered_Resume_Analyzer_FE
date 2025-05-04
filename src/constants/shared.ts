@@ -48,3 +48,5 @@ export const SOCIAL_MEDIA_LINKS = {
 };
 
 export const SLOGAN = "HIRE SMARTER | APPLY BETTER";
+
+export const MAX_FILES = 10;

@@ -4,6 +4,7 @@ import React, { useCallback } from "react";
 import { motion } from "framer-motion";
 import { Upload } from "lucide-react";
 import FileListItem from "./FileListItem";
+import { MAX_FILES } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 const ACCEPTED_FILE_TYPES = {
@@ -21,7 +22,6 @@ interface UploadAreaProps {
 
 ///////////////////////////////////////////////////////////////
 const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
-  const MAX_FILES = 10;
   const isMaxFilesReached = files.length >= MAX_FILES;
 
   const handleFileChange = useCallback(
