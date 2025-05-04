@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { GraduationCap, Briefcase, Mail } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { COMPANY_LOGO_LINKS } from "@/constants/imageLinks";
 import { SOCIAL_MEDIA_LINKS } from "@/constants/shared";
 import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
