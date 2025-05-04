@@ -8,6 +8,7 @@ import DashboardPageContainer from "@/components/dashboard/DashboardPageContaine
 
 // Define types for the response data
 type Analysis = {
+  title: string;
   analysis_uuid: string;
   resume_count: number;
   avg_score: number;
@@ -28,12 +29,14 @@ const response: ResponseData = {
   message: "Grouped results fetched successfully",
   data: [
     {
+      title: "Internship Selection",
       analysis_uuid: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
       resume_count: 2,
       avg_score: 4.25,
       date: "2025-04-27T13:14:08.411169Z",
     },
     {
+      title: "Candidate Selection",
       analysis_uuid: "65ba4b05-d564-430e-8c0f-faae147d2ba7",
       resume_count: 1,
       avg_score: 6.5,
@@ -56,7 +59,7 @@ const PreviousAnalysesPage = () => {
             transition={{ duration: 0.3, delay: index * 0.1 }}
           >
             <AnalysisDashboardCard
-              title={`Analysis ${index + 1}`}
+              title={analysis.title}
               date={analysis.date}
               score={analysis.avg_score}
               analysis_uuid={analysis.analysis_uuid}

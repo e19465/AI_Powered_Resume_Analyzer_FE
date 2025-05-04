@@ -16,9 +16,11 @@ interface AnalysisResult {
 ///////////////////////////////////////////////////////////////
 
 const AnalyzerResults = ({
+  title,
   results,
   bestMatch,
 }: {
+  title: string;
   results: AnalysisResult[];
   bestMatch: number;
 }) => {
@@ -27,6 +29,9 @@ const AnalyzerResults = ({
 
   return (
     <div className="space-y-6">
+      <h2 className="text-2xl font-semibold text-center text-primary bg-primary/10 p-2 rounded-lg">
+        {title}
+      </h2>
       {sortedResults.length > 0 ? (
         <motion.div
           initial={{ opacity: 0 }}

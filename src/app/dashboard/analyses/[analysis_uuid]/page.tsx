@@ -331,6 +331,7 @@ const response = {
         },
       },
     ],
+    title: "Internship Selection",
   },
 };
 
@@ -369,6 +370,10 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
         transition={{ duration: 0.5 }}
         className="container mx-auto px-4 py-8 space-y-8"
       >
+        <h1 className="text-2xl font-semibold text-center text-primary bg-primary/10 p-2 rounded-lg">
+          {response?.data?.title}
+        </h1>
+
         {/* Top Section - Job Description */}
         <JobDescription text={response.data.job_description.text} />
 

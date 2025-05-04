@@ -95,7 +95,7 @@ const notSignedInLinks = [
 ];
 
 const Navbar = () => {
-  const isSignedIn = false; // Dummy authentication state
+  const isSignedIn = true; // Dummy authentication state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const pathname = usePathname();
   const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;

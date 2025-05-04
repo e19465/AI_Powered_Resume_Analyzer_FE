@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import UploadArea from "@/components/analyzer/UploadArea";
 import JobDescriptionTextarea from "@/components/analyzer/JobDescriptionTextarea";
+import TitleInput from "@/components/analyzer/TitleInput";
 import AnalyzerResults from "@/components/analyzer/AnalyzerResults";
 import { FileSearch, Loader2, Sparkles } from "lucide-react";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
@@ -15,6 +16,7 @@ const response = {
   success: true,
   message: "Analysis results processed successfully",
   data: {
+    title: "Internship Selection",
     analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
     results: [
       {
@@ -68,6 +70,7 @@ const response = {
 const ResumeAnalyzerPage = () => {
   const [files, setFiles] = useState<File[]>([]);
   const [jobDescription, setJobDescription] = useState("");
+  const [title, setTitle] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [results, setResults] = useState<any>(response);
   const [isLoading, setIsLoading] = useState(true);
@@ -81,7 +84,7 @@ const ResumeAnalyzerPage = () => {
   };
 
   const handleAnalyze = async () => {
-    if (files.length === 0 || !jobDescription.trim()) return;
+    if (files.length === 0 || !jobDescription.trim() || !title.trim()) return;
 
     setIsAnalyzing(true);
     try {
@@ -90,6 +93,7 @@ const ResumeAnalyzerPage = () => {
         formData.append("resumes", file);
       });
       formData.append("jobDescription", jobDescription);
+      formData.append("title", title);
 
       // TODO: Implement actual API call
     } catch (error) {
@@ -175,6 +179,9 @@ const ResumeAnalyzerPage = () => {
 
           <div className="space-y-8">
             <UploadArea files={files} onFilesChange={handleFilesChange} />
+
+            <TitleInput value={title} onChange={setTitle} />
+
             <JobDescriptionTextarea
               value={jobDescription}
               onChange={handleJobDescriptionChange}
@@ -187,12 +194,16 @@ const ResumeAnalyzerPage = () => {
                 className={`btn btn-primary gap-2 ${
                   (files.length === 0 ||
                     !jobDescription.trim() ||
+                    !title.trim() ||
                     isAnalyzing) &&
                   "btn-disabled"
                 }`}
                 onClick={handleAnalyze}
                 disabled={
-                  files.length === 0 || !jobDescription.trim() || isAnalyzing
+                  files.length === 0 ||
+                  !jobDescription.trim() ||
+                  !title.trim() ||
+                  isAnalyzing
                 }
               >
                 {isAnalyzing ? (
@@ -211,8 +222,9 @@ const ResumeAnalyzerPage = () => {
 
             {results && (
               <AnalyzerResults
-                results={results.data.results}
-                bestMatch={results.data.best_match}
+                title={results?.data?.title}
+                results={results?.data?.results}
+                bestMatch={results?.data?.best_match}
               />
             )}
           </div>

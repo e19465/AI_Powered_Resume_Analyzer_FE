@@ -66,7 +66,10 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
         <div className="card-body p-4">
           {/* Title and View button container */}
           <div className="flex items-center justify-between mb-2">
-            <h3 className="card-title text-lg font-semibold truncate">
+            <h3
+              className="card-title text-sm text-primary font-semibold truncate"
+              title={title}
+            >
               {title}
             </h3>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
