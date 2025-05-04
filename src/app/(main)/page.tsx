@@ -4,6 +4,7 @@ import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import PricingSection from "@/components/landing/PricingSection";
 import NewsletterSection from "@/components/landing/NewsletterSection";
+///////////////////////////////////////////////////////////////
 
 const LandingPage = () => {
   return (

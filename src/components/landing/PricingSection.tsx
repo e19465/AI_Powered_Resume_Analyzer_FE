@@ -18,11 +18,11 @@ const pricingTiers = [
   },
   {
     name: "Pro",
-    price: "$9.99",
+    price: "$5.99",
     period: "/month",
     description: "Best for active job seekers",
     features: [
-      "5 resume analyses per month",
+      "20 resume analyses per month",
       "Advanced AI feedback",
       "ATS optimization",
       "Priority email support",
@@ -32,7 +32,7 @@ const pricingTiers = [
   },
   {
     name: "Enterprise",
-    price: "$29.99",
+    price: "$9.99",
     period: "/month",
     description: "For professionals and teams",
     features: [
