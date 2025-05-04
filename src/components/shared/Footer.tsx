@@ -120,8 +120,10 @@ const Footer = () => {
           {/* Contact Info */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact Info</h3>
-            <p className="mb-2">Email: sasinduresumeanalyser@gmail.com</p>
-            <p>Phone: +94 78 699 2786</p>
+            <p className="mb-2 text-sm">
+              Email: sasinduresumeanalyser@gmail.com
+            </p>
+            <p className="text-sm">Phone: +94 78 699 2786</p>
           </div>
         </div>
 
