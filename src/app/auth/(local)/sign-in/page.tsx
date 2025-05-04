@@ -5,28 +5,34 @@ import AuthUsefullLinkContainer from "@/components/auth/AuthUsefullLinkContainer
 import AuthPasswordField from "@/components/auth/AuthPasswordField";
 import AuthEmailField from "@/components/auth/AuthEmailField";
 import AuthFormSubmitButton from "@/components/auth/AuthFormSubmitButton";
-import { toast } from "react-toastify";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
+import authService from "@/services/AuthService";
+import { useRouter } from "next/navigation";
+import { setLoggedIn, clearLocalStorage } from "@/utils/localStorage";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import { DASHBOARD_PAGE_URLS } from "@/constants/pageUrls";
+import { setAuthCookie } from "@/utils/cookieStorage";
 ///////////////////////////////////////////////////////////////
 
 const LoginPage = () => {
+  const router = useRouter();
+  const { handleError, handleSuccess } = useResponseHandler();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       setLoading(true);
-      const bodyData = {
-        email,
-        password,
-      };
-      console.log("Form submitted:", bodyData);
-      toast.success("Login successful");
-    } catch (error) {
-      toast.error("Login failed");
-      console.error("Error submitting form:", error);
+      const response = await authService.login({ email, password });
+      setLoggedIn();
+      setAuthCookie(response.access);
+      handleSuccess(response, "Login successful");
+      router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
+    } catch (error: any) {
+      handleError(error.response.data, "Login failed");
+      clearLocalStorage();
     } finally {
       setLoading(false);
     }

@@ -17,13 +17,18 @@ class AuthService {
    */
   async login({ email, password }: { email: string; password: string }) {
     try {
-      const response = await axiosInstance.post("/user-auth/jwt/create/", {
-        email,
-        password,
-      });
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user-auth/jwt/create/`,
+        {
+          email,
+          password,
+        },
+        {
+          withCredentials: true,
+        }
+      );
       return response.data;
     } catch (err) {
-      console.error("Error in login: ", err);
       throw err;
     }
   }
@@ -38,7 +43,6 @@ class AuthService {
       const response = await axiosInstance.post("/user-auth/logout/");
       return response.data;
     } catch (err) {
-      console.error("Error in logout: ", err);
       throw err;
     }
   }
@@ -60,7 +64,6 @@ class AuthService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in refreshTokens: ", err);
       throw err;
     }
   }

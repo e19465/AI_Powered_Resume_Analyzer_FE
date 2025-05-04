@@ -19,7 +19,6 @@ class NewsLetterService {
       });
       return response.data;
     } catch (err) {
-      console.error("Error in subscribeToNewsLetter: ", err);
       throw err;
     }
   }
@@ -40,7 +39,6 @@ class NewsLetterService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in sendUnsubscribeEmail: ", err);
       throw err;
     }
   }
@@ -58,7 +56,6 @@ class NewsLetterService {
       });
       return response.data;
     } catch (err) {
-      console.error("Error in unsubscribeFromNewsLetter: ", err);
       throw err;
     }
   }
@@ -73,7 +70,6 @@ class NewsLetterService {
       const response = await axiosInstance.get("/newsletter/get-subscribers/");
       return response.data;
     } catch (err) {
-      console.error("Error in getNewsLetterSubscribers: ", err);
       throw err;
     }
   }

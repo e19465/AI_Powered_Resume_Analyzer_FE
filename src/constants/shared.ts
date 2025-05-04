@@ -1,10 +1,17 @@
 export const LOCAL_STORAGE_KEYS = {
   SELECTED_THEME: "selected-theme",
   PROMO_BANNER_CLOSED: "promo-banner-closed",
+  IS_LOGGED_IN: "is-logged-in",
+};
+
+export const COOKIE_KEYS = {
+  ACCESS_TOKEN: "access",
+  REFRESH_TOKEN: "refresh",
+  TOKEN: "token",
 };
 
 export const AppSettings = {
-  DEFAULT_THEME: "nord",
+  DEFAULT_THEME: "dark",
 };
 
 export const PROMO_BANNER_DURATION = 30 * 60 * 1000; // 30 minutes in milliseconds

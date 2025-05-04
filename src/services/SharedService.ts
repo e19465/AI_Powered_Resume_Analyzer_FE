@@ -31,7 +31,6 @@ class SharedService {
       });
       return response.data;
     } catch (err) {
-      console.error("Error in sendContactEmail: ", err);
       throw err;
     }
   }

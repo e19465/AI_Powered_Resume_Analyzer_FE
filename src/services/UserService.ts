@@ -22,7 +22,6 @@ class UserService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in sendActivationEmail: ", err);
       throw err;
     }
   }
@@ -43,7 +42,6 @@ class UserService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in activateAccount: ", err);
       throw err;
     }
   }
@@ -62,7 +60,6 @@ class UserService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in resetPassword: ", err);
       throw err;
     }
   }
@@ -77,7 +74,6 @@ class UserService {
       const response = await axiosInstance.get("/user-account/users/me/");
       return response.data;
     } catch (err) {
-      console.error("Error in getAccountDetails: ", err);
       throw err;
     }
   }
@@ -110,7 +106,6 @@ class UserService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in confirmPasswordReset: ", err);
       throw err;
     }
   }

@@ -1,13 +1,9 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
-import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
-import { globalErrorHandler } from "@/helpers/responseHelper";
 import AuthService from "@/services/AuthService";
-
-interface ErrorResponse {
-  success: boolean;
-  error?: string;
-  data?: any;
-}
+import { clearLocalStorage } from "@/utils/localStorage";
+import { clearSessionStorage } from "@/utils/sessionStorage";
+import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
+import { deleteAuthCookie } from "@/utils/cookieStorage";
 
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
@@ -30,8 +26,6 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   (response) => response, // Directly return successful responses.
   async (error: AxiosError) => {
-    console.error("Request error:", error);
-
     const originalRequest = error.config as CustomAxiosRequestConfig;
     if (
       (error.response?.status === 401 || error.response?.status === 403) &&
@@ -43,16 +37,10 @@ axiosInstance.interceptors.response.use(
         // Retry the original request after refreshing token
         return axiosInstance(originalRequest);
       } catch (refreshError) {
-        // Handle refresh errors
-        globalErrorHandler(
-          refreshError as ErrorResponse,
-          "Token refresh failed",
-          "Session Expired"
-        );
-
         // Clear all stored data
-        localStorage.clear();
-        sessionStorage.clear();
+        clearLocalStorage();
+        clearSessionStorage();
+        deleteAuthCookie();
 
         // Redirect to login page
         window.location.href = AUTH_PAGE_URLS.SIGN_IN;

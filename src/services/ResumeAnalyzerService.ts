@@ -19,7 +19,6 @@ class ResumeAnalyzerService {
       });
       return response.data;
     } catch (err) {
-      console.error("Error in analyzeResume: ", err);
       throw err;
     }
   }
@@ -34,7 +33,6 @@ class ResumeAnalyzerService {
       const response = await axiosInstance.get("/analyzer/group-results/");
       return response.data;
     } catch (err) {
-      console.error("Error in getAnalyzerGroupResults: ", err);
       throw err;
     }
   }
@@ -52,7 +50,6 @@ class ResumeAnalyzerService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in deleteAnalyzerGroup: ", err);
       throw err;
     }
   }
@@ -69,7 +66,6 @@ class ResumeAnalyzerService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in deleteAllAnalyzerGroupResults: ", err);
       throw err;
     }
   }
@@ -87,7 +83,6 @@ class ResumeAnalyzerService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in deleteAnalysisById: ", err);
       throw err;
     }
   }
@@ -105,7 +100,6 @@ class ResumeAnalyzerService {
       );
       return response.data;
     } catch (err) {
-      console.error("Error in getSingleAnalysisResult: ", err);
       throw err;
     }
   }

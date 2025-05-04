@@ -1,15 +1,8 @@
 "use client";
 
-import {
-  LayoutDashboard,
-  LogIn,
-  UserPlus,
-  Power,
-  ChevronDown,
-  FileText,
-} from "lucide-react";
+import { LayoutDashboard, Power, ChevronDown, FileText } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { ProgressLink } from "../nprogress/NProgressHandler";
@@ -26,6 +19,11 @@ import ThemeChange from "./ThemeChange";
 import LogoWithText from "./LogoWithText";
 import LogOutButton from "./LogOutButton";
 import NavbarLayout from "../Layouts/NavbarLayout";
+import authService from "@/services/AuthService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import { clearLocalStorage, isUserLoggedIn } from "@/utils/localStorage";
+import { deleteAuthCookie } from "@/utils/cookieStorage";
+import { clearSessionStorage } from "@/utils/sessionStorage";
 ///////////////////////////////////////////////////////////////
 
 const signedInLinks = [
@@ -63,12 +61,35 @@ const toolLinks = [
 ];
 
 const Navbar = () => {
-  const isSignedIn = true; // Replace with actual auth logic
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isSignedIn, setIsSignedIn] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
-  const pathname = usePathname();
-  const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { handleError, handleSuccess } = useResponseHandler();
   const toolsRef = useRef<HTMLDivElement>(null);
+  const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;
+
+  useEffect(() => {
+    setIsSignedIn(isUserLoggedIn());
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true);
+      const response = await authService.logout();
+      handleSuccess(response, "Logged out successfully");
+      deleteAuthCookie();
+      clearLocalStorage();
+      clearSessionStorage();
+      router.push(COMMON_PAGE_URLS.HOME);
+    } catch (error: any) {
+      handleError(error.response.data, "Logout failed");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -199,11 +220,11 @@ const Navbar = () => {
           dialogQuestion="Are you sure you want to logout?"
           handleClose={() => setIsModalOpen(false)}
           isModelOpen={isModalOpen}
-          isLoading={false}
+          isLoading={isLoggingOut}
           Icon={Power}
           loadingText="Logging out..."
           notLoadingText="Logout"
-          handleAccept={() => {}}
+          handleAccept={handleLogout}
         />
       )}
     </>
