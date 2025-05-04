@@ -1,5 +1,7 @@
 "use client";
 
+import HeadSection from "@/components/site/HeadSection";
+import SitePageContainer from "@/components/site/SitePageContainer";
 import { motion } from "framer-motion";
 import { Mail, MessageSquare, Send } from "lucide-react";
 import { useState } from "react";
@@ -49,28 +51,14 @@ const ContactUsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base-100">
-      {/* Hero Section */}
-      <section className="hero min-h-[40vh] bg-base-200">
-        <div className="hero-content text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-2xl"
-          >
-            <h1 className="text-5xl font-bold">Contact Us</h1>
-            <p className="py-6 text-xl">
-              Have a question or want to work together? Feel free to reach out!
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
+    <SitePageContainer
+      title="Get in Touch"
+      description="Have a question or want to work together? Feel free to reach out!"
+    >
       {/* Contact Form */}
       <div className="container mx-auto px-4 py-12">
         <motion.div {...fadeInUp} className="max-w-2xl mx-auto">
-          <div className="card bg-base-200 shadow-xl">
+          <div className="card bg-base-200 shadow-xl border border-primary/20">
             <div className="card-body">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Email Field */}
@@ -176,7 +164,7 @@ const ContactUsPage = () => {
           </div>
         </motion.div>
       </div>
-    </div>
+    </SitePageContainer>
   );
 };
 

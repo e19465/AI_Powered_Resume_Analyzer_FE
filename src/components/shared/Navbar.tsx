@@ -63,7 +63,7 @@ const toolLinks = [
 ];
 
 const Navbar = () => {
-  const isSignedIn = false; // Replace with actual auth logic
+  const isSignedIn = true; // Replace with actual auth logic
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
   const pathname = usePathname();

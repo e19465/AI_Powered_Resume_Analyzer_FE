@@ -8,6 +8,8 @@ import { SOCIAL_MEDIA_LINKS } from "@/constants/shared";
 import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
 import { ProgressLink } from "@/components/nprogress/NProgressHandler";
 import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
+import HeadSection from "@/components/site/HeadSection";
+import SitePageContainer from "@/components/site/SitePageContainer";
 
 const education = [
   {
@@ -57,26 +59,12 @@ const AboutUsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base-100">
-      {/* Hero Section */}
-      <section className="hero min-h-[60vh] bg-base-200">
-        <div className="hero-content text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-2xl"
-          >
-            <h1 className="text-5xl font-bold">About Me</h1>
-            <p className="py-6 text-xl">
-              A passionate Computer Engineer with full-stack development
+    <SitePageContainer
+      title="About Me"
+      description="A passionate Computer Engineer with full-stack development
               experience, dedicated to creating innovative and efficient
-              software solutions.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
+              software solutions."
+    >
       {/* Main Content */}
       <div className="container mx-auto px-4 py-12">
         {/* Education */}
@@ -196,7 +184,7 @@ const AboutUsPage = () => {
           </div>
         </motion.section>
       </div>
-    </div>
+    </SitePageContainer>
   );
 };
 

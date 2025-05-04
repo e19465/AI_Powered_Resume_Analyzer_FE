@@ -84,7 +84,7 @@ const Footer = () => {
 
           {/* Social Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
+            <h3 className="text-lg font-semibold mb-4">Social Media</h3>
             <div className="flex space-x-4">
               <motion.a
                 href={SOCIAL_MEDIA_LINKS.GITHUB}
@@ -120,8 +120,8 @@ const Footer = () => {
           {/* Contact Info */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact Info</h3>
-            <p className="mb-2">Email: support@resumeanalyzer.com</p>
-            <p>Phone: +1 (555) 123-4567</p>
+            <p className="mb-2">Email: sasinduresumeanalyser@gmail.com</p>
+            <p>Phone: +94 78 699 2786</p>
           </div>
         </div>
 

@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { Shield, Lock, Database, Cookie } from "lucide-react";
 import { ProgressLink } from "@/components/nprogress/NProgressHandler";
 import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
+import HeadSection from "@/components/site/HeadSection";
+import SitePageContainer from "@/components/site/SitePageContainer";
 
 const PrivacyPolicyPage = () => {
   const fadeInUp = {
@@ -56,25 +58,10 @@ const PrivacyPolicyPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-base-100">
-      {/* Hero Section */}
-      <section className="hero min-h-[40vh] bg-base-200">
-        <div className="hero-content text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-2xl"
-          >
-            <h1 className="text-5xl font-bold">Privacy Policy</h1>
-            <p className="py-6 text-xl">
-              Your privacy is important to us. Learn how we protect and manage
-              your data.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
+    <SitePageContainer
+      title="Privacy Policy"
+      description="Your privacy is important to us. Learn how we protect and manage your data."
+    >
       {/* Main Content */}
       <div className="container mx-auto px-4 py-12">
         <motion.div {...fadeInUp} className="max-w-4xl mx-auto space-y-8">
@@ -138,7 +125,7 @@ const PrivacyPolicyPage = () => {
           </div>
         </motion.div>
       </div>
-    </div>
+    </SitePageContainer>
   );
 };
 
