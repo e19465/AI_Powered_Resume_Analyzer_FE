@@ -60,7 +60,7 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
     };
 
     activateAccount();
-  }, [resolvedParams]);
+  }, [resolvedParams, uid, token]);
 
   return (
     <div className="h-screen w-full overflow-y-auto overflow-x-hidden">

@@ -16,6 +16,7 @@ import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 const NotFound404Page = () => {
+  const title = "Oops! The page you're looking for doesn't exist.";
   return (
     <div className="min-h-screen bg-gradient-to-br from-base-100 to-base-200 flex items-center justify-center p-4 relative overflow-hidden">
       {/* Large background shapes */}
@@ -185,7 +186,7 @@ const NotFound404Page = () => {
               transition={{ delay: 0.4 }}
               className="text-xl mt-4 text-base-content font-semibold"
             >
-              Oops! The page you're looking for doesn't exist.
+              {title}
             </motion.p>
 
             <motion.div

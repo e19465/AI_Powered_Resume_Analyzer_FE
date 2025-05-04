@@ -1,10 +1,13 @@
 export const LOCAL_STORAGE_KEYS = {
   SELECTED_THEME: "selected-theme",
+  PROMO_BANNER_CLOSED: "promo-banner-closed",
 };
 
 export const AppSettings = {
   DEFAULT_THEME: "nord",
 };
+
+export const PROMO_BANNER_DURATION = 30 * 60 * 1000; // 30 minutes in milliseconds
 
 // Theme set from daisyui
 export const THEMES = [

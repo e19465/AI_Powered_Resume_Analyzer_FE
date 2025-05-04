@@ -16,6 +16,9 @@ import Link from "next/link";
 ///////////////////////////////////////////////////////////////
 
 const ServerErrorPage = () => {
+  const title = "Oops! Something went wrong on our end.";
+  const description =
+    "Don't worry, our team has been notified and we're working to fix it.";
   return (
     <div className="min-h-screen bg-gradient-to-br from-base-100 to-base-200 flex items-center justify-center p-4 relative overflow-hidden">
       {/* Large background shapes */}
@@ -185,7 +188,7 @@ const ServerErrorPage = () => {
               transition={{ delay: 0.4 }}
               className="text-xl mt-4"
             >
-              Oops! Something went wrong on our end.
+              {title}
             </motion.p>
 
             <motion.p
@@ -194,8 +197,7 @@ const ServerErrorPage = () => {
               transition={{ delay: 0.5 }}
               className="text-lg mt-2 text-base-content font-semibold"
             >
-              Don't worry, our team has been notified and we're working to fix
-              it.
+              {description}
             </motion.p>
 
             <motion.div

@@ -1,7 +1,7 @@
 import React from "react";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
-import MainTitle from "@/components/shared/MainTitle";
+import PromoBanner from "@/components/shared/PromoBanner";
 ///////////////////////////////////////////////////////////////
 
 interface LayoutProps {
@@ -11,7 +11,7 @@ interface LayoutProps {
 export default function LandingLayout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
-      <MainTitle />
+      <PromoBanner />
       <div className="flex-1 relative">
         <Navbar />
         <section className="pts-[3.5rem] h-auto flex-grow">{children}</section>

@@ -1,7 +1,13 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
-import { globalErrorHandler } from "@/helpers/responseHandler";
+import { globalErrorHandler } from "@/helpers/responseHelper";
 import AuthService from "@/services/AuthService";
+
+interface ErrorResponse {
+  success: boolean;
+  error?: string;
+  data?: any;
+}
 
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
@@ -39,7 +45,7 @@ axiosInstance.interceptors.response.use(
       } catch (refreshError) {
         // Handle refresh errors
         globalErrorHandler(
-          refreshError,
+          refreshError as ErrorResponse,
           "Token refresh failed",
           "Session Expired"
         );

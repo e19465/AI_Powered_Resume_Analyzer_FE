@@ -5,6 +5,9 @@ import { Send } from "lucide-react";
 ///////////////////////////////////////////////////////////////////////
 
 const NewsLetterActivatingSuccess = () => {
+  const title = "Successfully Subscribed!";
+  const message =
+    "Thank you for subscribing! You'll now receive the latest updates and tips about resume optimization directly to your inbox.";
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -27,7 +30,7 @@ const NewsLetterActivatingSuccess = () => {
         transition={{ delay: 0.3 }}
         className="text-2xl font-bold text-success mb-2"
       >
-        Successfully Subscribed!
+        {title}
       </motion.h2>
       <motion.p
         initial={{ opacity: 0, y: 10 }}
@@ -35,8 +38,7 @@ const NewsLetterActivatingSuccess = () => {
         transition={{ delay: 0.4 }}
         className="text-base-content/70"
       >
-        Thank you for subscribing! You'll now receive the latest updates and
-        tips about resume optimization directly to your inbox.
+        {message}
       </motion.p>
     </motion.div>
   );

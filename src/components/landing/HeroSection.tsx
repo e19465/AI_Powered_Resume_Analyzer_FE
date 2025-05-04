@@ -7,11 +7,16 @@ import { ProgressLink } from "../nprogress/NProgressHandler";
 import { AUTH_PAGE_URLS, TOOL_PAGE_URLS } from "@/constants/pageUrls";
 import { SLOGAN } from "@/constants/shared";
 import HeroBackground from "./sub_components/HeroBackground";
+import Image from "next/image";
 ///////////////////////////////////////////////////////////////
 
 const HeroSection = () => {
   //TODO: implement actual authentication
   const isSignedIn = true;
+
+  const title = "AI-Powered Resume Analysis";
+  const description =
+    "Elevate your resume with AI-powered analysis. Get instant feedback on your CV's effectiveness, optimize it for job applications, and help recruiters find the perfect match for their positions.";
 
   return (
     <section
@@ -30,10 +35,12 @@ const HeroSection = () => {
             className="w-full md:w-1/2 max-w-lg mx-auto md:ml-auto md:mr-0"
           >
             <div className="relative">
-              <img
+              <Image
                 src={SHARED_IMAGE_LINKS.HERO}
                 alt="Business Illustration"
                 className="w-full h-auto max-h-[500px] object-contain"
+                width={500}
+                height={500}
               />
             </div>
           </motion.div>
@@ -48,7 +55,7 @@ const HeroSection = () => {
           >
             <div className="space-y-2">
               <h1 className="text-3xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-tight">
-                AI-Powered Resume Analysis
+                {title}
               </h1>
               <div className="divider divider-primary w-24 mx-auto md:mx-0"></div>
             </div>
@@ -61,10 +68,7 @@ const HeroSection = () => {
 
             <div className="prose prose-lg">
               <p className="text-base-content/80 leading-relaxed">
-                Elevate your resume with AI-powered analysis. Get instant
-                feedback on your CV's effectiveness, optimize it for job
-                applications, and help recruiters find the perfect match for
-                their positions.
+                {description}
               </p>
             </div>
 

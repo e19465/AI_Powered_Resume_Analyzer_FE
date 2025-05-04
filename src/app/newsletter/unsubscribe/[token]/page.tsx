@@ -59,7 +59,7 @@ const UnsubscribePage = ({ params }: UnsubscribePageProps) => {
     };
 
     activateAccount();
-  }, [resolvedParams]);
+  }, [resolvedParams, token]);
 
   return (
     <div className="h-screen w-full overflow-y-auto overflow-x-hidden">

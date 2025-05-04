@@ -67,12 +67,36 @@ const response = {
   },
 };
 
+interface ResumeAnalyzerResult {
+  score: number;
+  strengths: string[];
+  improvements: string[];
+  resume_id: number;
+  original_filename: string;
+  file_url: string;
+}
+
+interface ResumeAnalyzerResponse {
+  success: boolean;
+  message: string;
+  data: {
+    title: string;
+    analysis: string;
+    results: ResumeAnalyzerResult[];
+    best_match: number;
+  };
+}
+
+///////////////////////////////////////////////////////////////
+
 const ResumeAnalyzerPage = () => {
   const [files, setFiles] = useState<File[]>([]);
   const [jobDescription, setJobDescription] = useState("");
   const [title, setTitle] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [results, setResults] = useState<any>(response);
+  const [results, setResults] = useState<ResumeAnalyzerResponse | null>(
+    response
+  );
   const [isLoading, setIsLoading] = useState(true);
 
   const handleFilesChange = (newFiles: File[]) => {

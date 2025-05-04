@@ -24,10 +24,12 @@ const Footer = () => {
               viewport={{ once: false }}
               className="flex flex-col items-center gap-2 justify-center"
             >
-              <img
+              <Image
                 src={SHARED_IMAGE_LINKS.LOGO}
                 alt="Resume Analyzer Logo"
                 className="h-12 w-auto rounded-md"
+                width={500}
+                height={500}
               />
               <h2 className="text-xl font-bold">Resume Analyzer</h2>
               <h6 className="text-sm text-gray-500 uppercase">{SLOGAN}</h6>

@@ -1,15 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import { ProgressLink } from "../nprogress/NProgressHandler";
+import {
+  isPromoBannerClosed,
+  setPromoBannerClosed,
+} from "@/utils/localStorage";
+///////////////////////////////////////////////////////////////
 
-const MainTitle = () => {
+const PromoBanner = () => {
   const title =
     "Stay connected with us, we introduce more features and tools soon";
   const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    if (isPromoBannerClosed()) {
+      setIsVisible(false);
+    }
+  }, []);
+
+  const handleClose = () => {
+    setIsVisible(false);
+    setPromoBannerClosed(Date.now().toString());
+  };
 
   return (
     <AnimatePresence>
@@ -33,7 +48,7 @@ const MainTitle = () => {
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            onClick={() => setIsVisible(false)}
+            onClick={handleClose}
             className="btn btn-ghost btn-sm"
             aria-label="Close announcement"
           >
@@ -45,4 +60,4 @@ const MainTitle = () => {
   );
 };
 
-export default MainTitle;
+export default PromoBanner;

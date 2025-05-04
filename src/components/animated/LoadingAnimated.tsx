@@ -21,7 +21,7 @@ const LoadingAnimated = ({ titles, heading }: LoadingAnimatedProps) => {
     }, 2500);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [titles]);
 
   return (
     <div>

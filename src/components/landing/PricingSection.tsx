@@ -48,6 +48,8 @@ const pricingTiers = [
 ];
 
 const PricingSection = () => {
+  const title = "Simple, Transparent Pricing";
+  const subtitle = "Choose the plan that's right for you";
   return (
     <section className="py-20 bg-base-100" id="pricing-section">
       <div className="container mx-auto px-4">
@@ -58,12 +60,8 @@ const PricingSection = () => {
           viewport={{ once: false }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold mb-4">
-            Simple, Transparent Pricing
-          </h2>
-          <p className="text-lg text-base-content/70">
-            Choose the plan that's right for you
-          </p>
+          <h2 className="text-4xl font-bold mb-4">{title}</h2>
+          <p className="text-lg text-base-content/70">{subtitle}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

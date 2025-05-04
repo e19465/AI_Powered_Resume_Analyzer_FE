@@ -4,14 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import {
-  LayoutDashboard,
-  Upload,
-  FileText,
-  Settings,
-  BarChart2,
-  HelpCircle,
-} from "lucide-react";
+import { LayoutDashboard, BarChart2 } from "lucide-react";
 
 interface DashboardSidebarProps {
   isOpen: boolean;

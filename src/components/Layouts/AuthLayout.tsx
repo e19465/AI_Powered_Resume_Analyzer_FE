@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import AuthFormTitle from "../auth/AuthComponentTitle";
 import GoogleLoginButton from "../auth/GoogleLoginButton";
+import Image from "next/image";
 ///////////////////////////////////////////////////////////////
 
 interface AuthLayoutProps {
@@ -18,10 +19,12 @@ const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
           {/* Image Container - Hidden on small and medium screens */}
           <div className="hidden md:block w-full md:w-1/2">
             <div className="h-full relative w-full overflow-hidden flex flex-col items-center justify-center rounded-l-md shadow-md bg-gradient-to-r from-primary to-primary/50">
-              <img
+              <Image
                 src={imageUrl}
                 alt="Auth illustration"
                 className="w-[80%] h-[80%] object-cover rounded-lg"
+                width={500}
+                height={500}
               />
               <AuthFormTitle />
             </div>

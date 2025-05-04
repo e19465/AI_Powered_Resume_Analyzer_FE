@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import DashboardSidebar from "../dashboard/DashboardSidebar";
 import DashboardNavbar from "../dashboard/DashboardNavbar";
 import Footer from "../shared/Footer";
+import PromoBanner from "../shared/PromoBanner";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -18,7 +19,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-base-100 flex flex-col">
+    <div className="h-screen bg-base-100 flex flex-col overflow-hidden">
       {/* Overlay */}
       <AnimatePresence>
         {isSidebarOpen && (
@@ -31,6 +32,9 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           />
         )}
       </AnimatePresence>
+
+      {/* Promo Banner */}
+      <PromoBanner />
 
       {/* Dashboard Navbar */}
       <DashboardNavbar onMenuClick={toggleSidebar} />

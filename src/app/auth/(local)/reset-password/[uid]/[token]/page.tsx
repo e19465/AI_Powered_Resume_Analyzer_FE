@@ -29,7 +29,7 @@ const ResetPasswordPage = ({ params }: ResetPasswordPageProps) => {
     router.push(AUTH_PAGE_URLS.FORGOT_PASSWORD);
   }
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       setLoading(true);

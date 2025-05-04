@@ -5,6 +5,11 @@ import { CheckCircle2 } from "lucide-react";
 ///////////////////////////////////////////////////////////////////////
 
 const NewsLetterAlreadySubscriber = () => {
+  const title = "You're Already Subscribed!";
+  const message =
+    "Thank you for being a valued subscriber! You're already receiving our latest updates and tips about resume optimization.";
+  const contactMessage =
+    "Want to update your preferences? Contact us at support@resumeanalyzer.com";
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -27,7 +32,7 @@ const NewsLetterAlreadySubscriber = () => {
         transition={{ delay: 0.3 }}
         className="text-2xl font-bold text-info mb-2"
       >
-        You're Already Subscribed!
+        {title}
       </motion.h2>
       <motion.p
         initial={{ opacity: 0, y: 10 }}
@@ -35,8 +40,7 @@ const NewsLetterAlreadySubscriber = () => {
         transition={{ delay: 0.4 }}
         className="text-base-content/70"
       >
-        Thank you for being a valued subscriber! You're already receiving our
-        latest updates and tips about resume optimization.
+        {message}
       </motion.p>
       <motion.p
         initial={{ opacity: 0 }}
@@ -44,8 +48,7 @@ const NewsLetterAlreadySubscriber = () => {
         transition={{ delay: 0.5 }}
         className="text-sm text-base-content/70 mt-4"
       >
-        Want to update your preferences? Contact us at
-        support@resumeanalyzer.com
+        {contactMessage}
       </motion.p>
     </motion.div>
   );

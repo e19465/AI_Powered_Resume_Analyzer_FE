@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Trash2, Eye } from "lucide-react";
-import { formatDateString } from "@/helpers/shared";
+import { formatDateString } from "@/utils/shared";
 import Image from "next/image";
 import { ProgressLink } from "../../nprogress/NProgressHandler";
 import { useState } from "react";
