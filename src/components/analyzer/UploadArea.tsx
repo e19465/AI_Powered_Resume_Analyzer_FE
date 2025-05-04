@@ -21,13 +21,24 @@ interface UploadAreaProps {
 
 ///////////////////////////////////////////////////////////////
 const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
+  const MAX_FILES = 10;
+  const isMaxFilesReached = files.length >= MAX_FILES;
+
   const handleFileChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const newFiles = Array.from(e.target.files || []);
       const validFiles = newFiles.filter((file) =>
         Object.keys(ACCEPTED_FILE_TYPES).includes(file.type)
       );
-      onFilesChange([...files, ...validFiles]);
+
+      // Only add files if we haven't reached the limit
+      if (files.length + validFiles.length <= MAX_FILES) {
+        onFilesChange([...files, ...validFiles]);
+      } else {
+        // If trying to add more than allowed, only add up to the limit
+        const remainingSlots = MAX_FILES - files.length;
+        onFilesChange([...files, ...validFiles.slice(0, remainingSlots)]);
+      }
     },
     [onFilesChange, files]
   );
@@ -46,7 +57,15 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
       const validFiles = droppedFiles.filter((file) =>
         Object.keys(ACCEPTED_FILE_TYPES).includes(file.type)
       );
-      onFilesChange([...files, ...validFiles]);
+
+      // Only add files if we haven't reached the limit
+      if (files.length + validFiles.length <= MAX_FILES) {
+        onFilesChange([...files, ...validFiles]);
+      } else {
+        // If trying to add more than allowed, only add up to the limit
+        const remainingSlots = MAX_FILES - files.length;
+        onFilesChange([...files, ...validFiles.slice(0, remainingSlots)]);
+      }
     },
     [onFilesChange, files]
   );
@@ -79,8 +98,13 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
                   and drop
                 </p>
                 <p className="text-xs text-base-content/60">
-                  PDF, DOC, DOCX files only
+                  PDF, DOC, DOCX files only (max {MAX_FILES} files)
                 </p>
+                {isMaxFilesReached && (
+                  <p className="text-xs text-error mt-1">
+                    Maximum {MAX_FILES} files reached
+                  </p>
+                )}
               </div>
               <input
                 id="dropzone-file"
@@ -89,6 +113,7 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
                 multiple
                 accept={Object.values(ACCEPTED_FILE_TYPES).flat().join(",")}
                 onChange={handleFileChange}
+                disabled={isMaxFilesReached}
               />
             </label>
           </div>
