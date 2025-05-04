@@ -17,3 +17,9 @@ export const SHARED_IMAGE_LINKS = {
   DOCX: "/icons/docx.svg",
   PDF: "/icons/pdf.svg",
 };
+
+export const COMPANY_LOGO_LINKS = {
+  PERADENIYA_UNIVERSITY: "/images/pera.png",
+  XOFTIFY: "/images/xoftify.jpg",
+  GEEVEO: "/images/geveo.jpg",
+};

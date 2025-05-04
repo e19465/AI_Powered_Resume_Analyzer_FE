@@ -50,7 +50,7 @@ const Footer = () => {
                   href={COMMON_PAGE_URLS.ABOUT}
                   className="hover:text-primary transition-colors"
                 >
-                  About Us
+                  About
                 </ProgressLink>
               </motion.li>
               <motion.li
@@ -76,7 +76,7 @@ const Footer = () => {
                   href={COMMON_PAGE_URLS.CONTACT}
                   className="hover:text-primary transition-colors"
                 >
-                  Contact Us
+                  Contact
                 </ProgressLink>
               </motion.li>
             </ul>
