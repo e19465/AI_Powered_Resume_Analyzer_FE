@@ -8,6 +8,10 @@ import {
   ChevronDown,
   FileText,
 } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import {
   AUTH_PAGE_URLS,
@@ -15,72 +19,39 @@ import {
   DASHBOARD_PAGE_URLS,
   TOOL_PAGE_URLS,
 } from "@/constants/pageUrls";
+
 import MobileMenu from "./MobileMenu";
 import Modal from "./Modal";
-import { useState, useRef, useEffect } from "react";
 import ThemeChange from "./ThemeChange";
-import { usePathname } from "next/navigation";
 import LogoWithText from "./LogoWithText";
 import LogOutButton from "./LogOutButton";
 import NavbarLayout from "../Layouts/NavbarLayout";
-import { motion, AnimatePresence } from "framer-motion";
 ///////////////////////////////////////////////////////////////
 
-// Signed in links
 const signedInLinks = [
   {
     name: "Dashboard",
     path: DASHBOARD_PAGE_URLS.DASHBOARD,
     icon: <LayoutDashboard className="size-4 lg:size-5" />,
   },
-  // {
-  //   name: "Resume Analyzer",
-  //   path: TOOL_PAGE_URLS.RESUME_ANALYZER,
-  //   icon: <FileText className="w-5 h-5" />,
-  // },
-  // {
-  //   name: "Profile",
-  //   path: DASHBOARD_PAGE_URLS.profile,
-  //   icon: <User className="w-5 h-5" />,
-  // },
-  // {
-  //   name: "Settings",
-  //   path: DASHBOARD_PAGE_URLS.settings,
-  //   icon: <Settings className="w-5 h-5" />,
-  // },
+];
+
+const notSignedInLinks = [
+  {
+    name: "Sign in",
+    path: AUTH_PAGE_URLS.SIGN_IN,
+  },
+  {
+    name: "Get started",
+    path: AUTH_PAGE_URLS.SIGN_UP,
+  },
 ];
 
 const siteLinks = [
-  {
-    name: "About",
-    path: COMMON_PAGE_URLS.ABOUT,
-  },
-  {
-    name: "Contact",
-    path: COMMON_PAGE_URLS.CONTACT,
-  },
-  {
-    name: "Pricing",
-    path: COMMON_PAGE_URLS.PRICING,
-  },
-  {
-    name: "Features",
-    path: COMMON_PAGE_URLS.FEATURES,
-  },
-];
-
-// Not signed in links
-const notSignedInLinks = [
-  {
-    name: "Sign In",
-    path: AUTH_PAGE_URLS.SIGN_IN,
-    icon: <LogIn className="w-5 h-5" />,
-  },
-  {
-    name: "Sign Up",
-    path: AUTH_PAGE_URLS.SIGN_UP,
-    icon: <UserPlus className="w-5 h-5" />,
-  },
+  { name: "About", path: COMMON_PAGE_URLS.ABOUT },
+  { name: "Contact", path: COMMON_PAGE_URLS.CONTACT },
+  { name: "Pricing", path: COMMON_PAGE_URLS.PRICING },
+  { name: "Features", path: COMMON_PAGE_URLS.FEATURES },
 ];
 
 const toolLinks = [
@@ -92,7 +63,7 @@ const toolLinks = [
 ];
 
 const Navbar = () => {
-  const isSignedIn = true; // Dummy authentication state
+  const isSignedIn = false; // Replace with actual auth logic
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
   const pathname = usePathname();
@@ -113,22 +84,44 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const renderProgressLinks = (
+    links: Array<{ name: string; path: string; icon?: React.ReactNode }>,
+    excludePath = ""
+  ) =>
+    links
+      .filter(({ path }) => path !== excludePath)
+      .map(({ name, path, icon }) => (
+        <ProgressLink
+          key={path}
+          href={path}
+          className={`flex items-center gap-1 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base ${
+            icon
+              ? ""
+              : "px-3 py-1.5 rounded-md bg-primary/10 text-primary hover:bg-primary-focus"
+          }`}
+        >
+          {icon}
+          <span>{name}</span>
+        </ProgressLink>
+      ));
+
   return (
     <>
       <NavbarLayout>
+        {/* Logo */}
         <div className="flex items-center">
           <LogoWithText />
         </div>
 
-        {/* Desktop Navigation 1 */}
+        {/* Center Navigation */}
         <div className="hidden md:flex items-center justify-center gap-3 lg:gap-6 flex-grow">
           {/* Tools Dropdown */}
           <div className="relative" ref={toolsRef}>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => setIsToolsOpen(!isToolsOpen)}
-              className="flex items-center gap-1 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
+              onClick={() => setIsToolsOpen((prev) => !prev)}
+              className="flex items-center gap-1 text-primary text-sm lg:text-base cursor-pointer"
             >
               <span>Tools</span>
               <ChevronDown
@@ -156,7 +149,7 @@ const Navbar = () => {
                         onClick={() => setIsToolsOpen(false)}
                       >
                         {icon}
-                        <span>{name}</span>
+                        {name}
                       </ProgressLink>
                     ))}
                   </div>
@@ -165,70 +158,42 @@ const Navbar = () => {
             </AnimatePresence>
           </div>
 
+          {/* Static Site Links */}
           {siteLinks.map(({ name, path }) => (
             <ProgressLink
               key={path}
               href={path}
-              className="flex items-center gap-0 lg:gap-2 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
+              className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
             >
-              <span>{name}</span>
+              {name}
             </ProgressLink>
           ))}
         </div>
 
-        {/* Desktop Navigation 2 */}
+        {/* Right Navigation */}
         <div className="hidden md:flex items-center justify-center gap-2 lg:gap-4">
+          <ThemeChange />
+
           {isSignedIn ? (
             <>
-              <ThemeChange />
-
-              {/* Signed in links */}
-              {signedInLinks
-                .filter(
-                  (link) =>
-                    !(
-                      isInDashboard &&
-                      link.path === DASHBOARD_PAGE_URLS.DASHBOARD
-                    )
-                )
-                .map(({ name, path, icon }) => (
-                  <ProgressLink
-                    key={path}
-                    href={path}
-                    className="flex items-center gap-1 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
-                  >
-                    {icon}
-                    <span>{name}</span>
-                  </ProgressLink>
-                ))}
-
-              {/* Logout Button */}
+              {renderProgressLinks(
+                signedInLinks,
+                isInDashboard ? pathname : ""
+              )}
               <LogOutButton onClick={() => setIsModalOpen(true)} />
             </>
           ) : (
-            <>
-              {/* Theme Change Button */}
-              <ThemeChange />
-              {/* Not signed in links */}
-              {notSignedInLinks.map(({ name, path, icon }) => (
-                <ProgressLink
-                  key={path}
-                  href={path}
-                  className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary"
-                >
-                  <span className="hidden">{icon}</span>
-                  <span>{name}</span>
-                </ProgressLink>
-              ))}
-            </>
+            renderProgressLinks(notSignedInLinks)
           )}
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile */}
         <div className="flex items-center">
           <MobileMenu />
         </div>
       </NavbarLayout>
+
+      {/* Logout Confirmation Modal */}
       {isModalOpen && (
         <Modal
           dialogQuestion="Are you sure you want to logout?"
