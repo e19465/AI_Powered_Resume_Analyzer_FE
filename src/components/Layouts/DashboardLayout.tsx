@@ -35,7 +35,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       {/* Dashboard Navbar */}
       <DashboardNavbar onMenuClick={toggleSidebar} />
 
-      <div className="flex h-[calc(100vh-4rem)] mt-[4rem]">
+      <div className="flex h-[calc(100vh-4rem)]">
         {/* Sidebar */}
         <div className="hidden md:block w-64">
           <DashboardSidebar isOpen={true} onClose={() => {}} />

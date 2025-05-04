@@ -11,12 +11,12 @@ interface LayoutProps {
 export default function LandingLayout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <MainTitle />
+      <MainTitle />
+      <div className="flex-1 relative">
         <Navbar />
+        <section className="pts-[3.5rem] h-auto flex-grow">{children}</section>
+        <Footer />
       </div>
-      <section className="pt-[3.5rem] h-auto flex-grow">{children}</section>
-      <Footer />
     </div>
   );
 }
