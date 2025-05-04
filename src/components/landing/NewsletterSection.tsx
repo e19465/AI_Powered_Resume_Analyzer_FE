@@ -80,8 +80,8 @@ const NewsletterSection = () => {
                 </motion.div>
                 <motion.button
                   type="submit"
-                  className="btn btn-primary gap-2"
-                  whileHover={{ scale: 1.05, backgroundColor: "#3b82f6" }}
+                  className="btn btn-accent gap-2 text-accent-content"
+                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ duration: 0.2 }}
                 >
