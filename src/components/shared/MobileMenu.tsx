@@ -8,6 +8,8 @@ import {
   Mail,
   Sparkles,
   UserPlus,
+  ChevronDown,
+  Wrench,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import {
@@ -25,14 +27,17 @@ import ThemeChange from "./ThemeChange";
 // Signed in links
 const signedInLinks = [
   {
-    name: "Analyze Resume",
-    path: TOOL_PAGE_URLS.RESUME_ANALYZER,
-    icon: <FileText className="w-5 h-5" />,
-  },
-  {
     name: "Dashboard",
     path: DASHBOARD_PAGE_URLS.DASHBOARD,
     icon: <LayoutDashboard className="w-5 h-5" />,
+  },
+];
+
+const toolLinks = [
+  {
+    name: "Resume Analyzer",
+    path: TOOL_PAGE_URLS.RESUME_ANALYZER,
+    icon: <FileText className="w-5 h-5" />,
   },
 ];
 
@@ -76,7 +81,9 @@ const notSignedInLinks = [
 const MobileMenu = () => {
   const isSignedIn = false;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
 
   const onItemClick = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -87,6 +94,12 @@ const MobileMenu = () => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsMenuOpen(false);
+      }
+      if (
+        toolsRef.current &&
+        !toolsRef.current.contains(event.target as Node)
+      ) {
+        setIsToolsOpen(false);
       }
     };
 
@@ -148,6 +161,48 @@ const MobileMenu = () => {
                 />
               ))}
 
+            {/* Tools Dropdown */}
+            <div className="relative" ref={toolsRef}>
+              <button
+                className="flex items-center justify-between w-full px-4 py-2 hover:bg-base-200 transition-colors duration-200"
+                onClick={() => setIsToolsOpen(!isToolsOpen)}
+              >
+                <div className="flex items-center gap-2">
+                  <Wrench className="w-5 h-5" />
+                  <span>Tools</span>
+                </div>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    isToolsOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {isToolsOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden"
+                  >
+                    {toolLinks.map(({ name, path, icon }) => (
+                      <MobileMenuLink
+                        key={path}
+                        name={name}
+                        path={path}
+                        icon={icon}
+                        onClick={onItemClick}
+                        className="pl-8"
+                        isTool={true}
+                      />
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             {/* Show site links for all users */}
             {siteLinks.map(({ name, path, icon }) => (
               <MobileMenuLink
@@ -184,17 +239,31 @@ const MobileMenuLink = ({
   path,
   icon,
   onClick,
+  className = "",
+  isTool = false,
 }: {
   name: string;
   path: string;
   icon: React.ReactNode;
   onClick: () => void;
+  className?: string;
+  isTool?: boolean;
 }) => {
+  const isSignedIn = false; // This should be replaced with actual auth state
+
+  const handleClick = (e: React.MouseEvent) => {
+    onClick();
+    if (isTool && !isSignedIn) {
+      e.preventDefault();
+      window.location.href = AUTH_PAGE_URLS.SIGN_IN;
+    }
+  };
+
   return (
     <ProgressLink
-      href={path}
-      className="flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200"
-      onClick={onClick}
+      href={isTool && !isSignedIn ? AUTH_PAGE_URLS.SIGN_IN : path}
+      className={`flex items-center gap-2 px-4 py-2 hover:bg-base-200 transition-colors duration-200 ${className}`}
+      onClick={handleClick}
     >
       {icon}
       <span>{name}</span>

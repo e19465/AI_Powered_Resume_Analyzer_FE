@@ -1,20 +1,29 @@
 "use client";
 
-import { LayoutDashboard, LogIn, UserPlus, Power } from "lucide-react";
+import {
+  LayoutDashboard,
+  LogIn,
+  UserPlus,
+  Power,
+  ChevronDown,
+  FileText,
+} from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import {
   AUTH_PAGE_URLS,
   COMMON_PAGE_URLS,
   DASHBOARD_PAGE_URLS,
+  TOOL_PAGE_URLS,
 } from "@/constants/pageUrls";
 import MobileMenu from "./MobileMenu";
 import Modal from "./Modal";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import ThemeChange from "./ThemeChange";
 import { usePathname } from "next/navigation";
 import LogoWithText from "./LogoWithText";
 import LogOutButton from "./LogOutButton";
 import NavbarLayout from "../Layouts/NavbarLayout";
+import { motion, AnimatePresence } from "framer-motion";
 ///////////////////////////////////////////////////////////////
 
 // Signed in links
@@ -74,11 +83,35 @@ const notSignedInLinks = [
   },
 ];
 
+const toolLinks = [
+  {
+    name: "Resume Analyzer",
+    path: TOOL_PAGE_URLS.RESUME_ANALYZER,
+    icon: <FileText className="w-4 h-4" />,
+  },
+];
+
 const Navbar = () => {
   const isSignedIn = true; // Dummy authentication state
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
   const pathname = usePathname();
   const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;
+  const toolsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        toolsRef.current &&
+        !toolsRef.current.contains(event.target as Node)
+      ) {
+        setIsToolsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <>
@@ -89,6 +122,49 @@ const Navbar = () => {
 
         {/* Desktop Navigation 1 */}
         <div className="hidden md:flex items-center justify-center gap-3 lg:gap-6 flex-grow">
+          {/* Tools Dropdown */}
+          <div className="relative" ref={toolsRef}>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsToolsOpen(!isToolsOpen)}
+              className="flex items-center gap-1 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
+            >
+              <span>Tools</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  isToolsOpen ? "rotate-180" : ""
+                }`}
+              />
+            </motion.button>
+
+            <AnimatePresence>
+              {isToolsOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-base-100 ring-1 ring-black ring-opacity-5 z-50"
+                >
+                  <div className="py-1">
+                    {toolLinks.map(({ name, path, icon }) => (
+                      <ProgressLink
+                        key={path}
+                        href={isSignedIn ? path : AUTH_PAGE_URLS.SIGN_IN}
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-primary hover:bg-base-200 transition-colors duration-200"
+                        onClick={() => setIsToolsOpen(false)}
+                      >
+                        {icon}
+                        <span>{name}</span>
+                      </ProgressLink>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           {siteLinks.map(({ name, path }) => (
             <ProgressLink
               key={path}
@@ -105,7 +181,6 @@ const Navbar = () => {
           {isSignedIn ? (
             <>
               <ThemeChange />
-              {/* Theme Change Button */}
 
               {/* Signed in links */}
               {signedInLinks
