@@ -48,6 +48,9 @@ const notSignedInLinks = [
 const siteLinks = [
   { name: "About", path: COMMON_PAGE_URLS.ABOUT },
   { name: "Contact", path: COMMON_PAGE_URLS.CONTACT },
+];
+
+const idLinks = [
   { name: "Pricing", path: COMMON_PAGE_URLS.PRICING },
   { name: "Features", path: COMMON_PAGE_URLS.FEATURES },
 ];
@@ -183,6 +186,21 @@ const Navbar = () => {
 
           {/* Static Site Links */}
           {siteLinks.map(({ name, path }) => (
+            <ProgressLink
+              key={path}
+              href={path}
+              className={`flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base relative ${
+                pathname === path
+                  ? 'after:content-[""] after:absolute after:bottom-[-1px] after:left-0 after:w-1/2 after:h-1 after:bg-primary after:rounded-full'
+                  : ""
+              }`}
+            >
+              {name}
+            </ProgressLink>
+          ))}
+
+          {/* ID Links */}
+          {idLinks.map(({ name, path }) => (
             <ProgressLink
               key={path}
               href={path}
