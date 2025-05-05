@@ -1,10 +1,18 @@
 export const LOCAL_STORAGE_KEYS = {
   SELECTED_THEME: "selected-theme",
   PROMO_BANNER_CLOSED: "promo-banner-closed",
+  IS_LOGGED_IN: "is-logged-in",
+};
+
+export const COOKIE_KEYS = {
+  ACCESS_TOKEN: "access",
+  REFRESH_TOKEN: "refresh",
+  TOKEN: "token",
+  STATE: "state",
 };
 
 export const AppSettings = {
-  DEFAULT_THEME: "nord",
+  DEFAULT_THEME: "dark",
 };
 
 export const PROMO_BANNER_DURATION = 30 * 60 * 1000; // 30 minutes in milliseconds
@@ -53,3 +61,11 @@ export const SOCIAL_MEDIA_LINKS = {
 export const SLOGAN = "HIRE SMARTER | APPLY BETTER";
 
 export const MAX_FILES = 10;
+
+export const SOCIAL_AUTH_PROVIDERS = {
+  GOOGLE: "google-oauth2",
+};
+
+export const SOCIAL_AUTH_PROVIDER_NAMES = {
+  GOOGLE: "google",
+};

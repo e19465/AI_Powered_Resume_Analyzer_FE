@@ -10,6 +10,7 @@ import {
   UserPlus,
   ChevronDown,
   Wrench,
+  Power,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import {
@@ -23,6 +24,13 @@ import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import ThemeChange from "./ThemeChange";
+import Modal from "./Modal";
+import authService from "@/services/AuthService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import { useRouter } from "next/navigation";
+import { clearLocalStorage, isUserLoggedIn } from "@/utils/localStorage";
+import { clearSessionStorage } from "@/utils/sessionStorage";
+import { deleteAuthCookie } from "@/utils/cookieStorage";
 
 // Signed in links
 const signedInLinks = [
@@ -79,11 +87,33 @@ const notSignedInLinks = [
 ];
 
 const MobileMenu = () => {
-  const isSignedIn = false;
+  const [isSignedIn, setIsSignedIn] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
+  const { handleError, handleSuccess } = useResponseHandler();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true);
+      const response = await authService.logout();
+      handleSuccess(response, "Logged out successfully");
+      deleteAuthCookie();
+      clearLocalStorage();
+      clearSessionStorage();
+      setIsSignedIn(false);
+      setIsModalOpen(false);
+      router.push(COMMON_PAGE_URLS.HOME);
+    } catch (error: any) {
+      handleError(error.response.data, "Logout failed");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   const onItemClick = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -107,6 +137,11 @@ const MobileMenu = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Set isSignedIn state
+  useEffect(() => {
+    setIsSignedIn(isUserLoggedIn());
+  }, []);
+
   return (
     <div
       className="flex flex-row items-center justify-end gap-1 relative md:hidden"
@@ -119,7 +154,7 @@ const MobileMenu = () => {
       {isSignedIn && (
         <button
           className="flex items-center justify-center p-2 text-primary hover:scale-110 transition-transform duration-200"
-          onClick={onItemClick}
+          onClick={() => setIsModalOpen(true)}
           title="Logout"
         >
           <LogOut className="w-5 h-5" />
@@ -228,6 +263,19 @@ const MobileMenu = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {isModalOpen && (
+        <Modal
+          dialogQuestion="Are you sure you want to logout?"
+          handleClose={() => setIsModalOpen(false)}
+          isModelOpen={isModalOpen}
+          isLoading={isLoggingOut}
+          Icon={Power}
+          loadingText="Logging out..."
+          notLoadingText="Logout"
+          handleAccept={handleLogout}
+        />
+      )}
     </div>
   );
 };

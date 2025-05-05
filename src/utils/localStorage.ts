@@ -55,3 +55,34 @@ export const setSelectedTheme = (value: string) => {
   }
   localStorage.setItem(LOCAL_STORAGE_KEYS.SELECTED_THEME, value);
 };
+
+/**
+ * Sets the user's logged in status in localStorage
+ */
+export const setLoggedIn = () => {
+  if (typeof window === "undefined" || typeof localStorage === "undefined") {
+    return;
+  }
+  localStorage.setItem(LOCAL_STORAGE_KEYS.IS_LOGGED_IN, "true");
+};
+
+/**
+ * Clears all data from localStorage
+ */
+export const clearLocalStorage = () => {
+  if (typeof window === "undefined" || typeof localStorage === "undefined") {
+    return;
+  }
+  localStorage.clear();
+};
+
+/**
+ * Checks if the user is currently logged in
+ * @returns {boolean} True if user is logged in, false otherwise
+ */
+export const isUserLoggedIn = () => {
+  if (typeof window === "undefined" || typeof localStorage === "undefined") {
+    return false;
+  }
+  return localStorage.getItem(LOCAL_STORAGE_KEYS.IS_LOGGED_IN) === "true";
+};

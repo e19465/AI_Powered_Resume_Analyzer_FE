@@ -1,15 +1,8 @@
 "use client";
 
-import {
-  LayoutDashboard,
-  LogIn,
-  UserPlus,
-  Power,
-  ChevronDown,
-  FileText,
-} from "lucide-react";
+import { LayoutDashboard, Power, ChevronDown, FileText } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { ProgressLink } from "../nprogress/NProgressHandler";
@@ -26,6 +19,11 @@ import ThemeChange from "./ThemeChange";
 import LogoWithText from "./LogoWithText";
 import LogOutButton from "./LogOutButton";
 import NavbarLayout from "../Layouts/NavbarLayout";
+import authService from "@/services/AuthService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import { clearLocalStorage, isUserLoggedIn } from "@/utils/localStorage";
+import { deleteAuthCookie } from "@/utils/cookieStorage";
+import { clearSessionStorage } from "@/utils/sessionStorage";
 ///////////////////////////////////////////////////////////////
 
 const signedInLinks = [
@@ -50,6 +48,9 @@ const notSignedInLinks = [
 const siteLinks = [
   { name: "About", path: COMMON_PAGE_URLS.ABOUT },
   { name: "Contact", path: COMMON_PAGE_URLS.CONTACT },
+];
+
+const idLinks = [
   { name: "Pricing", path: COMMON_PAGE_URLS.PRICING },
   { name: "Features", path: COMMON_PAGE_URLS.FEATURES },
 ];
@@ -63,12 +64,37 @@ const toolLinks = [
 ];
 
 const Navbar = () => {
-  const isSignedIn = true; // Replace with actual auth logic
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isSignedIn, setIsSignedIn] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
-  const pathname = usePathname();
-  const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { handleError, handleSuccess } = useResponseHandler();
   const toolsRef = useRef<HTMLDivElement>(null);
+  const isInDashboard = pathname === DASHBOARD_PAGE_URLS.DASHBOARD;
+
+  useEffect(() => {
+    setIsSignedIn(isUserLoggedIn());
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true);
+      const response = await authService.logout();
+      handleSuccess(response, "Logged out successfully");
+      deleteAuthCookie();
+      clearLocalStorage();
+      clearSessionStorage();
+      setIsSignedIn(false);
+      setIsModalOpen(false);
+      router.push(COMMON_PAGE_URLS.HOME);
+    } catch (error: any) {
+      handleError(error.response.data, "Logout failed");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -163,6 +189,21 @@ const Navbar = () => {
             <ProgressLink
               key={path}
               href={path}
+              className={`flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base relative ${
+                pathname === path
+                  ? 'after:content-[""] after:absolute after:bottom-[-1px] after:left-0 after:w-1/2 after:h-1 after:bg-primary after:rounded-full'
+                  : ""
+              }`}
+            >
+              {name}
+            </ProgressLink>
+          ))}
+
+          {/* ID Links */}
+          {idLinks.map(({ name, path }) => (
+            <ProgressLink
+              key={path}
+              href={path}
               className="flex items-center gap-2 hover:scale-105 transition-transform duration-200 text-primary text-sm lg:text-base"
             >
               {name}
@@ -199,11 +240,11 @@ const Navbar = () => {
           dialogQuestion="Are you sure you want to logout?"
           handleClose={() => setIsModalOpen(false)}
           isModelOpen={isModalOpen}
-          isLoading={false}
+          isLoading={isLoggingOut}
           Icon={Power}
           loadingText="Logging out..."
           notLoadingText="Logout"
-          handleAccept={() => {}}
+          handleAccept={handleLogout}
         />
       )}
     </>

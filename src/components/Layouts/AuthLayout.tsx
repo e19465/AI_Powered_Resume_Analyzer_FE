@@ -15,7 +15,7 @@ const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-base-300">
       <div className="w-full max-w-5xl mx-auto px-4">
-        <div className="h-auto flex flex-col md:flex-row items-stretch justify-center gap-0 p-4 rounded-md border border-base-200 shadow-lg shadow-primary bg-base-100/50 backdrop-blur-sm">
+        <div className="h-auto flex flex-col md:flex-row items-stretch justify-center gap-0 p-4 rounded-md border border-primary/20 shadow-lg shadow-primary/20 bg-base-100/50 backdrop-blur-sm">
           {/* Image Container - Hidden on small and medium screens */}
           <div className="hidden md:block w-full md:w-1/2">
             <div className="h-full relative w-full overflow-hidden flex flex-col items-center justify-center rounded-l-md shadow-md bg-gradient-to-r from-primary to-primary/50">
@@ -25,6 +25,7 @@ const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
                 className="w-[80%] h-[80%] object-cover rounded-lg"
                 width={500}
                 height={500}
+                loading="lazy"
               />
               <AuthFormTitle />
             </div>

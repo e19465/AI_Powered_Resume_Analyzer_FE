@@ -8,13 +8,41 @@ import LogoWithText from "../shared/LogoWithText";
 import ThemeChange from "../shared/ThemeChange";
 import LogOutButton from "../shared/LogOutButton";
 import Modal from "../shared/Modal";
+import authService from "@/services/AuthService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
+import { useRouter } from "next/navigation";
+import { deleteAuthCookie } from "@/utils/cookieStorage";
+import { clearLocalStorage } from "@/utils/localStorage";
+import { clearSessionStorage } from "@/utils/sessionStorage";
 
 interface DashboardNavbarProps {
   onMenuClick: () => void;
 }
 
 const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ onMenuClick }) => {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { handleError, handleSuccess } = useResponseHandler();
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true);
+      const response = await authService.logout();
+      handleSuccess(response, "Logged out successfully");
+      deleteAuthCookie();
+      clearLocalStorage();
+      clearSessionStorage();
+      setIsModalOpen(false);
+      router.push(COMMON_PAGE_URLS.HOME);
+    } catch (error: any) {
+      handleError(error.response.data, "Logout failed");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
+
   return (
     <>
       <NavbarLayout>
@@ -33,11 +61,11 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ onMenuClick }) => {
           dialogQuestion="Are you sure you want to logout?"
           handleClose={() => setIsModalOpen(false)}
           isModelOpen={isModalOpen}
-          isLoading={false}
+          isLoading={isLoggingOut}
           Icon={Power}
           loadingText="Logging out..."
           notLoadingText="Logout"
-          handleAccept={() => {}}
+          handleAccept={handleLogout}
         />
       )}
     </>
