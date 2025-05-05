@@ -8,6 +8,7 @@ export const COOKIE_KEYS = {
   ACCESS_TOKEN: "access",
   REFRESH_TOKEN: "refresh",
   TOKEN: "token",
+  STATE: "state",
 };
 
 export const AppSettings = {
@@ -60,3 +61,11 @@ export const SOCIAL_MEDIA_LINKS = {
 export const SLOGAN = "HIRE SMARTER | APPLY BETTER";
 
 export const MAX_FILES = 10;
+
+export const SOCIAL_AUTH_PROVIDERS = {
+  GOOGLE: "google-oauth2",
+};
+
+export const SOCIAL_AUTH_PROVIDER_NAMES = {
+  GOOGLE: "google",
+};

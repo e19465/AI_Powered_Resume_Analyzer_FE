@@ -2,6 +2,12 @@ import React from "react";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import PromoBanner from "@/components/shared/PromoBanner";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Home | Resume Analyzer",
+};
+
 ///////////////////////////////////////////////////////////////
 
 interface LayoutProps {

@@ -90,6 +90,7 @@ const MobileMenu = () => {
   const [isSignedIn, setIsSignedIn] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
@@ -104,6 +105,8 @@ const MobileMenu = () => {
       deleteAuthCookie();
       clearLocalStorage();
       clearSessionStorage();
+      setIsSignedIn(false);
+      setIsModalOpen(false);
       router.push(COMMON_PAGE_URLS.HOME);
     } catch (error: any) {
       handleError(error.response.data, "Logout failed");
@@ -134,6 +137,7 @@ const MobileMenu = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Set isSignedIn state
   useEffect(() => {
     setIsSignedIn(isUserLoggedIn());
   }, []);
@@ -150,7 +154,7 @@ const MobileMenu = () => {
       {isSignedIn && (
         <button
           className="flex items-center justify-center p-2 text-primary hover:scale-110 transition-transform duration-200"
-          onClick={onItemClick}
+          onClick={() => setIsModalOpen(true)}
           title="Logout"
         >
           <LogOut className="w-5 h-5" />
@@ -260,11 +264,11 @@ const MobileMenu = () => {
         )}
       </AnimatePresence>
 
-      {isMenuOpen && (
+      {isModalOpen && (
         <Modal
           dialogQuestion="Are you sure you want to logout?"
-          handleClose={() => setIsMenuOpen(false)}
-          isModelOpen={isMenuOpen}
+          handleClose={() => setIsModalOpen(false)}
+          isModelOpen={isModalOpen}
           isLoading={isLoggingOut}
           Icon={Power}
           loadingText="Logging out..."

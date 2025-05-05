@@ -36,13 +36,13 @@ const PromoBanner = () => {
           transition={{ duration: 0.3 }}
           className="alert alert-info w-full px-8 py-1 flex items-center justify-between rounded-none"
         >
-          <div className="flex-1 flex items-start justify-start gap-4">
+          <div className="flex-1 flex items-start justify-start gap-1 text-sm">
             <span className="font-medium">{title}</span>
             <ProgressLink
               href="/#newsletter-section"
               className="underline text-base-100 font-semibold"
             >
-              Subscribe to NewsLetter
+              subscribe
             </ProgressLink>
           </div>
           <motion.button

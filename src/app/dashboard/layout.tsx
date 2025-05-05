@@ -1,5 +1,10 @@
-import React from "react";
 import DashboardLayout from "@/components/Layouts/DashboardLayout";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dashboard | Resume Analyzer",
+};
+
 ///////////////////////////////////////////////////////////////
 
 export default function DashboardRootLayout({

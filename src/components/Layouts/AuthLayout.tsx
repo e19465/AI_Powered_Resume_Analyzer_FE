@@ -25,6 +25,7 @@ const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
                 className="w-[80%] h-[80%] object-cover rounded-lg"
                 width={500}
                 height={500}
+                loading="lazy"
               />
               <AuthFormTitle />
             </div>

@@ -83,6 +83,8 @@ const Navbar = () => {
       deleteAuthCookie();
       clearLocalStorage();
       clearSessionStorage();
+      setIsSignedIn(false);
+      setIsModalOpen(false);
       router.push(COMMON_PAGE_URLS.HOME);
     } catch (error: any) {
       handleError(error.response.data, "Logout failed");
