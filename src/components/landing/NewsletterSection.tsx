@@ -5,7 +5,7 @@ import { Send } from "lucide-react";
 import { useState } from "react";
 import NewsLetterAlreadySubscriber from "./sub_components/NewsLetterAlreadySubscriber";
 import NewsLetterActivatingSuccess from "./sub_components/NewsLetterActivatingSuccess";
-
+import CustomButton from "../shared/CustomButton";
 ///////////////////////////////////////////////////////////////////////
 
 const NewsletterSection = () => {
@@ -13,6 +13,7 @@ const NewsletterSection = () => {
   const [email, setEmail] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [isAlreadySubcriber, setIsAlreadySubcriber] = useState(false); // Set to true for testing
+  const [isSubscribing, setIsSubscribing] = useState(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -78,16 +79,14 @@ const NewsletterSection = () => {
                     required
                   />
                 </motion.div>
-                <motion.button
-                  type="submit"
-                  className="btn btn-accent gap-2 text-accent-content"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  Subscribe
-                  <Send className="w-4 h-4" />
-                </motion.button>
+                <CustomButton
+                  onClick={handleSubmit}
+                  text="Subscribe"
+                  className="btn-accent gap-2 text-accent-content"
+                  isLoading={isSubscribing}
+                  loadingText="Subscribing..."
+                  icon={<Send className="w-4 h-4" />}
+                />
               </motion.form>
 
               <motion.p

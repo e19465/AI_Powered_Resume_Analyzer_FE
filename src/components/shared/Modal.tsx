@@ -1,4 +1,8 @@
+"use client";
+
 import { motion, AnimatePresence } from "framer-motion";
+import CustomButton from "./CustomButton";
+///////////////////////////////////////////////////////////////
 
 interface ModalProps {
   dialogText?: string | null;
@@ -11,6 +15,8 @@ interface ModalProps {
   loadingText: string;
   notLoadingText: string;
 }
+
+///////////////////////////////////////////////////////////////
 
 const Modal: React.FC<ModalProps> = ({
   dialogText = null,
@@ -77,31 +83,18 @@ const Modal: React.FC<ModalProps> = ({
                 transition={{ delay: 0.5 }}
                 className="modal-action w-full justify-center gap-4 mt-6"
               >
-                <button
-                  disabled={isLoading}
+                <CustomButton
                   onClick={handleClose}
-                  className={`btn bg-base-200 hover:bg-base-300 text-base-content border border-primary/50 ${
-                    isLoading ? "btn-disabled" : ""
-                  }`}
-                >
-                  Cancel
-                </button>
-                <button
-                  disabled={isLoading}
+                  text="Cancel"
+                  className="btn bg-base-200 hover:bg-base-300 text-base-content border border-primary/50"
+                />
+                <CustomButton
                   onClick={handleAccept}
-                  className={`btn bg-primary hover:bg-primary-focus text-primary-content border-none ${
-                    isLoading ? "btn-disabled" : ""
-                  }`}
-                >
-                  {isLoading ? (
-                    <>
-                      <span className="loading loading-spinner loading-sm"></span>
-                      {loadingText}
-                    </>
-                  ) : (
-                    notLoadingText
-                  )}
-                </button>
+                  text={notLoadingText}
+                  className="btn bg-primary hover:bg-primary-focus text-primary-content border-none"
+                  isLoading={isLoading}
+                  loadingText={loadingText}
+                />
               </motion.div>
             </div>
           </motion.div>
