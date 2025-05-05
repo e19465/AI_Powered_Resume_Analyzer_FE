@@ -1,9 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import AnalysisDashboardCard from "@/components/dashboard/analysis/AnalysisDashboardCard";
 import { motion } from "framer-motion";
 import DashboardPageContainer from "@/components/dashboard/DashboardPageContainer";
+import resumeAnalyzerService from "@/services/ResumeAnalyzerService";
+import LoadingAnimated from "@/components/animated/LoadingAnimated";
+import AnimatedContainer from "@/components/animated/AnimatedContainer";
 ///////////////////////////////////////////////////////////////
 
 // Define types for the response data
@@ -24,49 +27,61 @@ type ResponseData = {
 ///////////////////////////////////////////////////////////////
 
 // this is the response type
-const response: ResponseData = {
-  success: true,
-  message: "Grouped results fetched successfully",
-  data: [
-    {
-      title: "Internship Selection",
-      analysis_uuid: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
-      resume_count: 2,
-      avg_score: 4.25,
-      date: "2025-04-27T13:14:08.411169Z",
-    },
-    {
-      title: "Candidate Selection",
-      analysis_uuid: "65ba4b05-d564-430e-8c0f-faae147d2ba7",
-      resume_count: 1,
-      avg_score: 6.5,
-      date: "2025-04-27T10:00:55.169370Z",
-    },
-  ],
-};
 
 const PreviousAnalysesPage = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const [response, setResponse] = useState<ResponseData | null>(null);
+
+  useEffect(() => {
+    const getResults = async () => {
+      try {
+        setIsLoading(true);
+        const response = await resumeAnalyzerService.getAnalyzerGroupResults();
+        setResponse(response);
+      } catch (error) {
+        console.log(error);
+        setIsError(true);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    getResults();
+  }, []);
+
+  const titles = ["Fetching Grouped Results", "Hold on tight", "Almost there"];
+
   return (
     <DashboardPageContainer>
       <h1 className="text-3xl font-bold mb-8">Previous Analyses</h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {response.data.map((analysis, index) => (
-          <motion.div
-            key={analysis.analysis_uuid}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: index * 0.1 }}
-          >
-            <AnalysisDashboardCard
-              title={analysis.title}
-              date={analysis.date}
-              score={analysis.avg_score}
-              analysis_uuid={analysis.analysis_uuid}
-            />
-          </motion.div>
-        ))}
-      </div>
+      {isLoading && !isError ? (
+        <AnimatedContainer>
+          <LoadingAnimated titles={titles} heading="Fetching Grouped Results" />
+        </AnimatedContainer>
+      ) : !isLoading && isError ? (
+        <div className="flex justify-center items-center h-screen">
+          <p className="text-red-500">Error fetching grouped results</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {response?.data?.map((analysis, index) => (
+            <motion.div
+              key={analysis.analysis_uuid}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: index * 0.1 }}
+            >
+              <AnalysisDashboardCard
+                title={analysis.title}
+                date={analysis.date}
+                score={analysis.avg_score}
+                analysis_uuid={analysis.analysis_uuid}
+              />
+            </motion.div>
+          ))}
+        </div>
+      )}
     </DashboardPageContainer>
   );
 };

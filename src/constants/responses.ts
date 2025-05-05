@@ -52,3 +52,24 @@ export const analyzerPageResponse = {
     best_match: 72,
   },
 };
+
+export const groupedResultsResponse = {
+  success: true,
+  message: "Grouped results fetched successfully",
+  data: [
+    {
+      title: "Internship Selection",
+      analysis_uuid: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
+      resume_count: 2,
+      avg_score: 4.25,
+      date: "2025-04-27T13:14:08.411169Z",
+    },
+    {
+      title: "Candidate Selection",
+      analysis_uuid: "65ba4b05-d564-430e-8c0f-faae147d2ba7",
+      resume_count: 1,
+      avg_score: 6.5,
+      date: "2025-04-27T10:00:55.169370Z",
+    },
+  ],
+};

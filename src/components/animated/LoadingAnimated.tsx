@@ -29,7 +29,7 @@ const LoadingAnimated = ({ titles, heading }: LoadingAnimatedProps) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-sm text-gray-500 mb-8 tracking-wider uppercase font-medium"
+        className="text-sm text-primary-content leading-1 mb-8 tracking-wider uppercase font-medium"
       >
         {heading}
       </motion.p>
@@ -43,7 +43,7 @@ const LoadingAnimated = ({ titles, heading }: LoadingAnimatedProps) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5 }}
-              className="text-lg md:text-2xl text-gray-700 font-semibold"
+              className="text-lg md:text-2xl text-primary font-semibold"
             >
               {titles[currentTitleIndex]}
             </motion.p>
