@@ -4,12 +4,11 @@ import React, { use, useState } from "react";
 import { motion } from "framer-motion";
 import JobDescription from "@/components/dashboard/analysis/JobDescription";
 import ResultCard from "@/components/analyzer/ResultCard";
-import DeleteAnalysisButton from "@/components/dashboard/analysis/DeleteAnalysisButton";
 import EmptyState from "@/components/dashboard/analysis/EmptyState";
 import Modal from "@/components/shared/Modal";
 import { Trash2 } from "lucide-react";
-import DeleteIconButton from "@/components/shared/DeleteIconButton";
 import DashboardPageContainer from "@/components/dashboard/DashboardPageContainer";
+import CustomButton from "@/components/shared/CustomButton";
 interface SingleAnalysisPageProps {
   params: Promise<{ analysis_uuid: string }>;
 }
@@ -401,8 +400,11 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
                     }}
                     className="relative"
                   >
-                    <DeleteIconButton
+                    <CustomButton
+                      text=""
+                      className="absolute top-2 right-2 p-2 bg-error/20 text-error rounded-full hover:bg-error/30 cursor-pointer z-10 transition"
                       onClick={() => handleOpenModal(result.analysis)}
+                      icon={<Trash2 size={20} />}
                     />
                     <ResultCard
                       result={{
@@ -423,7 +425,14 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
         </div>
 
         {/* Bottom Section - Delete Button */}
-        <DeleteAnalysisButton onClick={() => setIsDeleteAllModalOpen(true)} />
+        <div className="flex justify-end items-center mt-4">
+          <CustomButton
+            text="Delete Full Analysis"
+            className="btn btn-outline btn-error gap-2 bg-base-100 hover:bg-error/10 border-2 text-error hover:border-error"
+            onClick={() => setIsDeleteAllModalOpen(true)}
+            icon={<Trash2 size={16} />}
+          />
+        </div>
       </motion.div>
 
       {isDeleteModalOpen && (

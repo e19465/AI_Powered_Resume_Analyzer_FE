@@ -7,7 +7,7 @@ import Image from "next/image";
 import { ProgressLink } from "../../nprogress/NProgressHandler";
 import { useState } from "react";
 import Modal from "../../shared/Modal";
-import DeleteIconButton from "@/components/shared/DeleteIconButton";
+import CustomButton from "@/components/shared/CustomButton";
 ///////////////////////////////////////////////////////////////
 
 interface AnalysisDashboardCardProps {
@@ -60,7 +60,12 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
           </div>
 
           {/* Delete button - only shows on hover */}
-          <DeleteIconButton onClick={() => handleOpenModal(analysis_uuid)} />
+          <CustomButton
+            text=""
+            className="absolute top-2 right-2 p-2 bg-error/20 text-error rounded-full hover:bg-error/30 cursor-pointer z-10 transition"
+            onClick={() => handleOpenModal(analysis_uuid)}
+            icon={<Trash2 size={20} />}
+          />
         </div>
 
         <div className="card-body p-4">

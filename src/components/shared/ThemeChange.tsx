@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { THEMES } from "@/constants/shared";
 import { setTheme, getTheme } from "@/utils/theme";
 import { Palette } from "lucide-react";
+import CustomButton from "./CustomButton";
 
 const ThemeChange: React.FC = () => {
   //! Utility functions
