@@ -114,7 +114,7 @@ class ResumeAnalyzerService {
    * @returns {Promise<any>} Response data containing the analysis result
    * @throws {Error} If fetching analysis fails
    */
-  async getSingleAnalysisResult(analysisId: number) {
+  async getSingleAnalysisResult(analysisId: string) {
     try {
       const response = await axiosInstance.get(
         `/analyzer/get-analysis/${analysisId}/`

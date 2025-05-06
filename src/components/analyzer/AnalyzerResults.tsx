@@ -46,7 +46,14 @@ const AnalyzerResults = ({
               transition={{ delay: index * 0.1 }}
             >
               <ResultCard
-                result={result}
+                result={{
+                  resume_id: result.resume_id,
+                  original_filename: result.original_filename,
+                  file_url: result.file_url,
+                  score: result.score,
+                  strengths: result.strengths,
+                  improvements: result.improvements,
+                }}
                 isBestMatch={result.resume_id === bestMatch}
               />
             </motion.div>

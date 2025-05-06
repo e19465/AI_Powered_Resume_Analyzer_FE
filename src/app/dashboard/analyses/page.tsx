@@ -33,7 +33,7 @@ const PreviousAnalysesPage = () => {
   const [groupedResults, setGroupedResults] = useState<Analysis[] | []>([]);
 
   // Optimistic UI updates
-  const [optimisticResults, addOptimisticResult] = useOptimistic(
+  const [optimisticResults, showOptimisticResults] = useOptimistic(
     groupedResults,
     (prev: Analysis[] | [], deletedAnalysisUuid: string) => {
       if (!prev) return [];
@@ -57,14 +57,6 @@ const PreviousAnalysesPage = () => {
     };
     getResults();
   }, []);
-
-  useEffect(() => {
-    console.log("groupedResults", groupedResults);
-  }, [groupedResults]);
-
-  useEffect(() => {
-    console.log("optimisticResults", optimisticResults);
-  }, [optimisticResults]);
 
   return (
     <DashboardPageContainer>
@@ -94,7 +86,7 @@ const PreviousAnalysesPage = () => {
                 score={analysis.avg_score}
                 analysis_uuid={analysis.analysis_uuid}
                 setGroupedResults={setGroupedResults}
-                addOptimisticResult={addOptimisticResult}
+                showOptimisticResults={showOptimisticResults}
               />
             </motion.div>
           ))}

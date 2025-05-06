@@ -26,7 +26,7 @@ interface AnalysisDashboardCardProps {
   score?: number;
   analysis_uuid: string;
   setGroupedResults: React.Dispatch<React.SetStateAction<Analysis[]>>;
-  addOptimisticResult: (analysisUuid: string) => void;
+  showOptimisticResults: (analysisUuid: string) => void;
 }
 ///////////////////////////////////////////////////////////////
 
@@ -36,7 +36,7 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
   score,
   analysis_uuid,
   setGroupedResults,
-  addOptimisticResult,
+  showOptimisticResults,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [analysisToDelete, setAnalysisToDelete] = useState<string | null>(null);
@@ -47,13 +47,20 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
       return;
     }
 
+    // immediately close the modal for optimistic results
+    setIsModalOpen(false);
+
     startTransition(async () => {
       try {
-        addOptimisticResult(analysisToDelete);
-        setIsModalOpen(false);
+        // show optimistic results
+        showOptimisticResults(analysisToDelete);
+
+        // API call for actual response
         await resumeAnalyzerService.deleteAnalyzerGroupByGroupId(
           analysisToDelete
         );
+
+        // If API call success, then remove actually
         setGroupedResults((prev) => {
           return prev?.filter(
             (analysis) => analysis.analysis_uuid !== analysisToDelete
@@ -104,10 +111,20 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
           {/* Title and View button container */}
           <div className="flex items-center justify-between mb-2">
             <h3
-              className="card-title text-sm text-primary font-semibold truncate"
+              className="card-title text-sm text-primary font-semibold"
               title={title}
             >
-              {title}
+              {(() => {
+                const words = title.split(" ");
+                if (words.length <= 1) return words[0];
+                const firstWord = words[0];
+                const secondWord = words[1];
+                const halfSecondWord = secondWord.slice(
+                  0,
+                  Math.floor(secondWord.length / 2)
+                );
+                return `${firstWord} ${halfSecondWord}...`;
+              })()}
             </h3>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <ProgressLink
@@ -131,19 +148,19 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
           </div>
         </div>
       </motion.div>
-      {isModalOpen && (
-        <Modal
-          isModelOpen={isModalOpen}
-          handleClose={() => setIsModalOpen(false)}
-          dialogQuestion="Are you sure you want to delete this analysis?"
-          dialogText="This action cannot be undone. All the data associated with this analysis will be lost permanently."
-          handleAccept={handleDelete}
-          Icon={Trash2}
-          loadingText="Deleting..."
-          notLoadingText="Delete"
-          isLoading={false}
-        />
-      )}
+
+      {/* Delete Analysis Modal */}
+      <Modal
+        isModelOpen={isModalOpen}
+        handleClose={() => setIsModalOpen(false)}
+        dialogQuestion="Are you sure you want to delete this analysis?"
+        dialogText="This action cannot be undone. All the data associated with this analysis will be lost permanently."
+        handleAccept={handleDelete}
+        Icon={Trash2}
+        loadingText="Deleting..."
+        notLoadingText="Delete"
+        isLoading={false}
+      />
     </>
   );
 };

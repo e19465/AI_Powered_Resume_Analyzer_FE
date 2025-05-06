@@ -23,6 +23,7 @@ export const COMMON_PAGE_URLS = {
 export const DASHBOARD_PAGE_URLS = {
   DASHBOARD: "/dashboard",
   PROFILE: "/dashboard/profile",
+  ANALYSES: "/dashboard/analyses",
 };
 
 export const TOOL_PAGE_URLS = {

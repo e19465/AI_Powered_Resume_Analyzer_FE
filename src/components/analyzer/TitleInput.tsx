@@ -21,7 +21,7 @@ const TitleInput: React.FC<TitleInputProps> = ({ value, onChange }) => {
         <input
           type="text"
           className="input input-bordered w-full"
-          placeholder="Enter a title for your analysis here..."
+          placeholder="Candidate Selection Interview"
           value={value}
           onChange={(e) => onChange(e.target.value)}
         />
