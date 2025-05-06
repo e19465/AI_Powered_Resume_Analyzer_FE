@@ -1,22 +1,43 @@
 import axiosInstance from "../interceptors/jwtInterceptor";
 ///////////////////////////////////////////////////////////////
 
+type ResumeAnalysisRequest = {
+  title: string;
+  job_description: string;
+  resumes: File[]; // or FileList if you're using input.files directly
+};
+
 /**
  * Service class handling resume analysis operations
  * @class ResumeAnalyzerService
  */
 class ResumeAnalyzerService {
   /**
-   * Analyzes a resume text
-   * @param {string} resume - Resume text content to analyze
+   * Analyzes resumes against a job description
+   * @param {ResumeAnalysisRequest} data - Object containing title, job description and resume files
+   * @param {string} data.title - Title of the analysis
+   * @param {string} data.job_description - Job description to analyze resumes against
+   * @param {File[]} data.resumes - Array of resume files to analyze
    * @returns {Promise<any>} Response data containing analysis results
    * @throws {Error} If analysis request fails
    */
-  async analyzeResume(resume: string) {
+  async analyzeResume(data: ResumeAnalysisRequest) {
     try {
-      const response = await axiosInstance.post("/analyzer/analyze-resume/", {
-        resume,
+      const formData = new FormData();
+      formData.append("title", data.title);
+      formData.append("job_description", data.job_description);
+      data.resumes.forEach((file) => {
+        formData.append("resumes", file);
       });
+      const response = await axiosInstance.post(
+        "/analyzer/analyze-resume/",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
       return response.data;
     } catch (err) {
       throw err;
@@ -93,7 +114,7 @@ class ResumeAnalyzerService {
    * @returns {Promise<any>} Response data containing the analysis result
    * @throws {Error} If fetching analysis fails
    */
-  async getSingleAnalysisResult(analysisId: number) {
+  async getSingleAnalysisResult(analysisId: string) {
     try {
       const response = await axiosInstance.get(
         `/analyzer/get-analysis/${analysisId}/`

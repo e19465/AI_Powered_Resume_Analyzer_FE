@@ -1,71 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import UploadArea from "@/components/analyzer/UploadArea";
 import JobDescriptionTextarea from "@/components/analyzer/JobDescriptionTextarea";
 import TitleInput from "@/components/analyzer/TitleInput";
 import AnalyzerResults from "@/components/analyzer/AnalyzerResults";
-import { FileSearch, Loader2, Sparkles } from "lucide-react";
+import { FileSearch, Loader2, Sparkles, RotateCcw } from "lucide-react";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
 import AnimatedContainer from "@/components/animated/AnimatedContainer";
 import { SLOGAN } from "@/constants/shared";
+import resumeAnalyzerService from "@/services/ResumeAnalyzerService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import CustomButton from "@/components/shared/CustomButton";
 ///////////////////////////////////////////////////////////////
-
-const response = {
-  success: true,
-  message: "Analysis results processed successfully",
-  data: {
-    title: "Internship Selection",
-    analysis: "3a8c0501-c8f6-4706-b883-1336d9a01a41",
-    results: [
-      {
-        score: 1.0,
-        strengths: [
-          "Project management and leadership experience in marketing roles",
-          "Strong educational background in business management",
-          "Effective communication and organizational skills",
-        ],
-        improvements: [
-          "Tailor the resume to highlight technical skills relevant to software engineering (e.g., programming languages, software development methodologies, tools).",
-          "Remove marketing-specific content (e.g., campaign management, brand consistency) and replace with software engineering projects or technical achievements.",
-          "Add certifications, coursework, or self-taught skills in computer science, algorithms, or software development.",
-          "Fix formatting inconsistencies (e.g., repeated contact info, unclear work experience timelines).",
-          "Include quantifiable achievements (e.g., software projects, code contributions, problem-solving examples).",
-        ],
-        resume_id: 71,
-        original_filename: "Blue Simple Professional CV Resume.pdf",
-        file_url:
-          "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759601/resumes/4ce1b75b-714f-4237-bc3d-26c2fbe423bb.pdf",
-      },
-      {
-        score: 7.5,
-        strengths: [
-          "Relevant full-stack development experience with technologies like Django, React, Express.js, MongoDB, and AWS.",
-          "Hands-on project contributions showcasing both frontend and backend skills (APIs, security with JWT, cloud integration).",
-          "Demonstrated teamwork through collaborative projects and leadership in hardware-software integration (e.g., Pera Ride).",
-          "Strong academic background with a 3.45 GPA in Computer Engineering.",
-          "Exposure to coding competitions (e.g., ACES), highlighting problem-solving abilities.",
-        ],
-        improvements: [
-          "Clarify education timeline (e.g., correct dates for university vs. school).",
-          "Improve formatting consistency (e.g., fix inconsistent spacing, standardize case usage).",
-          "Add quantifiable achievements in projects (e.g., performance metrics, user impact).",
-          "Simplify non-technical sections (e.g., reduce focus on football/societies).",
-          "Specify programming languages and tools under 'Technical Skills' instead of broad terms.",
-          "Ensure GitHub profile is accessible and includes relevant project repositories.",
-          "Remove references section unless explicitly requested by employer.",
-          "Fix spacing errors (e.g., 'M a r c h 2 0 2 4') for readability.",
-        ],
-        resume_id: 72,
-        original_filename: "Blue and White Clean and Professional Resume.pdf",
-        file_url:
-          "https://res.cloudinary.com/dfottrnuc/image/upload/v1745759602/resumes/7cbf7bbf-c3a5-42ed-a4ab-a9e8dfb3c980.pdf",
-      },
-    ],
-    best_match: 72,
-  },
-};
 
 interface ResumeAnalyzerResult {
   score: number;
@@ -94,10 +42,8 @@ const ResumeAnalyzerPage = () => {
   const [jobDescription, setJobDescription] = useState("");
   const [title, setTitle] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [results, setResults] = useState<ResumeAnalyzerResponse | null>(
-    response
-  );
-  const [isLoading, setIsLoading] = useState(true);
+  const [results, setResults] = useState<ResumeAnalyzerResponse | null>(null);
+  const { handleError, handleSuccess } = useResponseHandler();
 
   const handleFilesChange = (newFiles: File[]) => {
     setFiles(newFiles);
@@ -109,61 +55,98 @@ const ResumeAnalyzerPage = () => {
 
   const handleAnalyze = async () => {
     if (files.length === 0 || !jobDescription.trim() || !title.trim()) return;
-
     setIsAnalyzing(true);
     try {
-      const formData = new FormData();
-      files.forEach((file) => {
-        formData.append("resumes", file);
-      });
-      formData.append("jobDescription", jobDescription);
-      formData.append("title", title);
-
-      // TODO: Implement actual API call
-    } catch (error) {
-      console.error("Analysis failed:", error);
+      const request_data = {
+        title,
+        job_description: jobDescription,
+        resumes: files,
+      };
+      const response = await resumeAnalyzerService.analyzeResume(request_data);
+      setResults(response);
+      handleSuccess(response, "Analyzing successfull");
+    } catch (error: any) {
+      handleError(error?.response?.data, "Analysis failed");
     } finally {
       setIsAnalyzing(false);
     }
   };
 
+  const handleReset = () => {
+    setFiles([]);
+    setJobDescription("");
+    setTitle("");
+    setResults(null);
+  };
+
   const titles = [
-    "Analyzing",
-    "Please Wait",
-    "We're on it",
-    "Processing",
-    "Finalizing",
+    "Initializing Resume Analysis",
+    "Starting Secure Upload",
     "Parsing Resume Data",
-    "Extracting Key Information",
-    "Evaluating Work Experience",
-    "Assessing Skill Set",
-    "Matching Against Industry Standards",
-    "Performing AI-Powered Analysis",
-    "Reviewing Achievements & Certifications",
-    "Identifying Strengths & Improvements",
-    "Generating Detailed Insights",
-    "Preparing Final Assessment",
+    "Extracting Text Content",
+    "Cleaning Extracted Information",
+    "Standardizing Document Format",
+    "Detecting Language and Locale",
+    "Segmenting Resume Sections",
+    "Identifying Header Information",
+    "Reading Contact Details",
+    "Analyzing Professional Summary",
+    "Reviewing Objective Statement",
+    "Extracting Work Experience",
+    "Evaluating Job Titles & Roles",
+    "Measuring Career Progression",
+    "Analyzing Employment Duration",
+    "Identifying Notable Projects",
+    "Reviewing Technical Skills",
+    "Assessing Soft Skills",
+    "Mapping Skills to Job Roles",
+    "Comparing Against Industry Benchmarks",
+    "Evaluating Educational Background",
+    "Verifying Academic Credentials",
+    "Reviewing Certifications",
+    "Checking Language Proficiency",
+    "Detecting Gaps or Anomalies",
+    "Flagging Potential Red Flags",
+    "Assessing Resume Readability",
+    "Checking Formatting and Structure",
+    "Measuring Keyword Density",
+    "Comparing to Target Role Requirements",
+    "Performing AI-Powered Scoring",
+    "Identifying Key Strengths",
+    "Highlighting Improvement Areas",
+    "Generating Summary Insights",
+    "Compiling Scoring Metrics",
+    "Preparing Final Report",
+    "Finalizing Resume Analysis",
+    "Securing Your Data",
+    "Almost Done...",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
+    "Preparing Final Results",
   ];
-
-  useEffect(() => {
-    const activateAccount = async () => {
-      try {
-        await new Promise((resolve) => setTimeout(resolve, 10000));
-        // TODO: Call the API to activate the account
-        setIsLoading(false);
-      } catch (error) {
-        console.error("Activation error:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    activateAccount();
-  }, []);
 
   return (
     <div className="h-auto w-full overflow-x-hidden">
-      {isLoading ? (
+      {isAnalyzing ? (
         <AnimatedContainer>
           <LoadingAnimated
             titles={titles}
@@ -211,37 +194,23 @@ const ResumeAnalyzerPage = () => {
               onChange={handleJobDescriptionChange}
             />
 
-            <div className="flex justify-end">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`btn btn-primary gap-2 ${
-                  (files.length === 0 ||
-                    !jobDescription.trim() ||
-                    !title.trim() ||
-                    isAnalyzing) &&
-                  "btn-disabled"
-                }`}
+            <div className="flex justify-end gap-4">
+              <CustomButton
+                onClick={handleReset}
+                icon={<RotateCcw className="w-5 h-5" />}
+                text="Reset"
+                className="btn-error"
+              />
+              <CustomButton
                 onClick={handleAnalyze}
+                icon={<FileSearch className="w-5 h-5" />}
+                text="Analyze Resumes"
+                className="btn-primary"
                 disabled={
-                  files.length === 0 ||
-                  !jobDescription.trim() ||
-                  !title.trim() ||
-                  isAnalyzing
+                  files.length === 0 || !jobDescription.trim() || !title.trim()
                 }
-              >
-                {isAnalyzing ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Analyzing...
-                  </>
-                ) : (
-                  <>
-                    <FileSearch className="w-5 h-5" />
-                    Analyze Resumes
-                  </>
-                )}
-              </motion.button>
+                isLoading={isAnalyzing}
+              />
             </div>
 
             {results && (

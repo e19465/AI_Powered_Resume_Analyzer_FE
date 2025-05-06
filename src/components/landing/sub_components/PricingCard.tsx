@@ -1,5 +1,6 @@
 "use client";
 
+import CustomButton from "@/components/shared/CustomButton";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 ///////////////////////////////////////////////////////////////////////
@@ -70,15 +71,13 @@ const PricingCard = ({ tier, index }: PricingCardProps) => {
             </motion.li>
           ))}
         </ul>
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className={`btn btn-block ${
+        <CustomButton
+          text="Get Started"
+          className={`btn-block ${
             tier.popular ? "btn-primary" : "btn-outline"
           }`}
-        >
-          Get Started
-        </motion.button>
+          onClick={() => {}}
+        />
       </div>
     </motion.div>
   );

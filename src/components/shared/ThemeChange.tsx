@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { THEMES } from "@/constants/shared";
 import { setTheme, getTheme } from "@/utils/theme";
 import { Palette } from "lucide-react";
+import CustomButton from "./CustomButton";
+///////////////////////////////////////////////////////////////
 
 const ThemeChange: React.FC = () => {
   //! Utility functions
@@ -55,14 +57,14 @@ const ThemeChange: React.FC = () => {
 
   return (
     <div className="w-max flex flex-wrap items-center justify-center relative">
-      <button
+      <CustomButton
         ref={buttonRef}
+        text=""
+        className="p-2 cursor-pointer hover:scale-105 transition-transform duration-200 bg-transparent"
         onClick={handleShowThemes}
-        title="Change theme"
-        className="p-2 cursor-pointer hover:scale-105 transition-transform duration-200"
-      >
-        <Palette className="size-4 lg:size-5 text-primary" />
-      </button>
+        icon={<Palette className="size-4 lg:size-5 text-primary" />}
+        defaultBtn={false}
+      />
 
       {themesVisible && (
         <div
