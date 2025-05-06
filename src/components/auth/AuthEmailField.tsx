@@ -7,6 +7,7 @@ interface AuthEmailFieldProps {
   name?: string;
   placeholder?: string;
   label?: string;
+  required?: boolean;
 }
 
 ///////////////////////////////////////////////////////////////
@@ -17,6 +18,7 @@ const AuthEmailField = ({
   name,
   placeholder,
   label,
+  required = true,
 }: AuthEmailFieldProps) => {
   return (
     <div>
@@ -35,6 +37,7 @@ const AuthEmailField = ({
           onChange={onChange}
           placeholder={placeholder}
           className="input input-bordered w-full"
+          required={required}
         />
       </div>
     </div>

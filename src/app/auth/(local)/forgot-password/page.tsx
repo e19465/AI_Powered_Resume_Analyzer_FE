@@ -6,24 +6,36 @@ import AuthEmailField from "@/components/auth/AuthEmailField";
 import AuthFormSubmitButton from "@/components/auth/AuthFormSubmitButton";
 import { toast } from "react-toastify";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import authService from "@/services/AuthService";
+import SuccessAlert from "@/components/shared/SuccessAlert";
 ///////////////////////////////////////////////////////////////
 
 const ForgotPasswordPage = () => {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
+  const [showSuccess, setShowSuccess] = useState(false);
+  const { handleError, handleSuccess } = useResponseHandler();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!email) {
+      toast.error("Please enter your email");
+      return;
+    }
+
     try {
       setLoading(true);
-      const bodyData = {
-        email,
-      };
-      console.log("Form submitted:", bodyData);
-      toast.success("Login successful");
-    } catch (error) {
-      toast.error("Login failed");
-      console.error("Error submitting form:", error);
+      await authService.forgotPassword({ email });
+      handleSuccess(
+        null,
+        "Password reset email sent! Please check your email."
+      );
+      setShowSuccess(true);
+      setEmail("");
+    } catch (error: any) {
+      handleError(error?.response?.data, "Sending password reset email failed");
     } finally {
       setLoading(false);
     }
@@ -33,6 +45,12 @@ const ForgotPasswordPage = () => {
     <AuthFormContainer title="Forgot Password">
       <form onSubmit={handleSubmit} className="space-y-4 w-full flex flex-col">
         <div className="mb-6">
+          {/* Success Message */}
+          <SuccessAlert
+            showSuccess={showSuccess}
+            message="Password reset email sent! Please check your email."
+          />
+
           {/* Email Field */}
           <AuthEmailField
             value={email}
@@ -40,6 +58,7 @@ const ForgotPasswordPage = () => {
             name="forgot-password"
             placeholder="Enter your email"
             label="Email"
+            required={true}
           />
         </div>
 

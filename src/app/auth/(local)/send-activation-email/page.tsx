@@ -4,26 +4,28 @@ import { useState } from "react";
 import AuthUsefullLinkContainer from "@/components/auth/AuthUsefullLinkContainer";
 import AuthEmailField from "@/components/auth/AuthEmailField";
 import AuthFormSubmitButton from "@/components/auth/AuthFormSubmitButton";
-import { toast } from "react-toastify";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
+import authService from "@/services/AuthService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
+import SuccessAlert from "@/components/shared/SuccessAlert";
 ///////////////////////////////////////////////////////////////
 
 const SendActivationEmailPage = () => {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
+  const [showSuccess, setShowSuccess] = useState(false);
+  const { handleError, handleSuccess } = useResponseHandler();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       setLoading(true);
-      const bodyData = {
-        email,
-      };
-      console.log("Form submitted:", bodyData);
-      toast.success("Login successful");
-    } catch (error) {
-      toast.error("Login failed");
-      console.error("Error submitting form:", error);
+      await authService.sendActivationEmail({ email });
+      handleSuccess(null, "Activation email sent");
+      setShowSuccess(true);
+      setEmail("");
+    } catch (error: any) {
+      handleError(error?.response?.data, "Sending activation email failed");
     } finally {
       setLoading(false);
     }
@@ -33,6 +35,12 @@ const SendActivationEmailPage = () => {
     <AuthFormContainer title="Send Activation Email">
       <form onSubmit={handleSubmit} className="space-y-4 w-full flex flex-col">
         <div className="mb-6">
+          {/* Success Message */}
+          <SuccessAlert
+            showSuccess={showSuccess}
+            message="Activation email sent! Please check your email."
+          />
+
           {/* Email Field */}
           <AuthEmailField
             value={email}
@@ -40,6 +48,7 @@ const SendActivationEmailPage = () => {
             name="send-activation-email"
             placeholder="Enter your email"
             label="Email"
+            required={true}
           />
         </div>
 

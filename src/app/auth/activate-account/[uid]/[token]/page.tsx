@@ -7,6 +7,7 @@ import ErrorOccured from "@/components/animated/ErrorOccured";
 import OperationSuccess from "@/components/animated/OperationSuccess";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
 import AnimatedContainer from "@/components/animated/AnimatedContainer";
+import authService from "@/services/AuthService";
 ///////////////////////////////////////////////////////////////
 
 interface ActivateAccountPageProps {
@@ -28,6 +29,15 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
     "Verifying credentials",
     "Securing your account",
     "Processing activation",
+    "Validating user identity",
+    "Encrypting sensitive data",
+    "Checking compliance",
+    "Connecting to server",
+    "Setting up your profile",
+    "Configuring preferences",
+    "Syncing with database",
+    "Creating backup entries",
+    "Finalizing user token",
     "Almost complete",
     "Wait for a moment",
     "Almost done",
@@ -36,20 +46,21 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
     "Please wait",
     "Finalizing setup",
     "Processing",
+    "Cleaning temporary files",
+    "Securing final handshake",
+    "Completing activation",
   ];
 
   useEffect(() => {
     const activateAccount = async () => {
       try {
+        setLoading(true);
         if (!uid || !token) {
           setActivationStatus("error");
           setLoading(false);
           return;
         }
-        // await new Promise((resolve) => setTimeout(resolve, 5000));
-
-        // TODO: Call the API to activate the account
-
+        await authService.activateAccount({ uid, token });
         setActivationStatus("success");
       } catch (error) {
         console.error("Activation error:", error);

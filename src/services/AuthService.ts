@@ -34,6 +34,38 @@ class AuthService {
   }
 
   /**
+   * Registers a new user with the provided email and password
+   * @param {Object} params - The registration parameters
+   * @param {string} params.email - User's email address
+   * @param {string} params.password - User's password
+   * @param {string} params.re_password - User's password confirmation
+   * @returns {Promise<any>} Response data containing authentication tokens
+   * @throws {Error} If registration request fails
+   */
+  async register({
+    email,
+    password,
+    re_password,
+  }: {
+    email: string;
+    password: string;
+    re_password: string;
+  }) {
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user-account/users/`,
+        { email, password, re_password },
+        {
+          withCredentials: true,
+        }
+      );
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * Logs out the currently authenticated user
    * @returns {Promise<any>} Response data from logout endpoint
    * @throws {Error} If logout request fails
@@ -41,6 +73,100 @@ class AuthService {
   async logout() {
     try {
       const response = await axiosInstance.post("/user-auth/logout/");
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Sends an activation email to the user
+   * @param {Object} params - The parameters for sending the activation email
+   * @param {string} params.email - User's email address
+   * @returns {Promise<any>} Response data from the activation email endpoint
+   * @throws {Error} If sending the activation email request fails
+   */
+  async sendActivationEmail({ email }: { email: string }) {
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user-account/users/resend_activation/`,
+        { email },
+        { withCredentials: true }
+      );
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Sends a forgot password email to the user
+   * @param {Object} params - The parameters for sending the forgot password email
+   * @param {string} params.email - User's email address
+   * @returns {Promise<any>} Response data from the forgot password email endpoint
+   * @throws {Error} If sending the forgot password email request fails
+   */
+  async forgotPassword({ email }: { email: string }) {
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user-account/users/reset_password/`,
+        { email },
+        { withCredentials: true }
+      );
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Resets a user's password using a reset token
+   * @param {Object} params - The parameters for resetting the password
+   * @param {string} params.uid - The user's unique identifier
+   * @param {string} params.token - The reset token
+   * @param {string} params.new_password - The new password
+   * @param {string} params.re_new_password - The new password confirmation
+   * @returns {Promise<any>} Response data from the reset password endpoint
+   * @throws {Error} If resetting the password request fails
+   */
+  async resetPassword({
+    uid,
+    token,
+    new_password,
+    re_new_password,
+  }: {
+    uid: string;
+    token: string;
+    new_password: string;
+    re_new_password: string;
+  }) {
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user-account/users/reset_password_confirm/`,
+        { uid, token, new_password, re_new_password },
+        { withCredentials: true }
+      );
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Activates a user's account using a uid and token
+   * @param {Object} params - The parameters for activating the account
+   * @param {string} params.uid - The user's unique identifier
+   * @param {string} params.token - The activation token
+   * @returns {Promise<any>} Response data from the activate account endpoint
+   * @throws {Error} If activating the account request fails
+   */
+  async activateAccount({ uid, token }: { uid: string; token: string }) {
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user-account/users/activation/`,
+        { uid, token },
+        { withCredentials: true }
+      );
       return response.data;
     } catch (err) {
       throw err;
