@@ -53,8 +53,7 @@ const NewsletterSection = () => {
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.2 }}
               >
-                Subscribe to our newsletter for the latest tips and updates on
-                resume optimization
+                Subscribe to our newsletter for the latest tips and updates
               </motion.p>
 
               <motion.form
