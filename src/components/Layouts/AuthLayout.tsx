@@ -2,6 +2,9 @@ import { ReactNode } from "react";
 import AuthFormTitle from "../auth/AuthComponentTitle";
 import GoogleLoginButton from "../auth/GoogleLoginButton";
 import Image from "next/image";
+import { ProgressLink } from "../nprogress/NProgressHandler";
+import { Home } from "lucide-react";
+import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 interface AuthLayoutProps {
@@ -14,6 +17,16 @@ interface AuthLayoutProps {
 const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-base-300">
+      <div className="absolute top-6 left-6">
+        <ProgressLink
+          href={COMMON_PAGE_URLS.HOME}
+          className="btn btn-info btn-sm gap-1 transition-all duration-300 hover:scale-105"
+          title="Home"
+        >
+          <Home className="w-4 h-4" />
+          <span className="font-semibold">Home</span>
+        </ProgressLink>
+      </div>
       <div className="w-full max-w-5xl mx-auto px-4">
         <div className="h-auto flex flex-col md:flex-row items-stretch justify-center gap-0 p-4 rounded-md border border-primary/20 shadow-lg shadow-primary/20 bg-base-100/50 backdrop-blur-sm">
           {/* Image Container - Hidden on small and medium screens */}
