@@ -76,6 +76,7 @@ const PricingCard = ({ tier, index }: PricingCardProps) => {
           className={`btn-block ${
             tier.popular ? "btn-primary" : "btn-outline"
           }`}
+          onClick={() => {}}
         />
       </div>
     </motion.div>

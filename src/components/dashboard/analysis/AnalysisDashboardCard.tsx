@@ -5,16 +5,28 @@ import { Trash2, Eye } from "lucide-react";
 import { formatDateString } from "@/utils/shared";
 import Image from "next/image";
 import { ProgressLink } from "../../nprogress/NProgressHandler";
-import { useState } from "react";
+import { startTransition, useState } from "react";
 import Modal from "../../shared/Modal";
 import CustomButton from "@/components/shared/CustomButton";
+import resumeAnalyzerService from "@/services/ResumeAnalyzerService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
 ///////////////////////////////////////////////////////////////
+
+type Analysis = {
+  title: string;
+  analysis_uuid: string;
+  resume_count: number;
+  avg_score: number;
+  date: string;
+};
 
 interface AnalysisDashboardCardProps {
   title?: string;
   date: string;
   score?: number;
   analysis_uuid: string;
+  setGroupedResults: React.Dispatch<React.SetStateAction<Analysis[]>>;
+  addOptimisticResult: (analysisUuid: string) => void;
 }
 ///////////////////////////////////////////////////////////////
 
@@ -23,14 +35,34 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
   date,
   score,
   analysis_uuid,
+  setGroupedResults,
+  addOptimisticResult,
 }) => {
-  const [isDeleting, setIsDeleting] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [analysisToDelete, setAnalysisToDelete] = useState<string | null>(null);
+  const { handleError } = useResponseHandler();
 
-  const handleDelete = async () => {
-    //TODO: Implement delete functionality
-    alert(analysisToDelete);
+  const handleDelete = () => {
+    if (!analysisToDelete) {
+      return;
+    }
+
+    startTransition(async () => {
+      try {
+        addOptimisticResult(analysisToDelete);
+        setIsModalOpen(false);
+        await resumeAnalyzerService.deleteAnalyzerGroupByGroupId(
+          analysisToDelete
+        );
+        setGroupedResults((prev) => {
+          return prev?.filter(
+            (analysis) => analysis.analysis_uuid !== analysisToDelete
+          );
+        });
+      } catch (error: any) {
+        handleError(error?.response?.data, "Failed to delete analysis");
+      }
+    });
   };
 
   const handleOpenModal = (analysis: string): void => {
@@ -109,7 +141,7 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
           Icon={Trash2}
           loadingText="Deleting..."
           notLoadingText="Delete"
-          isLoading={isDeleting}
+          isLoading={false}
         />
       )}
     </>

@@ -1,12 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, {
+  useEffect,
+  useState,
+  useOptimistic,
+  startTransition,
+} from "react";
 import AnalysisDashboardCard from "@/components/dashboard/analysis/AnalysisDashboardCard";
 import { motion } from "framer-motion";
 import DashboardPageContainer from "@/components/dashboard/DashboardPageContainer";
 import resumeAnalyzerService from "@/services/ResumeAnalyzerService";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
 import AnimatedContainer from "@/components/animated/AnimatedContainer";
+import ErrorState from "@/components/shared/ErrorState";
 ///////////////////////////////////////////////////////////////
 
 // Define types for the response data
@@ -18,29 +24,32 @@ type Analysis = {
   date: string;
 };
 
-type ResponseData = {
-  success: boolean;
-  message: string;
-  data: Analysis[];
-};
-
 ///////////////////////////////////////////////////////////////
 
-// this is the response type
-
 const PreviousAnalysesPage = () => {
+  const titles = ["Fetching Grouped Results", "Hold on tight", "Almost there"];
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const [response, setResponse] = useState<ResponseData | null>(null);
+  const [groupedResults, setGroupedResults] = useState<Analysis[] | []>([]);
+
+  // Optimistic UI updates
+  const [optimisticResults, addOptimisticResult] = useOptimistic(
+    groupedResults,
+    (prev: Analysis[] | [], deletedAnalysisUuid: string) => {
+      if (!prev) return [];
+      return prev.filter(
+        (analysis) => analysis.analysis_uuid !== deletedAnalysisUuid
+      );
+    }
+  );
 
   useEffect(() => {
     const getResults = async () => {
       try {
         setIsLoading(true);
         const response = await resumeAnalyzerService.getAnalyzerGroupResults();
-        setResponse(response);
-      } catch (error) {
-        console.log(error);
+        setGroupedResults(response?.data);
+      } catch (error: any) {
         setIsError(true);
       } finally {
         setIsLoading(false);
@@ -49,7 +58,13 @@ const PreviousAnalysesPage = () => {
     getResults();
   }, []);
 
-  const titles = ["Fetching Grouped Results", "Hold on tight", "Almost there"];
+  useEffect(() => {
+    console.log("groupedResults", groupedResults);
+  }, [groupedResults]);
+
+  useEffect(() => {
+    console.log("optimisticResults", optimisticResults);
+  }, [optimisticResults]);
 
   return (
     <DashboardPageContainer>
@@ -60,12 +75,13 @@ const PreviousAnalysesPage = () => {
           <LoadingAnimated titles={titles} heading="Fetching Grouped Results" />
         </AnimatedContainer>
       ) : !isLoading && isError ? (
-        <div className="flex justify-center items-center h-screen">
-          <p className="text-red-500">Error fetching grouped results</p>
-        </div>
+        <ErrorState
+          title="Something went wrong"
+          message="We're having trouble loading your analyses. Please try again later or contact support if the issue persists."
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {response?.data?.map((analysis, index) => (
+          {optimisticResults?.map((analysis, index) => (
             <motion.div
               key={analysis.analysis_uuid}
               initial={{ opacity: 0, y: 20 }}
@@ -77,6 +93,8 @@ const PreviousAnalysesPage = () => {
                 date={analysis.date}
                 score={analysis.avg_score}
                 analysis_uuid={analysis.analysis_uuid}
+                setGroupedResults={setGroupedResults}
+                addOptimisticResult={addOptimisticResult}
               />
             </motion.div>
           ))}

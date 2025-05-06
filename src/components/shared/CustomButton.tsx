@@ -6,12 +6,7 @@ import { forwardRef } from "react";
 ///////////////////////////////////////////////////////////////
 
 interface CustomButtonProps {
-  onClick?: (
-    e:
-      | React.MouseEvent<HTMLButtonElement>
-      | React.FormEvent<HTMLFormElement>
-      | any
-  ) => void;
+  onClick: (e: any) => void;
   disabled?: boolean;
   icon?: React.ReactNode | null;
   text: string;
@@ -39,18 +34,6 @@ const CustomButton = forwardRef<HTMLButtonElement, CustomButtonProps>(
     },
     ref
   ) => {
-    const handleClick = (
-      e:
-        | React.MouseEvent<HTMLButtonElement>
-        | React.FormEvent<HTMLFormElement>
-        | any
-    ) => {
-      if (onClick) {
-        e.preventDefault();
-        onClick(e);
-      }
-    };
-
     return (
       <motion.button
         ref={ref}
@@ -59,7 +42,7 @@ const CustomButton = forwardRef<HTMLButtonElement, CustomButtonProps>(
         className={`${defaultBtn ? "btn" : ""} gap-2 ${className} ${
           disabled && "btn-disabled"
         }`}
-        onClick={handleClick}
+        onClick={onClick}
         disabled={disabled || isLoading}
         title={title}
       >
