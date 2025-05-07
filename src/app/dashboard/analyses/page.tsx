@@ -7,6 +7,7 @@ import React, {
   startTransition,
 } from "react";
 import AnalysisDashboardCard from "@/components/dashboard/analysis/AnalysisDashboardCard";
+import EmptyAnalysisCard from "@/components/dashboard/analysis/EmptyAnalysisCard";
 import { motion } from "framer-motion";
 import DashboardPageContainer from "@/components/dashboard/DashboardPageContainer";
 import resumeAnalyzerService from "@/services/ResumeAnalyzerService";
@@ -71,6 +72,8 @@ const PreviousAnalysesPage = () => {
           title="Something went wrong"
           message="We're having trouble loading your analyses. Please try again later or contact support if the issue persists."
         />
+      ) : optimisticResults?.length === 0 ? (
+        <EmptyAnalysisCard />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {optimisticResults?.map((analysis, index) => (
