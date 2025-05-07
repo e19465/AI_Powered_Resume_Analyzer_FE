@@ -6,18 +6,50 @@ import { useState } from "react";
 import NewsLetterAlreadySubscriber from "./sub_components/NewsLetterAlreadySubscriber";
 import NewsLetterActivatingSuccess from "./sub_components/NewsLetterActivatingSuccess";
 import CustomButton from "../shared/CustomButton";
+import newsLetterService from "@/services/NewsLetterService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
 ///////////////////////////////////////////////////////////////////////
 
 const NewsletterSection = () => {
-  //TODO: implement actual newsletter
   const [email, setEmail] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [isAlreadySubcriber, setIsAlreadySubcriber] = useState(false); // Set to true for testing
   const [isSubscribing, setIsSubscribing] = useState(false);
+  const [isUnsubscribing, setIsUnsubscribing] = useState(false);
+  const { handleError, handleSuccess } = useResponseHandler();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSuccess(true);
+    try {
+      setIsSubscribing(true);
+      await newsLetterService.subscribeToNewsLetter(email);
+      setIsSuccess(true);
+
+      // Set isAlreadySubcriber to true after 3 seconds
+      setTimeout(() => {
+        setIsAlreadySubcriber(true);
+      }, 3000);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
+
+  const handleUnsubscribe = async () => {
+    try {
+      const response = await newsLetterService.unsubscribeFromNewsLetter(
+        "test@gmail.com"
+      );
+      setIsUnsubscribing(true);
+      await new Promise((resolve) => setTimeout(resolve, 15000));
+      handleSuccess(response, "Unsubscribed successfully");
+      setIsAlreadySubcriber(false);
+    } catch (error: any) {
+      handleError(error?.response?.data, "Failed to unsubscribe");
+    } finally {
+      setIsUnsubscribing(false);
+    }
   };
 
   return (
@@ -31,7 +63,11 @@ const NewsletterSection = () => {
           className="max-w-2xl mx-auto text-center"
         >
           {isAlreadySubcriber ? (
-            <NewsLetterAlreadySubscriber />
+            <NewsLetterAlreadySubscriber
+              setIsAlreadySubcriber={setIsAlreadySubcriber}
+              handleUnsubscribe={handleUnsubscribe}
+              isUnsubscribing={isUnsubscribing}
+            />
           ) : isSuccess ? (
             <NewsLetterActivatingSuccess />
           ) : (
