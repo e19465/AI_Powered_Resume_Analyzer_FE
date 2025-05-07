@@ -1,10 +1,11 @@
 "use client";
 
-import HeadSection from "@/components/site/HeadSection";
 import SitePageContainer from "@/components/site/SitePageContainer";
 import { motion } from "framer-motion";
 import { Mail, MessageSquare, Send } from "lucide-react";
 import { useState } from "react";
+import sharedService from "@/services/SharedService";
+///////////////////////////////////////////////////////////////
 
 const ContactUsPage = () => {
   const [formData, setFormData] = useState({
@@ -24,8 +25,7 @@ const ContactUsPage = () => {
     setSubmitStatus("idle");
 
     try {
-      // Dummy endpoint for now
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await sharedService.sendContactEmail(formData);
       setSubmitStatus("success");
       setFormData({ email: "", reason: "", description: "" });
     } catch (error) {

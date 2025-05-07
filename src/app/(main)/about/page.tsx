@@ -8,8 +8,8 @@ import { SOCIAL_MEDIA_LINKS } from "@/constants/shared";
 import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
 import { ProgressLink } from "@/components/nprogress/NProgressHandler";
 import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
-import HeadSection from "@/components/site/HeadSection";
 import SitePageContainer from "@/components/site/SitePageContainer";
+///////////////////////////////////////////////////////////////
 
 const education = [
   {

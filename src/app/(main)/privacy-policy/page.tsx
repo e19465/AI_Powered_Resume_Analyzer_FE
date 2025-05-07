@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import { Shield, Lock, Database, Cookie } from "lucide-react";
 import { ProgressLink } from "@/components/nprogress/NProgressHandler";
 import { COMMON_PAGE_URLS } from "@/constants/pageUrls";
-import HeadSection from "@/components/site/HeadSection";
 import SitePageContainer from "@/components/site/SitePageContainer";
+///////////////////////////////////////////////////////////////
 
 const PrivacyPolicyPage = () => {
   const fadeInUp = {
