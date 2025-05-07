@@ -15,10 +15,14 @@ import { useRouter } from "next/navigation";
 import { deleteAuthCookie } from "@/utils/cookieStorage";
 import { clearLocalStorage } from "@/utils/localStorage";
 import { clearSessionStorage } from "@/utils/sessionStorage";
+import MobileLogoutButton from "../shared/MobileLogoutButton";
+///////////////////////////////////////////////////////////////
 
 interface DashboardNavbarProps {
   onMenuClick: () => void;
 }
+
+///////////////////////////////////////////////////////////////
 
 const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ onMenuClick }) => {
   const router = useRouter();
@@ -52,7 +56,12 @@ const DashboardNavbar: React.FC<DashboardNavbarProps> = ({ onMenuClick }) => {
         {/* Right side */}
         <div className="flex items-center gap-4">
           <ThemeChange />
-          <LogOutButton onClick={() => setIsModalOpen(true)} />
+          <div className="hidden md:block">
+            <LogOutButton onClick={() => setIsModalOpen(true)} />
+          </div>
+          <div className="md:hidden">
+            <MobileLogoutButton onClick={() => setIsModalOpen(true)} />
+          </div>
           <NavbarMenuButton onMenuClick={onMenuClick} />
         </div>
       </NavbarLayout>
@@ -83,7 +92,7 @@ const NavbarMenuButton = ({ onMenuClick }: { onMenuClick: () => void }) => {
       className="md:hidden p-2 rounded-lg hover:bg-base-200"
       aria-label="Toggle menu"
     >
-      <Menu className="w-6 h-6" />
+      <Menu className="w-6 h-6 text-primary" />
     </motion.button>
   );
 };
