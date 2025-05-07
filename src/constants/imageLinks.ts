@@ -16,6 +16,7 @@ export const SHARED_IMAGE_LINKS = {
   DOCS: "/icons/docs.svg",
   DOCX: "/icons/docx.svg",
   PDF: "/icons/pdf.svg",
+  EMPTY_ANALYSIS: "/images/empty_analysis.png",
 };
 
 export const COMPANY_LOGO_LINKS = {

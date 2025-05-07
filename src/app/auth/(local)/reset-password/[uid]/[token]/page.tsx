@@ -8,6 +8,8 @@ import { toast } from "react-toastify";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
 import { useRouter } from "next/navigation";
 import { AUTH_PAGE_URLS } from "@/constants/pageUrls";
+import authService from "@/services/AuthService";
+import { useResponseHandler } from "@/hooks/useResponseHandler";
 ///////////////////////////////////////////////////////////////
 
 interface ResetPasswordPageProps {
@@ -20,6 +22,7 @@ const ResetPasswordPage = ({ params }: ResetPasswordPageProps) => {
   const resolvedParams = use(params);
   const router = useRouter();
   const { uid, token } = resolvedParams;
+  const { handleError, handleSuccess } = useResponseHandler();
   const [loading, setLoading] = useState(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -29,7 +32,7 @@ const ResetPasswordPage = ({ params }: ResetPasswordPageProps) => {
     router.push(AUTH_PAGE_URLS.FORGOT_PASSWORD);
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       setLoading(true);
@@ -39,11 +42,11 @@ const ResetPasswordPage = ({ params }: ResetPasswordPageProps) => {
         new_password: password,
         re_new_password: confirmPassword,
       };
-      console.log("Form submitted:", bodyData);
-      toast.success("Sign up successful");
-    } catch (error) {
-      toast.error("Sign up failed");
-      console.error("Error submitting form:", error);
+      await authService.resetPassword(bodyData);
+      handleSuccess(null, "Password reset successful, You may sign in now");
+      router.push(AUTH_PAGE_URLS.SIGN_IN);
+    } catch (error: any) {
+      handleError(error?.response?.data, "Password reset failed");
     } finally {
       setLoading(false);
     }
@@ -60,6 +63,7 @@ const ResetPasswordPage = ({ params }: ResetPasswordPageProps) => {
             name="reset-password"
             placeholder="Enter your new password"
             label="New Password"
+            required={true}
           />
         </div>
 
@@ -71,6 +75,7 @@ const ResetPasswordPage = ({ params }: ResetPasswordPageProps) => {
             name="reset-confirm-password"
             placeholder="Confirm your new password"
             label="Confirm New Password"
+            required={true}
           />
         </div>
 

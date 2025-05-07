@@ -8,6 +8,7 @@ interface AuthPasswordFieldProps {
   name?: string;
   placeholder?: string;
   label?: string;
+  required?: boolean;
 }
 
 ///////////////////////////////////////////////////////////////
@@ -18,6 +19,7 @@ const AuthPasswordField = ({
   name,
   placeholder,
   label,
+  required = true,
 }: AuthPasswordFieldProps) => {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -41,7 +43,8 @@ const AuthPasswordField = ({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className="input input-bordered w-full pr-12" // <-- notice pr-12 instead of pr-10
+          className="input input-bordered w-full pr-12"
+          required={required}
         />
         <button
           type="button"

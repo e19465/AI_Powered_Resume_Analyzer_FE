@@ -9,7 +9,7 @@ interface CustomButtonProps {
   onClick: (e: any) => void;
   disabled?: boolean;
   icon?: React.ReactNode | null;
-  text: string;
+  text?: string;
   className?: string;
   isLoading?: boolean;
   loadingText?: string;
@@ -24,8 +24,8 @@ const CustomButton = forwardRef<HTMLButtonElement, CustomButtonProps>(
     {
       onClick,
       disabled = false,
-      icon,
-      text,
+      icon = null,
+      text = null,
       className = "",
       isLoading = false,
       loadingText = "Loading...",

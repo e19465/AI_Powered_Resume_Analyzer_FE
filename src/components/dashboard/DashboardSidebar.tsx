@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import { LayoutDashboard, BarChart2 } from "lucide-react";
+import DashboardToolsDropdown from "./DashboardToolsDropdown";
+///////////////////////////////////////////////////////////////
 
 interface DashboardSidebarProps {
   isOpen: boolean;
@@ -24,6 +26,7 @@ const menuItems = [
   },
 ];
 
+///////////////////////////////////////////////////////////////
 const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   isOpen,
   onClose,
@@ -41,6 +44,10 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
         <div className="p-4 border-b border-base-300">
           <h2 className="text-xl font-semibold">Menu</h2>
         </div>
+
+        {/* <div className="p-4 border-b border-base-300 w-full"> */}
+        <DashboardToolsDropdown />
+        {/* </div> */}
 
         <nav className="flex-1 overflow-y-auto p-4">
           <ul className="space-y-2">
