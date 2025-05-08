@@ -21,7 +21,7 @@ const UnsubscribeSection = ({ setActiveTab }: NewsLetterUnsubscribeProps) => {
 
   const handleUnsubscribe = async () => {
     try {
-      const response = await newsLetterService.unsubscribeFromNewsLetter(email);
+      const response = await newsLetterService.sendUnsubscribeLinkEmail(email);
       setIsUnsubscribing(true);
       await new Promise((resolve) => setTimeout(resolve, 15000));
       handleSuccess(
