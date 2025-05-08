@@ -1,30 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, BellOff } from "lucide-react";
-import { useState } from "react";
-import CustomButton from "@/components/shared/CustomButton";
-import { useResponseHandler } from "@/hooks/useResponseHandler";
-import newsLetterService from "@/services/NewsLetterService";
-///////////////////////////////////////////////////////////////////////
-
-interface NewsLetterAlreadySubscriberProps {
-  setIsAlreadySubcriber: (isAlreadySubcriber: boolean) => void;
-  isUnsubscribing: boolean;
-  handleUnsubscribe: () => void;
-}
-
-const title = "You're Already Subscribed!";
-const message =
-  "Thank you for being a valued subscriber! You're already receiving our latest updates and tips about resume optimization.";
-
+import { CheckCircle2 } from "lucide-react";
 ///////////////////////////////////////////////////////////////
 
-const NewsLetterAlreadySubscriber = ({
-  setIsAlreadySubcriber,
-  isUnsubscribing,
-  handleUnsubscribe,
-}: NewsLetterAlreadySubscriberProps) => {
+const NewsLetterAlreadySubscriber = () => {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -47,7 +27,7 @@ const NewsLetterAlreadySubscriber = ({
         transition={{ delay: 0.3 }}
         className="text-2xl font-bold text-info mb-2"
       >
-        {title}
+        You&#39;re subscribed!
       </motion.h2>
       <motion.p
         initial={{ opacity: 0, y: 10 }}
@@ -55,23 +35,9 @@ const NewsLetterAlreadySubscriber = ({
         transition={{ delay: 0.4 }}
         className="text-base-content/70 mb-6"
       >
-        {message}
+        Thank you for being a valued subscriber! You&#39;re already receiving
+        our latest updates and tips about resume optimization.
       </motion.p>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="flex justify-center"
-      >
-        <CustomButton
-          onClick={handleUnsubscribe}
-          icon={<BellOff className="w-5 h-5" />}
-          text="Unsubscribe"
-          isLoading={isUnsubscribing}
-          loadingText="Unsubscribing..."
-          className="btn-outline btn-error"
-        />
-      </motion.div>
     </motion.div>
   );
 };
