@@ -7,15 +7,26 @@ import AuthEmailField from "@/components/auth/AuthEmailField";
 import AuthFormSubmitButton from "@/components/auth/AuthFormSubmitButton";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
 import authService from "@/services/AuthService";
-import { useRouter } from "next/navigation";
-import { setLoggedIn, clearLocalStorage } from "@/utils/localStorage";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  clearLocalStorage,
+  clearValueFromLocalStorage,
+  getValueFromLocalStorage,
+  setValueToLocalStorage,
+} from "@/utils/localStorage";
 import { useResponseHandler } from "@/hooks/useResponseHandler";
-import { DASHBOARD_PAGE_URLS } from "@/constants/pageUrls";
+import {
+  CUSTOM_SEARCH_PARAMS,
+  DASHBOARD_PAGE_URLS,
+  REDIRECT_PAGE_URLS,
+} from "@/constants/pageUrls";
 import { setAuthCookie } from "@/utils/cookieStorage";
+import { LOCAL_STORAGE_KEYS } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 const LoginPage = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { handleError, handleSuccess } = useResponseHandler();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
@@ -26,10 +37,22 @@ const LoginPage = () => {
     try {
       setLoading(true);
       const response = await authService.login({ email, password });
-      setLoggedIn();
+      setValueToLocalStorage(LOCAL_STORAGE_KEYS.IS_LOGGED_IN, "true");
       setAuthCookie(response.access);
       handleSuccess(response, "Login successful");
-      router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
+
+      // if redirect available, redirect to the page, otherwise redirect to the dashboard
+      const redirectValue = getValueFromLocalStorage(
+        LOCAL_STORAGE_KEYS.REDIRECT_KEY
+      );
+      if (redirectValue) {
+        router.push(REDIRECT_PAGE_URLS[redirectValue]);
+      } else {
+        router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
+      }
+
+      // clear the redirect key from local storage
+      clearValueFromLocalStorage(LOCAL_STORAGE_KEYS.REDIRECT_KEY);
     } catch (error: any) {
       handleError(error.response.data, "Login failed");
       clearLocalStorage();

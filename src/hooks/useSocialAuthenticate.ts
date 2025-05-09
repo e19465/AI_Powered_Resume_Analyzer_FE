@@ -3,13 +3,14 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useResponseHandler } from "./useResponseHandler";
 import authService from "@/services/AuthService";
-import { setLoggedIn } from "@/utils/localStorage";
+import { setValueToLocalStorage } from "@/utils/localStorage";
 import {
   deleteStateCookie,
   setAuthCookie,
   setStateCookie,
 } from "@/utils/cookieStorage";
 import { AUTH_PAGE_URLS, DASHBOARD_PAGE_URLS } from "@/constants/pageUrls";
+import { LOCAL_STORAGE_KEYS } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 /**
@@ -69,7 +70,7 @@ export const useSocialAuthenticate = (provider: string) => {
       });
 
       handleSuccess(response, "Logged in successfully");
-      setLoggedIn();
+      setValueToLocalStorage(LOCAL_STORAGE_KEYS.IS_LOGGED_IN, "true");
       setAuthCookie(response.access);
       router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
     } catch (e: any) {

@@ -4,11 +4,15 @@ import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import { AUTH_PAGE_URLS, TOOL_PAGE_URLS } from "@/constants/pageUrls";
-import { SLOGAN } from "@/constants/shared";
+import {
+  AUTH_PAGE_URLS,
+  REDIRECT_KEYS,
+  TOOL_PAGE_URLS,
+} from "@/constants/pageUrls";
+import { LOCAL_STORAGE_KEYS, SLOGAN } from "@/constants/shared";
 import HeroBackground from "./sub_components/HeroBackground";
 import Image from "next/image";
-import { isUserLoggedIn } from "@/utils/localStorage";
+import { isUserLoggedIn, setValueToLocalStorage } from "@/utils/localStorage";
 import { useState, useEffect } from "react";
 ///////////////////////////////////////////////////////////////
 
@@ -80,6 +84,14 @@ const HeroSection = () => {
             {/* CTA Button */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <ProgressLink
+                onClick={() => {
+                  if (!isSignedIn) {
+                    setValueToLocalStorage(
+                      LOCAL_STORAGE_KEYS.REDIRECT_KEY,
+                      REDIRECT_KEYS.RESUME_ANALYZER
+                    );
+                  }
+                }}
                 href={
                   isSignedIn
                     ? TOOL_PAGE_URLS.RESUME_ANALYZER

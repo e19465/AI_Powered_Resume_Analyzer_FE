@@ -6,8 +6,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import {
   isPromoBannerClosed,
-  setPromoBannerClosed,
+  setValueToLocalStorage,
 } from "@/utils/localStorage";
+import { LOCAL_STORAGE_KEYS } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 const PromoBanner = () => {
@@ -23,7 +24,10 @@ const PromoBanner = () => {
 
   const handleClose = () => {
     setIsVisible(false);
-    setPromoBannerClosed(Date.now().toString());
+    setValueToLocalStorage(
+      LOCAL_STORAGE_KEYS.PROMO_BANNER_CLOSED,
+      Date.now().toString()
+    );
   };
 
   return (
