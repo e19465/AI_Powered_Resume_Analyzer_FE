@@ -73,9 +73,9 @@ class NewsLetterService {
    */
   async unsubscribeFromNewsLetter(token: string) {
     try {
-      const response = await axiosInstance.post("/newsletter/unsubscribe/", {
-        token,
-      });
+      const response = await axiosInstance.delete(
+        `/newsletter/unsubscribe/${token}/`
+      );
       return response.data;
     } catch (err) {
       throw err;

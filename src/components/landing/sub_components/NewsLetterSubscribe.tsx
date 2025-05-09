@@ -6,7 +6,7 @@ import newsLetterService from "@/services/NewsLetterService";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 import React, { useState } from "react";
-import NewsLetterActivatingEmailSentSuccess from "./NewsLetterActivatingEmailSentSuccess";
+import NewsLetterSuccessMessage from "./NewsLetterSuccessMessage";
 ///////////////////////////////////////////////////////////////////////
 
 interface NewsLetterSubscribeProps {
@@ -43,7 +43,7 @@ const NewsLetterSubscribe = ({ setActiveTab }: NewsLetterSubscribeProps) => {
   return (
     <>
       {isSuccess ? (
-        <NewsLetterActivatingEmailSentSuccess />
+        <NewsLetterSuccessMessage subscribe={true} />
       ) : (
         <motion.div
           initial={{ opacity: 0, y: 20 }}

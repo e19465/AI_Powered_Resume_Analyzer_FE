@@ -4,10 +4,13 @@ import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 ///////////////////////////////////////////////////////////////////////
 
-const NewsLetterActivatingEmailSentSuccess = () => {
-  const title = "Subscription Email Sent!";
-  const message =
-    "We've successfully sent a confirmation email. Please check your inbox to complete your subscription.";
+const NewsLetterSuccessMessage = ({ subscribe }: { subscribe: boolean }) => {
+  const title = subscribe
+    ? "Subscription Email Sent!"
+    : "Unsubscription Email Sent!";
+  const message = subscribe
+    ? "We've successfully sent a confirmation email. Please check your inbox to complete your subscription."
+    : "We've successfully sent a confirmation email. Please check your inbox to complete your unsubscription.";
 
   return (
     <motion.div
@@ -45,4 +48,4 @@ const NewsLetterActivatingEmailSentSuccess = () => {
   );
 };
 
-export default NewsLetterActivatingEmailSentSuccess;
+export default NewsLetterSuccessMessage;

@@ -7,6 +7,7 @@ import ErrorOccured from "@/components/animated/ErrorOccured";
 import OperationSuccess from "@/components/animated/OperationSuccess";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
 import AnimatedContainer from "@/components/animated/AnimatedContainer";
+import newsLetterService from "@/services/NewsLetterService";
 ///////////////////////////////////////////////////////////////
 
 interface UnsubscribePageProps {
@@ -45,11 +46,7 @@ const UnsubscribePage = ({ params }: UnsubscribePageProps) => {
           setLoading(false);
           return;
         }
-        await new Promise((resolve) => setTimeout(resolve, 5000));
-
-        // TODO: Call the API to unsubscribe the user from the newsletter
-        console.log("token", token);
-
+        await newsLetterService.unsubscribeFromNewsLetter(token);
         setUnsubscribeStatus("success");
       } catch (error) {
         console.error("Unsubscribe error:", error);
