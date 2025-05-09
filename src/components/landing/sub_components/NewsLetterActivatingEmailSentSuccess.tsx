@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 ///////////////////////////////////////////////////////////////////////
 
-const NewsLetterActivatingSuccess = () => {
-  const title = "Successfully Subscribed!";
+const NewsLetterActivatingEmailSentSuccess = () => {
+  const title = "Subscription Email Sent!";
   const message =
-    "Thank you for subscribing! You'll now receive the latest updates and tips about resume optimization directly to your inbox.";
+    "We've successfully sent a confirmation email. Please check your inbox to complete your subscription.";
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -44,4 +45,4 @@ const NewsLetterActivatingSuccess = () => {
   );
 };
 
-export default NewsLetterActivatingSuccess;
+export default NewsLetterActivatingEmailSentSuccess;

@@ -29,6 +29,7 @@ const UnsubscribeSection = ({ setActiveTab }: NewsLetterUnsubscribeProps) => {
         "Unsubscription email has been sent successfully"
       );
       setActiveTab("subscribe");
+      setEmail("");
     } catch (error: any) {
       handleError(error?.response?.data, "Failed to send unsubscription email");
     } finally {
@@ -81,7 +82,7 @@ const UnsubscribeSection = ({ setActiveTab }: NewsLetterUnsubscribeProps) => {
           />
         </motion.div>
         <CustomButton
-          onClick={handleUnsubscribe}
+          type="submit"
           text="Unsubscribe"
           className="btn-error gap-2 text-error-content"
           isLoading={isUnsubscribing}

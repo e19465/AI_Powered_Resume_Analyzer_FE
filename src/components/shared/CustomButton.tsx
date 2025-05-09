@@ -6,7 +6,7 @@ import { forwardRef } from "react";
 ///////////////////////////////////////////////////////////////
 
 interface CustomButtonProps {
-  onClick: (e: any) => void;
+  onClick?: (e: any) => void;
   disabled?: boolean;
   icon?: React.ReactNode | null;
   text?: string;
@@ -15,6 +15,7 @@ interface CustomButtonProps {
   loadingText?: string;
   title?: string;
   defaultBtn?: boolean;
+  type?: "button" | "submit" | "reset";
 }
 
 ///////////////////////////////////////////////////////////////
@@ -22,7 +23,7 @@ interface CustomButtonProps {
 const CustomButton = forwardRef<HTMLButtonElement, CustomButtonProps>(
   (
     {
-      onClick,
+      onClick = () => {},
       disabled = false,
       icon = null,
       text = null,
@@ -31,6 +32,7 @@ const CustomButton = forwardRef<HTMLButtonElement, CustomButtonProps>(
       loadingText = "Loading...",
       title,
       defaultBtn = true,
+      type = "button",
     },
     ref
   ) => {
@@ -45,6 +47,7 @@ const CustomButton = forwardRef<HTMLButtonElement, CustomButtonProps>(
         onClick={onClick}
         disabled={disabled || isLoading}
         title={title}
+        type={type}
       >
         {isLoading ? (
           <>

@@ -7,14 +7,36 @@ import axiosInstance from "../interceptors/jwtInterceptor";
  */
 class NewsLetterService {
   /**
-   * Subscribes an email address to the newsletter
-   * @param {string} email - Email address to subscribe
-   * @returns {Promise<any>} Response data from subscription endpoint
-   * @throws {Error} If subscription request fails
+   * Sends a subscription confirmation link to the provided email address
+   * @param {string} email - Email address to send subscription link to
+   * @returns {Promise<any>} Response data from send subscription link endpoint
+   * @throws {Error} If sending subscription link request fails
    */
-  async subscribeToNewsLetter(email: string) {
+  async sendSubscriptionEmailLink(email: string) {
+    try {
+      const response = await axiosInstance.post(
+        "/newsletter/send-subscribe-link/",
+        {
+          email,
+        }
+      );
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Subscribes a user to the newsletter using a token and email
+   * @param {string} token - Subscribe token to validate the request
+   * @param {string} email - Email address to subscribe
+   * @returns {Promise<any>} Response data from subscribe endpoint
+   * @throws {Error} If subscribe request fails
+   */
+  async subscribeToNewsLetter(token: string, email: string) {
     try {
       const response = await axiosInstance.post("/newsletter/subscribe/", {
+        token,
         email,
       });
       return response.data;

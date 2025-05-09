@@ -37,7 +37,7 @@ const UnsubscribePage = ({ params }: UnsubscribePageProps) => {
   ];
 
   useEffect(() => {
-    const activateAccount = async () => {
+    const unsubscribe = async () => {
       setLoading(true);
       try {
         if (!token) {
@@ -48,6 +48,7 @@ const UnsubscribePage = ({ params }: UnsubscribePageProps) => {
         await new Promise((resolve) => setTimeout(resolve, 5000));
 
         // TODO: Call the API to unsubscribe the user from the newsletter
+        console.log("token", token);
 
         setUnsubscribeStatus("success");
       } catch (error) {
@@ -58,7 +59,7 @@ const UnsubscribePage = ({ params }: UnsubscribePageProps) => {
       }
     };
 
-    activateAccount();
+    unsubscribe();
   }, [resolvedParams, token]);
 
   return (

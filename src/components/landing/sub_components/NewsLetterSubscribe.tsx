@@ -6,8 +6,7 @@ import newsLetterService from "@/services/NewsLetterService";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 import React, { useState } from "react";
-import NewsLetterActivatingSuccess from "./NewsLetterActivatingSuccess";
-import NewsLetterAlreadySubscriber from "./NewsLetterAlreadySubscriber";
+import NewsLetterActivatingEmailSentSuccess from "./NewsLetterActivatingEmailSentSuccess";
 ///////////////////////////////////////////////////////////////////////
 
 interface NewsLetterSubscribeProps {
@@ -19,7 +18,6 @@ interface NewsLetterSubscribeProps {
 const NewsLetterSubscribe = ({ setActiveTab }: NewsLetterSubscribeProps) => {
   const [email, setEmail] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
-  const [isSubscribed, setIsSubscribed] = useState(false);
   const [isSubscribing, setIsSubscribing] = useState(false);
   const { handleError, handleSuccess } = useResponseHandler();
 
@@ -27,15 +25,15 @@ const NewsLetterSubscribe = ({ setActiveTab }: NewsLetterSubscribeProps) => {
     e.preventDefault();
     try {
       setIsSubscribing(true);
-      const response = await newsLetterService.subscribeToNewsLetter(email);
+      const response = await newsLetterService.sendSubscriptionEmailLink(email);
       setIsSuccess(true);
-      setIsSubscribed(true);
       handleSuccess(response, "Subscription email has been sent successfully");
 
       // Set isAlreadySubcriber to false after 3 seconds
       setTimeout(() => {
-        setIsSubscribed(false);
-      }, 3000);
+        setIsSuccess(false);
+      }, 10000);
+      setEmail("");
     } catch (error: any) {
       handleError(error?.response?.data, "Subscription failed");
     } finally {
@@ -45,9 +43,7 @@ const NewsLetterSubscribe = ({ setActiveTab }: NewsLetterSubscribeProps) => {
   return (
     <>
       {isSuccess ? (
-        <NewsLetterActivatingSuccess />
-      ) : isSubscribed ? (
-        <NewsLetterAlreadySubscriber />
+        <NewsLetterActivatingEmailSentSuccess />
       ) : (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -93,12 +89,12 @@ const NewsLetterSubscribe = ({ setActiveTab }: NewsLetterSubscribeProps) => {
               />
             </motion.div>
             <CustomButton
-              onClick={handleSubmit}
               text="Subscribe"
               className="btn-accent gap-2 text-accent-content"
               isLoading={isSubscribing}
               loadingText="Subscribing..."
               icon={<Send className="w-4 h-4" />}
+              type="submit"
             />
           </motion.form>
 
