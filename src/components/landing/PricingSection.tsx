@@ -9,7 +9,6 @@ const pricingTiers = [
     price: "Free",
     description: "Perfect for trying out our service",
     features: [
-      "1 resume analysis per month",
       "Basic feedback and suggestions",
       "Standard formatting check",
       "Email support",

@@ -8,11 +8,16 @@ import { AUTH_PAGE_URLS, TOOL_PAGE_URLS } from "@/constants/pageUrls";
 import { SLOGAN } from "@/constants/shared";
 import HeroBackground from "./sub_components/HeroBackground";
 import Image from "next/image";
+import { isUserLoggedIn } from "@/utils/localStorage";
+import { useState, useEffect } from "react";
 ///////////////////////////////////////////////////////////////
 
 const HeroSection = () => {
-  //TODO: implement actual authentication
-  const isSignedIn = true;
+  const [isSignedIn, setIsSignedIn] = useState(false);
+
+  useEffect(() => {
+    setIsSignedIn(isUserLoggedIn());
+  }, []);
 
   const title = "AI-Powered Resume Analysis";
   const description =
