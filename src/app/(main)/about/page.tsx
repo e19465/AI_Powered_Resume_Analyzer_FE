@@ -13,7 +13,7 @@ import SitePageContainer from "@/components/site/SitePageContainer";
 
 const education = [
   {
-    institution: "University of Peradeniya",
+    institution: "University of Peradeniya, Sri Lanka",
     degree: "Bachelor of Science (Hons) in Computer Engineering",
     image: COMPANY_LOGO_LINKS.PERADENIYA_UNIVERSITY,
     icon: <GraduationCap className="w-8 h-8" />,
