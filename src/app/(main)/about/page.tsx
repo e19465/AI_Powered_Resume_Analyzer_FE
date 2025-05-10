@@ -24,15 +24,15 @@ const education = [
 const workExperience = [
   {
     company: "Xoftify",
-    position: "Full Stack Software Developer",
-    description: "Full Stack Software Developer",
+    position: "Full Stack Software Engineer",
+    description: "Full Stack Software Engineer",
     link: "https://xoftify.com",
     image: COMPANY_LOGO_LINKS.XOFTIFY,
   },
   {
     company: "Geveo Australasia",
-    position: "Full Stack Software | Blockchain Developer",
-    description: "Full Stack Software and Blockchain Developer",
+    position: "Full Stack Software | Blockchain Engineer",
+    description: "Full Stack Software and Blockchain Engineer",
     link: "https://geveo.com",
     image: COMPANY_LOGO_LINKS.GEEVEO,
   },
