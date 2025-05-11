@@ -73,3 +73,5 @@ export const SOCIAL_AUTH_PROVIDERS = {
 export const SOCIAL_AUTH_PROVIDER_NAMES = {
   GOOGLE: "google",
 };
+
+export const MIN_CREDITS = 5;
