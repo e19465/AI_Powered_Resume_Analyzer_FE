@@ -5,17 +5,24 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 ///////////////////////////////////////////////////////////////////////
 
-type Tire = {
+interface Feature {
+  id: number;
+  text: string;
+}
+
+interface PricingTier {
+  id: number;
   name: string;
   price: string;
-  period?: string;
-  popular: boolean;
+  period: string;
   description: string;
-  features: string[];
-};
+  notes: string;
+  popular: boolean;
+  features: Feature[];
+}
 
 interface PricingCardProps {
-  tier: Tire;
+  tier: PricingTier;
   index: number;
 }
 
@@ -33,11 +40,11 @@ const PricingCard = ({ tier, index }: PricingCardProps) => {
         transition: { duration: 0.2 },
       }}
       className={`card bg-base-200 shadow-xl hover:shadow-2xl transition-shadow duration-300 ${
-        tier.popular ? "border-2 border-primary" : ""
+        tier?.popular ? "border-2 border-primary" : ""
       }`}
     >
       <div className="card-body">
-        {tier.popular && (
+        {tier?.popular && (
           <motion.div
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
@@ -51,30 +58,30 @@ const PricingCard = ({ tier, index }: PricingCardProps) => {
         <h3 className="card-title text-2xl mb-2">{tier.name}</h3>
         <div className="flex items-baseline mb-4">
           <span className="text-4xl font-bold">{tier.price}</span>
-          {tier.period && (
+          {tier?.period && (
             <span className="text-base-content/70 ml-1">{tier.period}</span>
           )}
         </div>
-        <p className="text-base-content/70 mb-6">{tier.description}</p>
+        <p className="text-base-content/70 mb-6">{tier?.description}</p>
         <ul className="space-y-3 mb-8">
-          {tier.features.map((feature, featureIndex) => (
+          {tier?.features.map((feature: Feature) => (
             <motion.li
-              key={featureIndex}
+              key={feature?.id}
               className="flex items-center gap-2"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, delay: featureIndex * 0.1 }}
+              transition={{ duration: 0.3, delay: feature?.id * 0.1 }}
               viewport={{ once: false }}
             >
               <Check className="w-5 h-5 text-primary" />
-              <span>{feature}</span>
+              <span>{feature?.text}</span>
             </motion.li>
           ))}
         </ul>
         <CustomButton
           text="Get Started"
           className={`btn-block ${
-            tier.popular ? "btn-primary" : "btn-outline"
+            tier?.popular ? "btn-primary" : "btn-outline"
           }`}
           onClick={() => {}}
         />

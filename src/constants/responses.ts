@@ -394,3 +394,129 @@ export const singleAnalysisResponse = {
     title: "Internship Selection",
   },
 };
+
+export const pricingResponse = {
+  success: true,
+  message: "Pricing tiers fetched successfully",
+  data: [
+    {
+      id: 2,
+      name: "Basic",
+      price: "Free",
+      period: "",
+      description: "Perfect for casual users and first-time job seekers",
+      notes: "Unused credits do not roll over",
+      popular: false,
+      features: [
+        {
+          id: 19,
+          text: "5 resume analyses per month",
+        },
+        {
+          id: 20,
+          text: "Top up extra analyses anytime ($0.99/credit)",
+        },
+        {
+          id: 21,
+          text: "Upload up to 3 resumes at once",
+        },
+        {
+          id: 22,
+          text: "Dashboard to manage resumes & track progress",
+        },
+        {
+          id: 23,
+          text: "Short-form AI feedback",
+        },
+        {
+          id: 24,
+          text: "Email support",
+        },
+      ],
+    },
+    {
+      id: 3,
+      name: "Pro",
+      price: "$9.99",
+      period: "/month",
+      description:
+        "Best for active job seekers aiming to optimize their resumes",
+      notes: "Most popular plan for serious job seekers",
+      popular: true,
+      features: [
+        {
+          id: 25,
+          text: "Everything in Basic",
+        },
+        {
+          id: 26,
+          text: "50 resume analyses per month",
+        },
+        {
+          id: 27,
+          text: "Upload up to 20 resumes at once",
+        },
+        {
+          id: 28,
+          text: "Detailed AI feedback with ATS optimization tips",
+        },
+        {
+          id: 29,
+          text: "Ad-free experience",
+        },
+        {
+          id: 30,
+          text: "Priority email support",
+        },
+      ],
+    },
+    {
+      id: 4,
+      name: "Enterprise",
+      price: "$19.99",
+      period: "/month",
+      description:
+        "For professionals, career changers, or those managing multiple profiles",
+      notes: "Great for coaches, recruiters, or agencies",
+      popular: false,
+      features: [
+        {
+          id: 31,
+          text: "Everything in Pro",
+        },
+        {
+          id: 32,
+          text: "100 resume analyses per month",
+        },
+        {
+          id: 33,
+          text: "Premium AI feedback with custom scoring",
+        },
+        {
+          id: 34,
+          text: "Upload up to 50 resumes at once",
+        },
+        {
+          id: 35,
+          text: "AI-powered resume rewriting suggestions",
+        },
+        {
+          id: 36,
+          text: "LinkedIn profile review & optimization tips",
+        },
+        {
+          id: 37,
+          text: "PDF export of feedback reports",
+        },
+        {
+          id: 38,
+          text: "Multi-profile/team support",
+        },
+        {
+          id: 39,
+          text: "24/7 priority email support",
+        },
+      ],
+    },
+  ],
+};

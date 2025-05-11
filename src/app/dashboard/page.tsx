@@ -12,7 +12,7 @@ const mockData = {
   credits: {
     available: 5,
     totalAnalyses: 25,
-    pricePerResume: 0.1,
+    pricePerResume: 0.5,
   },
   analyses: [
     {
