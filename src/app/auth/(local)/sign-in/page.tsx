@@ -10,18 +10,16 @@ import authService from "@/services/AuthService";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   clearLocalStorage,
-  clearValueFromLocalStorage,
-  getValueFromLocalStorage,
   setValueToLocalStorage,
 } from "@/utils/localStorage";
 import { useResponseHandler } from "@/hooks/useResponseHandler";
-import {
-  CUSTOM_SEARCH_PARAMS,
-  DASHBOARD_PAGE_URLS,
-  REDIRECT_PAGE_URLS,
-} from "@/constants/pageUrls";
+import { DASHBOARD_PAGE_URLS, REDIRECT_PAGE_URLS } from "@/constants/pageUrls";
 import { setAuthCookie } from "@/utils/cookieStorage";
-import { LOCAL_STORAGE_KEYS } from "@/constants/shared";
+import { LOCAL_STORAGE_KEYS, SESSION_STORAGE_KEYS } from "@/constants/shared";
+import {
+  clearSessionStorageValue,
+  getSessionStorageValue,
+} from "@/utils/sessionStorage";
 ///////////////////////////////////////////////////////////////
 
 const LoginPage = () => {
@@ -41,18 +39,16 @@ const LoginPage = () => {
       setAuthCookie(response.access);
       handleSuccess(response, "Login successful");
 
-      // if redirect available, redirect to the page, otherwise redirect to the dashboard
-      const redirectValue = getValueFromLocalStorage(
-        LOCAL_STORAGE_KEYS.REDIRECT_KEY
+      //? if redirect available, redirect to the page, otherwise redirect to the dashboard
+      const redirectValue = getSessionStorageValue(
+        SESSION_STORAGE_KEYS.REDIRECT_KEY
       );
       if (redirectValue) {
+        clearSessionStorageValue(SESSION_STORAGE_KEYS.REDIRECT_KEY);
         router.push(REDIRECT_PAGE_URLS[redirectValue]);
       } else {
         router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
       }
-
-      // clear the redirect key from local storage
-      clearValueFromLocalStorage(LOCAL_STORAGE_KEYS.REDIRECT_KEY);
     } catch (error: any) {
       handleError(error.response.data, "Login failed");
       clearLocalStorage();

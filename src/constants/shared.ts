@@ -2,6 +2,9 @@ export const LOCAL_STORAGE_KEYS = {
   SELECTED_THEME: "selected-theme",
   PROMO_BANNER_CLOSED: "promo-banner-closed",
   IS_LOGGED_IN: "is-logged-in",
+};
+
+export const SESSION_STORAGE_KEYS = {
   REDIRECT_KEY: "redirect",
 };
 

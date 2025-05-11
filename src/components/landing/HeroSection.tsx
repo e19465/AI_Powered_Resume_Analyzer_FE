@@ -9,11 +9,23 @@ import {
   REDIRECT_KEYS,
   TOOL_PAGE_URLS,
 } from "@/constants/pageUrls";
-import { LOCAL_STORAGE_KEYS, SLOGAN } from "@/constants/shared";
+import {
+  LOCAL_STORAGE_KEYS,
+  SESSION_STORAGE_KEYS,
+  SLOGAN,
+} from "@/constants/shared";
 import HeroBackground from "./sub_components/HeroBackground";
 import Image from "next/image";
-import { isUserLoggedIn, setValueToLocalStorage } from "@/utils/localStorage";
+import {
+  clearValueFromLocalStorage,
+  isUserLoggedIn,
+  setValueToLocalStorage,
+} from "@/utils/localStorage";
 import { useState, useEffect } from "react";
+import {
+  clearSessionStorageValue,
+  setSessionStorageValue,
+} from "@/utils/sessionStorage";
 ///////////////////////////////////////////////////////////////
 
 const HeroSection = () => {
@@ -86,8 +98,8 @@ const HeroSection = () => {
               <ProgressLink
                 onClick={() => {
                   if (!isSignedIn) {
-                    setValueToLocalStorage(
-                      LOCAL_STORAGE_KEYS.REDIRECT_KEY,
+                    setSessionStorageValue(
+                      SESSION_STORAGE_KEYS.REDIRECT_KEY,
                       REDIRECT_KEYS.RESUME_ANALYZER
                     );
                   }
