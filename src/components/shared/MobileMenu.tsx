@@ -20,7 +20,7 @@ import {
   TOOL_PAGE_URLS,
 } from "@/constants/pageUrls";
 import { AnimatePresence } from "framer-motion";
-import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Menu, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
 import ThemeChange from "./ThemeChange";

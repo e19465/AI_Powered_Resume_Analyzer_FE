@@ -28,7 +28,8 @@ const ContactUsPage = () => {
       await sharedService.sendContactEmail(formData);
       setSubmitStatus("success");
       setFormData({ email: "", reason: "", description: "" });
-    } catch (error) {
+    } catch (error: any) {
+      console.log("Error sending contact email:", error);
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);

@@ -154,7 +154,7 @@ const testimonials = [
 const TestimonialsSection = () => {
   const returnTestimonials = () => {
     return testimonials.map((testimonial, index) => (
-      <TestimonialsCard key={index} testimonial={testimonial} index={index} />
+      <TestimonialsCard key={index} testimonial={testimonial} />
     ));
   };
 

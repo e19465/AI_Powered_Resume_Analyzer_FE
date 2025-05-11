@@ -1,11 +1,6 @@
 "use client";
 
-import React, {
-  useEffect,
-  useState,
-  useOptimistic,
-  startTransition,
-} from "react";
+import React, { useEffect, useState, useOptimistic } from "react";
 import AnalysisDashboardCard from "@/components/dashboard/analysis/AnalysisDashboardCard";
 import EmptyAnalysisCard from "@/components/dashboard/analysis/EmptyAnalysisCard";
 import { motion } from "framer-motion";
@@ -28,7 +23,11 @@ type Analysis = {
 ///////////////////////////////////////////////////////////////
 
 const PreviousAnalysesPage = () => {
-  const titles = ["Fetching Grouped Results", "Hold on tight", "Almost there"];
+  const titles = [
+    "Fetching Grouped Results",
+    "Hold on tight",
+    "Almost there...",
+  ];
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const [groupedResults, setGroupedResults] = useState<Analysis[] | []>([]);
@@ -51,6 +50,7 @@ const PreviousAnalysesPage = () => {
         const response = await resumeAnalyzerService.getAnalyzerGroupResults();
         setGroupedResults(response?.data);
       } catch (error: any) {
+        console.log("Error fetching grouped results:", error);
         setIsError(true);
       } finally {
         setIsLoading(false);

@@ -16,8 +16,28 @@ const LoadingAnimated = ({ titles, heading }: LoadingAnimatedProps) => {
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
 
   useEffect(() => {
+    if (titles.length === 0) return;
+
+    let index = 0;
+    let goingForward = true;
+
     const interval = setInterval(() => {
-      setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
+      if (titles.length <= 2) {
+        // For 1 or 2 titles, just loop normally
+        setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
+      } else if (index < titles.length - 2) {
+        index += 1;
+        setCurrentTitleIndex(index);
+      } else {
+        // Flip between last two titles
+        if (goingForward) {
+          index = titles.length - 1;
+        } else {
+          index = titles.length - 2;
+        }
+        goingForward = !goingForward;
+        setCurrentTitleIndex(index);
+      }
     }, 2500);
 
     return () => clearInterval(interval);

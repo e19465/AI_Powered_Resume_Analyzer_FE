@@ -9,8 +9,6 @@ import { toast } from "react-toastify";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
 import authService from "@/services/AuthService";
 import { useResponseHandler } from "@/hooks/useResponseHandler";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle } from "lucide-react";
 import SuccessAlert from "@/components/shared/SuccessAlert";
 ///////////////////////////////////////////////////////////////
 

@@ -59,7 +59,7 @@ interface JobDescription {
 ///////////////////////////////////////////////////////////////
 
 const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
-  const titles = ["Fetching Analysis", "Hold on tight", "Almost there"];
+  const titles = ["Fetching Analysis", "Hold on tight", "Almost there..."];
   const router = useRouter();
   const resolvedParams = use(params);
   const { analysis_uuid } = resolvedParams;
@@ -95,13 +95,14 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
         setAnalysisResults(response?.data?.results);
         setAnalysisTitle(response?.data?.title);
       } catch (error: any) {
+        console.log("Error fetching analysis results:", error);
         setIsFetchingAnalysisError(true);
       } finally {
         setIsFetchingAnalysis(false);
       }
     };
     fetchAnalysisResults();
-  }, []);
+  }, [analysis_uuid]);
 
   const handleDeleteSingleAnalysis = () => {
     if (!resultToDeleteId) return;

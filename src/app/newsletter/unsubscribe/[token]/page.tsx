@@ -29,12 +29,11 @@ const UnsubscribePage = ({ params }: UnsubscribePageProps) => {
     "Processing unsubscription",
     "Almost complete",
     "Wait for a moment",
-    "Almost done",
     "Hold on tight",
     "Just one more step",
     "Please wait",
     "Finalizing setup",
-    "Processing",
+    "Almost Done...",
   ];
 
   useEffect(() => {

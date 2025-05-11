@@ -11,12 +11,11 @@ interface TestimonialsCardProps {
     content: string;
     avatar: React.ReactNode;
   };
-  index: number;
 }
 
 ///////////////////////////////////////////////////////////////
 
-const TestimonialsCard = ({ testimonial, index }: TestimonialsCardProps) => {
+const TestimonialsCard = ({ testimonial }: TestimonialsCardProps) => {
   return (
     <motion.div
       whileHover={{

@@ -24,13 +24,14 @@ const GoogleAuthPage = () => {
       };
       googleAuth();
     }
-  }, []);
+  }, [socialAuthenticate]);
 
   const titles = [
     "Initializing Google Authentication",
     "Authenticating",
     "Verifying",
     "Authorizing",
+    "Almost Done...",
   ];
 
   return (
