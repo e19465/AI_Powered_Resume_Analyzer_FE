@@ -1,10 +1,15 @@
 "use client";
+
 import { AlertCircle, Gem } from "lucide-react";
 import { MIN_CREDITS } from "@/constants/shared";
 import CustomButton from "@/components/shared/CustomButton";
+///////////////////////////////////////////////////////////////
+
 interface UpgradePromptCardProps {
   currentCredits: number;
 }
+
+///////////////////////////////////////////////////////////////
 
 const UpgradePromptCard: React.FC<UpgradePromptCardProps> = ({
   currentCredits,
@@ -12,12 +17,12 @@ const UpgradePromptCard: React.FC<UpgradePromptCardProps> = ({
   if (currentCredits > MIN_CREDITS) return null;
 
   return (
-    <div className="bg-warning/10 border border-warning/30 shadow-lg mb-8 p-4 rounded-lg flex justify-between items-center">
-      <div className="flex items-center gap-2">
+    <div className="bg-warning/10 border border-warning/30 shadow-lg mb-8 p-4 rounded-lg flex  flex-col md:flex-row justify-between items-center gap-4">
+      <div className="flex flex-col md:flex-row items-center gap-2">
         <AlertCircle className="h-6 w-6" />
-        <div>
+        <div className="text-center md:text-left text-sm">
           <h3 className="font-bold">Low on Credits!</h3>
-          <div className="text-sm">
+          <div className="">
             You have {currentCredits} credits remaining. Consider upgrading your
             plan to continue analyzing resumes.
           </div>

@@ -10,6 +10,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
+///////////////////////////////////////////////////////////////
 
 interface Resume {
   id: string;
@@ -29,6 +30,8 @@ interface Analysis {
 interface RecentAnalysesTableProps {
   analyses: Analysis[];
 }
+
+///////////////////////////////////////////////////////////////
 
 const RecentAnalysesTable: React.FC<RecentAnalysesTableProps> = ({
   analyses,

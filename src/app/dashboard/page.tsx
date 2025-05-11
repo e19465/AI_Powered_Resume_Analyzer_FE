@@ -2,7 +2,7 @@
 
 import DashboardPageContainer from "@/components/dashboard/DashboardPageContainer";
 import DashboardHeader from "@/components/dashboard/dashboard/DashboardHeader";
-import CreditSummaryCard from "@/components/dashboard/dashboard/CreditSummaryCard";
+import CreditSummarySection from "@/components/dashboard/dashboard/CreditSummarySection";
 import RecentAnalysesTable from "@/components/dashboard/dashboard/RecentAnalysesTable";
 import UpgradePromptCard from "@/components/dashboard/dashboard/UpgradePromptCard";
 import React from "react";
@@ -61,7 +61,7 @@ const DashboardPage = () => {
 
         <UpgradePromptCard currentCredits={mockData.credits.available} />
 
-        <CreditSummaryCard
+        <CreditSummarySection
           availableCredits={mockData.credits.available}
           totalAnalyses={mockData.credits.totalAnalyses}
           pricePerResume={mockData.credits.pricePerResume}
