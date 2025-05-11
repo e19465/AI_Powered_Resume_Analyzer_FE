@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Trash2, Eye } from "lucide-react";
-import { formatDateString } from "@/utils/shared";
+import { formatDateString, truncateWords } from "@/utils/shared";
 import Image from "next/image";
 import { ProgressLink } from "../../nprogress/NProgressHandler";
 import { startTransition, useState } from "react";
@@ -80,10 +80,9 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
   return (
     <>
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        whileHover={{ y: -5 }}
         className="card bg-base-100 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border border-primary/20"
       >
         <div className="relative group">
@@ -114,17 +113,7 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
               className="card-title text-sm text-primary font-semibold"
               title={title}
             >
-              {(() => {
-                const words = title.split(" ");
-                if (words.length <= 1) return words[0];
-                const firstWord = words[0];
-                const secondWord = words[1];
-                const halfSecondWord = secondWord.slice(
-                  0,
-                  Math.floor(secondWord.length / 2)
-                );
-                return `${firstWord} ${halfSecondWord}...`;
-              })()}
+              {truncateWords(title, 2)}
             </h3>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <ProgressLink

@@ -38,6 +38,7 @@ const SubscribePage = ({ params }: SubscribePageProps) => {
     "Please wait",
     "Finalizing setup",
     "Processing",
+    "Almost Done...",
   ];
 
   useEffect(() => {
@@ -60,7 +61,7 @@ const SubscribePage = ({ params }: SubscribePageProps) => {
     };
 
     subscribe();
-  }, [resolvedParams, token]);
+  }, [resolvedParams, token, email]);
 
   return (
     <div className="h-screen w-full overflow-y-auto overflow-x-hidden">

@@ -75,3 +75,25 @@ export const getRedirectUrl = (
     return null;
   }
 };
+
+/**
+ * Truncates a text string to a specified number of words.
+ *
+ * This function takes a text string and a word limit, then returns the truncated
+ * version of the text if it exceeds the limit. The truncated text is marked
+ * with an ellipsis (...).
+ *
+ * @param {string} text - The text string to truncate.
+ * @param {number} wordLimit - The maximum number of words allowed in the text.
+ * @returns {string} The truncated text, or the original text if it does not exceed the limit.
+ *
+ * @example
+ * const truncatedText = truncateWords("This is a long text that needs to be truncated", 5);
+ * console.log(truncatedText); // "This is a long text..." , 5 words
+ */
+export const truncateWords = (text: string, wordLimit: number) => {
+  const words = text.trim().split(/\s+/);
+  return words.length > wordLimit
+    ? words.slice(0, wordLimit).join(" ") + "..."
+    : text;
+};

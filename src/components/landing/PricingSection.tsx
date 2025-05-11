@@ -2,51 +2,45 @@
 
 import { motion } from "framer-motion";
 import PricingCard from "./sub_components/PricingCard";
+import pricingService from "@/services/PricingService";
+import { useState, useEffect } from "react";
+import Spinner from "../shared/Spinner";
 
-const pricingTiers = [
-  {
-    name: "Basic",
-    price: "Free",
-    description: "Perfect for trying out our service",
-    features: [
-      "Basic feedback and suggestions",
-      "Standard formatting check",
-      "Email support",
-    ],
-    popular: false,
-  },
-  {
-    name: "Pro",
-    price: "$5.99",
-    period: "/month",
-    description: "Best for active job seekers",
-    features: [
-      "20 resume analyses per month",
-      "Advanced AI feedback",
-      "ATS optimization",
-      "Priority email support",
-      "Resume templates",
-    ],
-    popular: true,
-  },
-  {
-    name: "Enterprise",
-    price: "$9.99",
-    period: "/month",
-    description: "For professionals and teams",
-    features: [
-      "Unlimited resume analyses",
-      "Premium AI feedback",
-      "Custom ATS optimization",
-      "24/7 priority support",
-      "Team collaboration",
-      "API access",
-    ],
-    popular: false,
-  },
-];
+interface Feature {
+  id: number;
+  text: string;
+}
+
+interface PricingTier {
+  id: number;
+  name: string;
+  price: string;
+  period: string;
+  description: string;
+  notes: string;
+  popular: boolean;
+  features: Feature[];
+}
 
 const PricingSection = () => {
+  const [pricingTiers, setPricingTiers] = useState<PricingTier[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPricingTiers = async () => {
+      try {
+        setLoading(true);
+        const response = await pricingService.getAllPricing();
+        setPricingTiers(response?.data);
+      } catch (error: any) {
+        console.log("Error fetching pricing tiers:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPricingTiers();
+  }, []);
+
   const title = "Simple, Transparent Pricing";
   const subtitle = "Choose the plan that's right for you";
   return (
@@ -63,11 +57,15 @@ const PricingSection = () => {
           <p className="text-lg text-base-content/70">{subtitle}</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {pricingTiers.map((tier, index) => (
-            <PricingCard key={index} tier={tier} index={index} />
-          ))}
-        </div>
+        {loading ? (
+          <Spinner />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {pricingTiers?.map((tier, index) => (
+              <PricingCard key={index} tier={tier} index={index} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

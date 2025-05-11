@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, Power, ChevronDown, FileText } from "lucide-react";
+import { LayoutDashboard, Power } from "lucide-react";
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 

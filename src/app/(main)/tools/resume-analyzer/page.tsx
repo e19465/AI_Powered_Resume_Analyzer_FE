@@ -6,7 +6,7 @@ import UploadArea from "@/components/analyzer/UploadArea";
 import JobDescriptionTextarea from "@/components/analyzer/JobDescriptionTextarea";
 import TitleInput from "@/components/analyzer/TitleInput";
 import AnalyzerResults from "@/components/analyzer/AnalyzerResults";
-import { FileSearch, Loader2, Sparkles, RotateCcw } from "lucide-react";
+import { FileSearch, Sparkles, RotateCcw } from "lucide-react";
 import LoadingAnimated from "@/components/animated/LoadingAnimated";
 import AnimatedContainer from "@/components/animated/AnimatedContainer";
 import { SLOGAN } from "@/constants/shared";
@@ -119,29 +119,8 @@ const ResumeAnalyzerPage = () => {
     "Preparing Final Report",
     "Finalizing Resume Analysis",
     "Securing Your Data",
+    "Preparing Final Results",
     "Almost Done...",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
-    "Preparing Final Results",
   ];
 
   return (

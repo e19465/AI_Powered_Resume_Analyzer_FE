@@ -24,6 +24,28 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
     "success" | "error" | null
   >(null);
 
+  useEffect(() => {
+    const activateAccount = async () => {
+      try {
+        setLoading(true);
+        if (!uid || !token) {
+          setActivationStatus("error");
+          setLoading(false);
+          return;
+        }
+        await authService.activateAccount({ uid, token });
+        setActivationStatus("success");
+      } catch (error) {
+        console.error("Activation error:", error);
+        setActivationStatus("error");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    activateAccount();
+  }, [resolvedParams, uid, token]);
+
   const titles = [
     "Initializing account activation",
     "Verifying credentials",
@@ -49,29 +71,8 @@ const ActivateAccountPage = ({ params }: ActivateAccountPageProps) => {
     "Cleaning temporary files",
     "Securing final handshake",
     "Completing activation",
+    "Almost Done...",
   ];
-
-  useEffect(() => {
-    const activateAccount = async () => {
-      try {
-        setLoading(true);
-        if (!uid || !token) {
-          setActivationStatus("error");
-          setLoading(false);
-          return;
-        }
-        await authService.activateAccount({ uid, token });
-        setActivationStatus("success");
-      } catch (error) {
-        console.error("Activation error:", error);
-        setActivationStatus("error");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    activateAccount();
-  }, [resolvedParams, uid, token]);
 
   return (
     <div className="h-screen w-full overflow-y-auto overflow-x-hidden">

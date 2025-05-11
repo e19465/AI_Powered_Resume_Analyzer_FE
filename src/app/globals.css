@@ -3,3 +3,16 @@
 @plugin "daisyui" {
   themes: all;
 }
+
+@theme {
+  --animate-scroll: scroll 200s linear infinite;
+  --animate-scroll-paused: paused;
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
