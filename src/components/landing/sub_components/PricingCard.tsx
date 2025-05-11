@@ -70,7 +70,7 @@ const PricingCard = ({ tier, index }: PricingCardProps) => {
               className="flex items-center gap-2"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, delay: feature?.id * 0.1 }}
+              transition={{ duration: 0.3, delay: feature?.id * 0.01 }}
               viewport={{ once: false }}
             >
               <Check className="w-5 h-5 text-primary" />
