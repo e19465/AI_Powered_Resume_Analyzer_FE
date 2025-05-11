@@ -1,6 +1,7 @@
 "use client";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Gem } from "lucide-react";
 import { MIN_CREDITS } from "@/constants/shared";
+import CustomButton from "@/components/shared/CustomButton";
 interface UpgradePromptCardProps {
   currentCredits: number;
 }
@@ -23,7 +24,12 @@ const UpgradePromptCard: React.FC<UpgradePromptCardProps> = ({
         </div>
       </div>
       <div className="flex-none">
-        <button className="btn btn-sm btn-primary">Upgrade Now</button>
+        <CustomButton
+          text="Upgrade Now"
+          className="btn btn-sm btn-primary"
+          onClick={() => {}}
+          icon={<Gem size={16} />}
+        />
       </div>
     </div>
   );
