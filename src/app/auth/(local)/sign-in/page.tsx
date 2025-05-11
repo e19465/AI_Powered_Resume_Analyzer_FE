@@ -7,15 +7,21 @@ import AuthEmailField from "@/components/auth/AuthEmailField";
 import AuthFormSubmitButton from "@/components/auth/AuthFormSubmitButton";
 import AuthFormContainer from "@/components/auth/AuthFormContainer";
 import authService from "@/services/AuthService";
-import { useRouter } from "next/navigation";
-import { setLoggedIn, clearLocalStorage } from "@/utils/localStorage";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  clearLocalStorage,
+  setValueToLocalStorage,
+} from "@/utils/localStorage";
 import { useResponseHandler } from "@/hooks/useResponseHandler";
 import { DASHBOARD_PAGE_URLS } from "@/constants/pageUrls";
 import { setAuthCookie } from "@/utils/cookieStorage";
+import { LOCAL_STORAGE_KEYS } from "@/constants/shared";
+import { getRedirectUrl } from "@/utils/shared";
 ///////////////////////////////////////////////////////////////
 
 const LoginPage = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { handleError, handleSuccess } = useResponseHandler();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
@@ -26,10 +32,17 @@ const LoginPage = () => {
     try {
       setLoading(true);
       const response = await authService.login({ email, password });
-      setLoggedIn();
+      setValueToLocalStorage(LOCAL_STORAGE_KEYS.IS_LOGGED_IN, "true");
       setAuthCookie(response.access);
       handleSuccess(response, "Login successful");
-      router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
+
+      //? if redirect available, redirect to the page, otherwise redirect to the dashboard
+      const redirectUrl = getRedirectUrl(searchParams);
+      if (redirectUrl) {
+        router.push(redirectUrl);
+      } else {
+        router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
+      }
     } catch (error: any) {
       handleError(error.response.data, "Login failed");
       clearLocalStorage();

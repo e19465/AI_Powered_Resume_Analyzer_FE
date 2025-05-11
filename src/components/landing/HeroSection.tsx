@@ -4,21 +4,13 @@ import { SHARED_IMAGE_LINKS } from "@/constants/imageLinks";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { ProgressLink } from "../nprogress/NProgressHandler";
-import { AUTH_PAGE_URLS, TOOL_PAGE_URLS } from "@/constants/pageUrls";
+import { TOOL_PAGE_URLS } from "@/constants/pageUrls";
 import { SLOGAN } from "@/constants/shared";
 import HeroBackground from "./sub_components/HeroBackground";
 import Image from "next/image";
-import { isUserLoggedIn } from "@/utils/localStorage";
-import { useState, useEffect } from "react";
 ///////////////////////////////////////////////////////////////
 
 const HeroSection = () => {
-  const [isSignedIn, setIsSignedIn] = useState(false);
-
-  useEffect(() => {
-    setIsSignedIn(isUserLoggedIn());
-  }, []);
-
   const title = "AI-Powered Resume Analysis";
   const description =
     "Elevate your resume with AI-powered analysis. Get instant feedback on your CV's effectiveness, optimize it for job applications, and help recruiters find the perfect match for their positions.";
@@ -79,14 +71,7 @@ const HeroSection = () => {
 
             {/* CTA Button */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <ProgressLink
-                href={
-                  isSignedIn
-                    ? TOOL_PAGE_URLS.RESUME_ANALYZER
-                    : AUTH_PAGE_URLS.SIGN_IN
-                }
-                className=""
-              >
+              <ProgressLink href={TOOL_PAGE_URLS.RESUME_ANALYZER} className="">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}

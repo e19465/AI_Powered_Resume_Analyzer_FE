@@ -22,6 +22,16 @@ export const getSessionStorageValue = (key: string) => {
 };
 
 /**
+ * Clears a value from session storage by key
+ * @param {string} key - The key to clear the value for
+ */
+export const clearSessionStorageValue = (key: string) => {
+  if (typeof window !== "undefined" && window.sessionStorage) {
+    sessionStorage.removeItem(key);
+  }
+};
+
+/**
  * Clears all data from session storage
  */
 export const clearSessionStorage = () => {

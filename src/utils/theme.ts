@@ -1,14 +1,20 @@
-import { AppSettings } from "@/constants/shared";
-import { getSelectedTheme, setSelectedTheme } from "@/utils/localStorage";
+import { AppSettings, LOCAL_STORAGE_KEYS } from "@/constants/shared";
+import {
+  setValueToLocalStorage,
+  getValueFromLocalStorage,
+} from "@/utils/localStorage";
 ///////////////////////////////////////////////////////////////
 
 /**
- * Gets the current theme setting for the application
+ * Gets the theme for the application
  * @returns {string} The currently selected theme or default theme if none is set
  */
 export function getTheme(): string {
   if (typeof window !== "undefined" && typeof localStorage !== "undefined") {
-    return getSelectedTheme() || AppSettings.DEFAULT_THEME;
+    return (
+      getValueFromLocalStorage(LOCAL_STORAGE_KEYS.SELECTED_THEME) ||
+      AppSettings.DEFAULT_THEME
+    );
   }
   return AppSettings.DEFAULT_THEME;
 }
@@ -19,6 +25,6 @@ export function getTheme(): string {
  */
 export function setTheme(theme: string): void {
   if (typeof window !== "undefined" && typeof localStorage !== "undefined") {
-    setSelectedTheme(theme);
+    setValueToLocalStorage(LOCAL_STORAGE_KEYS.SELECTED_THEME, theme);
   }
 }

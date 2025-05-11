@@ -29,3 +29,12 @@ export const DASHBOARD_PAGE_URLS = {
 export const TOOL_PAGE_URLS = {
   RESUME_ANALYZER: "/tools/resume-analyzer",
 };
+
+//? For redirecting purposes
+export const CUSTOM_SEARCH_PARAMS = {
+  REDIRECT: "redirect",
+};
+
+export const REDIRECT_PAGE_URLS = {
+  RESUME_ANALYZER: TOOL_PAGE_URLS.RESUME_ANALYZER,
+};

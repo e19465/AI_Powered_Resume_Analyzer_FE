@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { getCookie } from "cookies-next";
 import { NextRequest } from "next/server";
 import { COOKIE_KEYS } from "./constants/shared";
-import { AUTH_PAGE_URLS, COMMON_PAGE_URLS } from "./constants/pageUrls";
+import {
+  AUTH_PAGE_URLS,
+  COMMON_PAGE_URLS,
+  CUSTOM_SEARCH_PARAMS,
+} from "./constants/pageUrls";
 
 const adminStartPath = "/admin";
 const authStartPath = "/auth";
@@ -33,22 +37,25 @@ const decodeJWTPayload = (token: string): JWTPayload | null => {
 export async function middleware(req: NextRequest) {
   const token = await getCookie(COOKIE_KEYS.TOKEN, { req });
   const url = req.nextUrl.clone();
+  const pathname = url.pathname;
 
-  if (token && isAfterLoggedInRestrictedRoute(url.pathname)) {
+  if (token && isAfterLoggedInRestrictedRoute(pathname)) {
     return NextResponse.redirect(new URL(COMMON_PAGE_URLS.HOME, req.url));
   }
 
   if (!token) {
-    if (isAfterLoggedInRestrictedRoute(url.pathname)) {
+    if (isAfterLoggedInRestrictedRoute(pathname)) {
       return NextResponse.next(); // allow /auth/* for guests
     }
-    return NextResponse.redirect(new URL(AUTH_PAGE_URLS.SIGN_IN, req.url));
+    const signInUrl = new URL(AUTH_PAGE_URLS.SIGN_IN, req.url);
+    signInUrl.searchParams.set(CUSTOM_SEARCH_PARAMS.REDIRECT, pathname);
+    return NextResponse.redirect(signInUrl);
   }
 
   const payloadObject = decodeJWTPayload(token);
   const role = payloadObject?.role;
 
-  if (isAdminOnlyRoute(url.pathname) && role !== "admin") {
+  if (isAdminOnlyRoute(pathname) && role !== "admin") {
     url.pathname = "/not-found";
     return NextResponse.redirect(url);
   }

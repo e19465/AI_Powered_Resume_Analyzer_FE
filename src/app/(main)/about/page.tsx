@@ -13,7 +13,7 @@ import SitePageContainer from "@/components/site/SitePageContainer";
 
 const education = [
   {
-    institution: "University of Peradeniya",
+    institution: "University of Peradeniya, Sri Lanka",
     degree: "Bachelor of Science (Hons) in Computer Engineering",
     image: COMPANY_LOGO_LINKS.PERADENIYA_UNIVERSITY,
     icon: <GraduationCap className="w-8 h-8" />,
@@ -24,15 +24,15 @@ const education = [
 const workExperience = [
   {
     company: "Xoftify",
-    position: "Full Stack Software Developer",
-    description: "Full Stack Software Developer",
+    position: "Full Stack Software Engineer",
+    description: "Full Stack Software Engineer",
     link: "https://xoftify.com",
     image: COMPANY_LOGO_LINKS.XOFTIFY,
   },
   {
     company: "Geveo Australasia",
-    position: "Full Stack Software | Blockchain Developer",
-    description: "Full Stack Software and Blockchain Developer",
+    position: "Full Stack Software | Blockchain Engineer",
+    description: "Full Stack Software and Blockchain Engineer",
     link: "https://geveo.com",
     image: COMPANY_LOGO_LINKS.GEEVEO,
   },

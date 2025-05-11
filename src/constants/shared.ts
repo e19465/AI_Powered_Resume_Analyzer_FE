@@ -4,6 +4,10 @@ export const LOCAL_STORAGE_KEYS = {
   IS_LOGGED_IN: "is-logged-in",
 };
 
+export const SESSION_STORAGE_KEYS = {
+  REDIRECT_KEY: "redirect",
+};
+
 export const COOKIE_KEYS = {
   ACCESS_TOKEN: "access",
   REFRESH_TOKEN: "refresh",
