@@ -13,13 +13,10 @@ import {
   setValueToLocalStorage,
 } from "@/utils/localStorage";
 import { useResponseHandler } from "@/hooks/useResponseHandler";
-import { DASHBOARD_PAGE_URLS, REDIRECT_PAGE_URLS } from "@/constants/pageUrls";
+import { DASHBOARD_PAGE_URLS } from "@/constants/pageUrls";
 import { setAuthCookie } from "@/utils/cookieStorage";
-import { LOCAL_STORAGE_KEYS, SESSION_STORAGE_KEYS } from "@/constants/shared";
-import {
-  clearSessionStorageValue,
-  getSessionStorageValue,
-} from "@/utils/sessionStorage";
+import { LOCAL_STORAGE_KEYS } from "@/constants/shared";
+import { getRedirectUrl } from "@/utils/shared";
 ///////////////////////////////////////////////////////////////
 
 const LoginPage = () => {
@@ -40,12 +37,9 @@ const LoginPage = () => {
       handleSuccess(response, "Login successful");
 
       //? if redirect available, redirect to the page, otherwise redirect to the dashboard
-      const redirectValue = getSessionStorageValue(
-        SESSION_STORAGE_KEYS.REDIRECT_KEY
-      );
-      if (redirectValue) {
-        clearSessionStorageValue(SESSION_STORAGE_KEYS.REDIRECT_KEY);
-        router.push(REDIRECT_PAGE_URLS[redirectValue]);
+      const redirectUrl = getRedirectUrl(searchParams);
+      if (redirectUrl) {
+        router.push(redirectUrl);
       } else {
         router.push(DASHBOARD_PAGE_URLS.DASHBOARD);
       }

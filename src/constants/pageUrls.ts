@@ -31,12 +31,10 @@ export const TOOL_PAGE_URLS = {
 };
 
 //? For redirecting purposes
-export const REDIRECT_KEYS = {
-  RESUME_ANALYZER: "resume-analyzer",
-};
 export const CUSTOM_SEARCH_PARAMS = {
   REDIRECT: "redirect",
 };
-export const REDIRECT_PAGE_URLS: Record<string, string> = {
-  [REDIRECT_KEYS.RESUME_ANALYZER]: TOOL_PAGE_URLS.RESUME_ANALYZER,
+
+export const REDIRECT_PAGE_URLS = {
+  RESUME_ANALYZER: TOOL_PAGE_URLS.RESUME_ANALYZER,
 };
