@@ -12,7 +12,7 @@ type AuthUsefullLinkProps = {
 
 const AuthUsefullLink = ({ href, text, question }: AuthUsefullLinkProps) => {
   return (
-    <div className="w-full flex items-center justify-center gap-1">
+    <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-1">
       <span className="text-sm text-base-content">{question}</span>
       <ProgressLink href={href} className="text-primary hover:underline">
         {text}

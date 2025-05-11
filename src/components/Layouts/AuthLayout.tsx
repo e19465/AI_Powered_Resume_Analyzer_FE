@@ -16,11 +16,11 @@ interface AuthLayoutProps {
 
 const AuthLayout = ({ children, imageUrl }: AuthLayoutProps) => {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-base-300">
-      <div className="absolute top-6 left-6">
+    <div className="min-h-screen p-4 w-full flex flex-col items-center justify-center bg-base-300">
+      <div className="w-full max-w-5xl flex items-center justify-center sm:justify-start px-4 mb-4">
         <ProgressLink
           href={COMMON_PAGE_URLS.HOME}
-          className="btn btn-info btn-sm gap-1 transition-all duration-300 hover:scale-105"
+          className="w-full sm:w-auto btn btn-info btn-sm gap-1 transition-all duration-300 hover:scale-105"
           title="Home"
         >
           <Home className="w-4 h-4" />
