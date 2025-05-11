@@ -9,23 +9,12 @@ import {
   REDIRECT_KEYS,
   TOOL_PAGE_URLS,
 } from "@/constants/pageUrls";
-import {
-  LOCAL_STORAGE_KEYS,
-  SESSION_STORAGE_KEYS,
-  SLOGAN,
-} from "@/constants/shared";
+import { SESSION_STORAGE_KEYS, SLOGAN } from "@/constants/shared";
 import HeroBackground from "./sub_components/HeroBackground";
 import Image from "next/image";
-import {
-  clearValueFromLocalStorage,
-  isUserLoggedIn,
-  setValueToLocalStorage,
-} from "@/utils/localStorage";
+import { isUserLoggedIn } from "@/utils/localStorage";
 import { useState, useEffect } from "react";
-import {
-  clearSessionStorageValue,
-  setSessionStorageValue,
-} from "@/utils/sessionStorage";
+import { setSessionStorageValue } from "@/utils/sessionStorage";
 ///////////////////////////////////////////////////////////////
 
 const HeroSection = () => {
