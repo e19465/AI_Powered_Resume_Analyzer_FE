@@ -32,8 +32,8 @@ const PricingSection = () => {
         setLoading(true);
         const response = await pricingService.getAllPricing();
         setPricingTiers(response?.data);
-      } catch (error) {
-        console.error("Error fetching pricing tiers:", error);
+      } catch (error: any) {
+        console.log("Error fetching pricing tiers:", error);
       } finally {
         setLoading(false);
       }
