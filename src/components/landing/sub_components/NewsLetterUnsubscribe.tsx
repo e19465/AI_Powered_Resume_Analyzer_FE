@@ -53,18 +53,8 @@ const UnsubscribeSection = ({ setActiveTab }: NewsLetterUnsubscribeProps) => {
           transition={{ duration: 0.5 }}
           viewport={{ once: false }}
         >
-          <motion.h2
-            className="text-4xl font-bold mb-4"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.2 }}
-          >
-            Unsubscribe
-          </motion.h2>
-          <motion.p
-            className="text-lg text-base-content/70 mb-8"
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.2 }}
-          >
+          <motion.h2 className="text-4xl font-bold mb-4">Unsubscribe</motion.h2>
+          <motion.p className="text-lg text-base-content/70 mb-8">
             Don&#39;t want to receive updates anymore? Enter your email below to
             unsubscribe.
           </motion.p>
@@ -77,11 +67,7 @@ const UnsubscribeSection = ({ setActiveTab }: NewsLetterUnsubscribeProps) => {
             className="flex flex-col sm:flex-row gap-4"
             onSubmit={handleUnsubscribe}
           >
-            <motion.div
-              className="flex-1"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div className="flex-1">
               <input
                 type="email"
                 placeholder="Enter your email"
