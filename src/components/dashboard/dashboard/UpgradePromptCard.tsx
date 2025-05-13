@@ -6,15 +6,15 @@ import CustomButton from "@/components/shared/CustomButton";
 ///////////////////////////////////////////////////////////////
 
 interface UpgradePromptCardProps {
-  currentCredits: number;
+  availableCredits: number;
 }
 
 ///////////////////////////////////////////////////////////////
 
 const UpgradePromptCard: React.FC<UpgradePromptCardProps> = ({
-  currentCredits,
+  availableCredits,
 }) => {
-  if (currentCredits > MIN_CREDITS) return null;
+  if (availableCredits > MIN_CREDITS) return null;
 
   return (
     <div className="bg-warning/10 border border-warning/30 shadow-lg mb-8 p-4 rounded-lg flex  flex-col md:flex-row justify-between items-center gap-4">
@@ -23,8 +23,8 @@ const UpgradePromptCard: React.FC<UpgradePromptCardProps> = ({
         <div className="text-center md:text-left text-sm">
           <h3 className="font-bold">Low on Credits!</h3>
           <div className="">
-            You have {currentCredits} credits remaining. Consider upgrading your
-            plan to continue analyzing resumes.
+            You have {availableCredits} credits remaining. Consider upgrading
+            your plan to continue analyzing resumes.
           </div>
         </div>
       </div>

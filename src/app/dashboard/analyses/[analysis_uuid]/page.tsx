@@ -63,6 +63,7 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
   const router = useRouter();
   const resolvedParams = use(params);
   const { analysis_uuid } = resolvedParams;
+  console.log("analysis_uuid", analysis_uuid);
   const { handleError, handleSuccess } = useResponseHandler();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isDeleteAllModalOpen, setIsDeleteAllModalOpen] = useState(false);

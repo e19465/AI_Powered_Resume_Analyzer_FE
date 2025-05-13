@@ -26,6 +26,10 @@ export const DASHBOARD_PAGE_URLS = {
   ANALYSES: "/dashboard/analyses",
 };
 
+export const DYNAMIC_PAGE_URLS = {
+  SINGLE_ANALYSIS_DETAILS: DASHBOARD_PAGE_URLS.ANALYSES + "/:analysis_uuid",
+};
+
 export const TOOL_PAGE_URLS = {
   RESUME_ANALYZER: "/tools/resume-analyzer",
 };

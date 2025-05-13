@@ -30,7 +30,7 @@ class ResumeAnalyzerService {
         formData.append("resumes", file);
       });
       const response = await axiosInstance.post(
-        "/analyzer/analyze-resume/",
+        "/resume-analyzer/analyze-resume/",
         formData,
         {
           headers: {
@@ -51,7 +51,9 @@ class ResumeAnalyzerService {
    */
   async getAnalyzerGroupResults() {
     try {
-      const response = await axiosInstance.get("/analyzer/group-results/");
+      const response = await axiosInstance.get(
+        "/resume-analyzer/group-results/"
+      );
       return response.data;
     } catch (err) {
       throw err;
@@ -67,7 +69,7 @@ class ResumeAnalyzerService {
   async deleteAnalyzerGroupByGroupId(analysisGroupId: string) {
     try {
       const response = await axiosInstance.delete(
-        `/analyzer/delete-analysis-group/${analysisGroupId}/`
+        `/resume-analyzer/delete-analysis-group/${analysisGroupId}/`
       );
       return response.data;
     } catch (err) {
@@ -83,7 +85,7 @@ class ResumeAnalyzerService {
   async deleteAllAnalyzerResults() {
     try {
       const response = await axiosInstance.delete(
-        "/analyzer/delete-all-analysis-results/"
+        "/resume-analyzer/delete-all-analysis-results/"
       );
       return response.data;
     } catch (err) {
@@ -100,7 +102,7 @@ class ResumeAnalyzerService {
   async deleteAnalysisById(analysisId: number) {
     try {
       const response = await axiosInstance.delete(
-        `/analyzer/delete-analysis-result/${analysisId}/`
+        `/resume-analyzer/delete-analysis-result/${analysisId}/`
       );
       return response.data;
     } catch (err) {
@@ -116,8 +118,26 @@ class ResumeAnalyzerService {
    */
   async getSingleAnalysisResult(analysisId: string) {
     try {
+      console.log("analysisId inside service", analysisId);
       const response = await axiosInstance.get(
-        `/analyzer/get-analysis/${analysisId}/`
+        `/resume-analyzer/get-analysis/${analysisId}/`
+      );
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Retrieves recent resume analysis results
+   * @returns {Promise<any>} Response data containing recent resume analysis results
+   * @throws {Error} If fetching recent results fails
+   */
+  async getRecentResumeAnalysResults() {
+    try {
+      const limit = 5;
+      const response = await axiosInstance.get(
+        `/resume-analyzer/recent-resume-analyses/?limit=${limit}`
       );
       return response.data;
     } catch (err) {

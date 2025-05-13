@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Trophy,
@@ -10,34 +10,38 @@ import {
   Copy,
   Check,
 } from "lucide-react";
+import resumeAnalyzerService from "@/services/ResumeAnalyzerService";
+import Spinner from "@/components/shared/Spinner";
+import ErrorState from "@/components/shared/ErrorState";
+import { ProgressLink } from "@/components/nprogress/NProgressHandler";
+import { getDynamicPageUrl } from "@/utils/shared";
+import { DYNAMIC_PAGE_URLS, TOOL_PAGE_URLS } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 interface Resume {
   id: string;
-  name: string;
-  fileUrl: string;
+  original_filename: string;
+  file: string;
   score: number;
-  isBestMatch: boolean;
+  is_best_match: boolean;
 }
 
 interface Analysis {
   id: string;
+  analysis: string;
   title: string;
-  date: string;
+  analysis_date: string;
   resumes: Resume[];
-}
-
-interface RecentAnalysesTableProps {
-  analyses: Analysis[];
 }
 
 ///////////////////////////////////////////////////////////////
 
-const RecentAnalysesTable: React.FC<RecentAnalysesTableProps> = ({
-  analyses,
-}) => {
+const RecentAnalysesTable = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedResumeId, setCopiedResumeId] = useState<string | null>(null);
+  const [analyses, setAnalyses] = useState<Analysis[]>([]);
+  const [isAnalysesLoading, setIsAnalysesLoading] = useState<boolean>(false);
+  const [isAnalysesError, setIsAnalysesError] = useState<boolean>(false);
 
   const copyToClipboard = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -51,120 +55,175 @@ const RecentAnalysesTable: React.FC<RecentAnalysesTableProps> = ({
     setExpandedId(expandedId === id ? null : id);
   };
 
+  useEffect(() => {
+    const fetchAnalyses = async () => {
+      try {
+        setIsAnalysesLoading(true);
+        const response =
+          await resumeAnalyzerService.getRecentResumeAnalysResults();
+        setAnalyses(response?.data);
+      } catch (err: any) {
+        setIsAnalysesError(true);
+        console.log("Error fetching analyses", err);
+      } finally {
+        setIsAnalysesLoading(false);
+      }
+    };
+    fetchAnalyses();
+  }, []);
+
   return (
     <div className="overflow-x-auto bg-primary/5 rounded-lg">
-      <table className="table w-full">
-        <thead>
-          <tr>
-            <th>Analysis</th>
-            <th>Date</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {analyses.map((analysis) => (
-            <React.Fragment key={analysis.id}>
-              <tr className="hover:bg-base-200">
-                <td>
-                  <button
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => toggleExpand(analysis.id)}
-                  >
-                    {analysis.title}
-                    {expandedId === analysis.id ? (
-                      <ChevronUp className="ml-2 h-4 w-4" />
-                    ) : (
-                      <ChevronDown className="ml-2 h-4 w-4" />
+      {isAnalysesLoading && !isAnalysesError ? (
+        <Spinner />
+      ) : !isAnalysesLoading && isAnalysesError ? (
+        <ErrorState />
+      ) : (
+        <table className="table w-full">
+          <thead>
+            <tr>
+              <th>Analysis</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          {analyses?.length > 0 ? (
+            <tbody>
+              {analyses?.map((analysis) => (
+                <React.Fragment key={analysis.id}>
+                  <tr className="hover:bg-base-200">
+                    <td>
+                      <button
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => toggleExpand(analysis.id)}
+                      >
+                        {analysis.title}
+                        {expandedId === analysis.id ? (
+                          <ChevronUp className="ml-2 h-4 w-4" />
+                        ) : (
+                          <ChevronDown className="ml-2 h-4 w-4" />
+                        )}
+                      </button>
+                    </td>
+                    <td>{analysis?.analysis_date}</td>
+                    <td>
+                      <ProgressLink
+                        className="btn btn-ghost btn-sm"
+                        href={getDynamicPageUrl(
+                          analysis?.analysis,
+                          DYNAMIC_PAGE_URLS.SINGLE_ANALYSIS_DETAILS
+                        )}
+                        target="_blank"
+                      >
+                        <span className="text-primary">View</span>
+
+                        <ExternalLink className="h-4 w-4" />
+                      </ProgressLink>
+                    </td>
+                  </tr>
+                  <AnimatePresence>
+                    {expandedId === analysis?.id && (
+                      <motion.tr
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <td colSpan={3} className="p-0">
+                          <div className="overflow-x-auto">
+                            <table className="table w-full">
+                              <thead>
+                                <tr>
+                                  <th>Resume Name</th>
+                                  <th>File</th>
+                                  <th>Score</th>
+                                  <th>Best Match</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {analysis?.resumes?.map((resume) => (
+                                  <tr key={resume?.id}>
+                                    <td>{resume?.original_filename}</td>
+                                    <td>
+                                      <div className="flex items-center gap-2">
+                                        <a
+                                          href={resume?.file}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center text-primary font-semibold hover:text-accent/80 transition-all duration-300 ease-in-out"
+                                        >
+                                          <span className="mr-1">
+                                            View Resume
+                                          </span>
+                                          <ExternalLink className="h-4 w-4 text-primary transition-transform transform hover:translate-x-1" />
+                                        </a>
+                                        <button
+                                          className="btn btn-ghost btn-xs"
+                                          onClick={() =>
+                                            copyToClipboard(
+                                              resume?.file,
+                                              resume?.id
+                                            )
+                                          }
+                                        >
+                                          {copiedResumeId === resume?.id ? (
+                                            <Check className="h-3 w-3 text-success" />
+                                          ) : (
+                                            <Copy className="h-3 w-3" />
+                                          )}
+                                        </button>
+                                      </div>
+                                    </td>
+                                    <td>
+                                      <div className="badge badge-primary">
+                                        {resume?.score}%
+                                      </div>
+                                    </td>
+                                    <td>
+                                      {resume?.is_best_match ? (
+                                        <div className="flex items-center gap-1 text-yellow-500">
+                                          <Trophy className="h-4 w-4" />
+                                          <span>Best Match</span>
+                                        </div>
+                                      ) : (
+                                        <span>-</span>
+                                      )}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </td>
+                      </motion.tr>
                     )}
-                  </button>
-                </td>
-                <td>{analysis.date}</td>
-                <td>
-                  <button className="btn btn-ghost btn-sm">
-                    <span className="text-primary">View</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </button>
+                  </AnimatePresence>
+                </React.Fragment>
+              ))}
+            </tbody>
+          ) : (
+            <tbody>
+              <tr>
+                <td colSpan={3} className="text-center">
+                  No analyses found
                 </td>
               </tr>
-              <AnimatePresence>
-                {expandedId === analysis.id && (
-                  <motion.tr
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2 }}
+              <tr>
+                <td colSpan={3} className="text-center">
+                  <ProgressLink
+                    href={TOOL_PAGE_URLS.RESUME_ANALYZER}
+                    className="btn btn-primary flex items-center gap-2 text-base-100"
                   >
-                    <td colSpan={3} className="p-0">
-                      <div className="overflow-x-auto">
-                        <table className="table w-full">
-                          <thead>
-                            <tr>
-                              <th>Resume Name</th>
-                              <th>File</th>
-                              <th>Score</th>
-                              <th>Best Match</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {analysis.resumes.map((resume) => (
-                              <tr key={resume.id}>
-                                <td>{resume.name}</td>
-                                <td>
-                                  <div className="flex items-center gap-2">
-                                    <a
-                                      href={resume.fileUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center text-primary font-semibold hover:text-accent/80 transition-all duration-300 ease-in-out"
-                                    >
-                                      <span className="mr-1">View Resume</span>
-                                      <ExternalLink className="h-4 w-4 text-primary transition-transform transform hover:translate-x-1" />
-                                    </a>
-                                    <button
-                                      className="btn btn-ghost btn-xs"
-                                      onClick={() =>
-                                        copyToClipboard(
-                                          resume.fileUrl,
-                                          resume.id
-                                        )
-                                      }
-                                    >
-                                      {copiedResumeId === resume.id ? (
-                                        <Check className="h-3 w-3 text-success" />
-                                      ) : (
-                                        <Copy className="h-3 w-3" />
-                                      )}
-                                    </button>
-                                  </div>
-                                </td>
-                                <td>
-                                  <div className="badge badge-primary">
-                                    {resume.score}%
-                                  </div>
-                                </td>
-                                <td>
-                                  {resume.isBestMatch ? (
-                                    <div className="flex items-center gap-1 text-yellow-500">
-                                      <Trophy className="h-4 w-4" />
-                                      <span>Best Match</span>
-                                    </div>
-                                  ) : (
-                                    <span>-</span>
-                                  )}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    </td>
-                  </motion.tr>
-                )}
-              </AnimatePresence>
-            </React.Fragment>
-          ))}
-        </tbody>
-      </table>
+                    <span className="">Analyze a new resume</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </ProgressLink>
+                </td>
+              </tr>
+            </tbody>
+          )}
+        </table>
+      )}
     </div>
   );
 };
