@@ -51,18 +51,10 @@ const NewsLetterSubscribe = ({ setActiveTab }: NewsLetterSubscribeProps) => {
           transition={{ duration: 0.5 }}
           viewport={{ once: false }}
         >
-          <motion.h2
-            className="text-4xl font-bold mb-4"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.2 }}
-          >
+          <motion.h2 className="text-4xl font-bold mb-4">
             Stay Updated
           </motion.h2>
-          <motion.p
-            className="text-lg text-base-content/70 mb-8"
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.2 }}
-          >
+          <motion.p className="text-lg text-base-content/70 mb-8">
             Subscribe to our newsletter for the latest tips and updates
           </motion.p>
 
@@ -74,11 +66,7 @@ const NewsLetterSubscribe = ({ setActiveTab }: NewsLetterSubscribeProps) => {
             className="flex flex-col sm:flex-row gap-4"
             onSubmit={handleSubmit}
           >
-            <motion.div
-              className="flex-1"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
-            >
+            <motion.div className="flex-1">
               <input
                 type="email"
                 placeholder="Enter your email"

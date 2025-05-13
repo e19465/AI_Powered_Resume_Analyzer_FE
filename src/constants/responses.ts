@@ -520,3 +520,43 @@ export const pricingResponse = {
     },
   ],
 };
+
+export const dashboardAnalysesMockData = [
+  {
+    id: "1",
+    analysis: "d7e0dcf4-b635-4964-b093-aae4ee6e5df1",
+    title: "Software Engineer Analysis",
+    analysis_date: "2024-03-20",
+    resumes: [
+      {
+        id: "r1",
+        original_filename: "John's Resume.pdf",
+        file: "https://example.com/resumes/john.pdf",
+        score: 95,
+        is_best_match: true,
+      },
+      {
+        id: "r2",
+        original_filename: "John's Resume v2.pdf",
+        file: "https://example.com/resumes/john-v2.pdf",
+        score: 88,
+        is_best_match: false,
+      },
+    ],
+  },
+  {
+    id: "2",
+    analysis: "d7e0dcf4-b635-4964-b093-aae4ee6e5df1",
+    title: "Product Manager Analysis",
+    analysis_date: "2024-03-19",
+    resumes: [
+      {
+        id: "r3",
+        original_filename: "PM Resume.pdf",
+        file: "https://example.com/resumes/pm.pdf",
+        score: 92,
+        is_best_match: true,
+      },
+    ],
+  },
+];

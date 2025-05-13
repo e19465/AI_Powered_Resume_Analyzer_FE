@@ -97,3 +97,21 @@ export const truncateWords = (text: string, wordLimit: number) => {
     ? words.slice(0, wordLimit).join(" ") + "..."
     : text;
 };
+
+/**
+ * Replaces a dynamic parameter in a URL with a given value.
+ *
+ * This function takes a value and a URL, then returns a new URL with the value
+ * replacing the dynamic parameter in the original URL.
+ *
+ * @param {number | string} value - The value to replace the dynamic parameter with.
+ * @param {string} url - The URL containing the dynamic parameter.
+ * @returns {string} A new URL with the dynamic parameter replaced by the given value.
+ *
+ * @example
+ * const dynamicUrl = getDynamicPageUrl(123, "/dashboard/analyses/:analysis_uuid");
+ * console.log(dynamicUrl); // "/dashboard/analyses/123"
+ */
+export const getDynamicPageUrl = (value: number | string, url: string) => {
+  return url.replace(/:([^/]+)/, value.toString());
+};

@@ -2,7 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Trash2, Eye } from "lucide-react";
-import { formatDateString, truncateWords } from "@/utils/shared";
+import {
+  formatDateString,
+  getDynamicPageUrl,
+  truncateWords,
+} from "@/utils/shared";
 import Image from "next/image";
 import { ProgressLink } from "../../nprogress/NProgressHandler";
 import { startTransition, useState } from "react";
@@ -10,6 +14,7 @@ import Modal from "../../shared/Modal";
 import CustomButton from "@/components/shared/CustomButton";
 import resumeAnalyzerService from "@/services/ResumeAnalyzerService";
 import { useResponseHandler } from "@/hooks/useResponseHandler";
+import { DYNAMIC_PAGE_URLS } from "@/constants/pageUrls";
 ///////////////////////////////////////////////////////////////
 
 type Analysis = {
@@ -117,7 +122,10 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
             </h3>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <ProgressLink
-                href={`/dashboard/analyses/${analysis_uuid}`}
+                href={getDynamicPageUrl(
+                  analysis_uuid,
+                  DYNAMIC_PAGE_URLS.SINGLE_ANALYSIS_DETAILS
+                )}
                 className="flex items-center gap-1"
               >
                 <Eye size={16} />
