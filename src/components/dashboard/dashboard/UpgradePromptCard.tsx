@@ -32,7 +32,9 @@ const UpgradePromptCard: React.FC<UpgradePromptCardProps> = ({
         <CustomButton
           text="Upgrade Now"
           className="btn btn-sm btn-primary"
-          onClick={() => {}}
+          onClick={() => {
+            alert("We will introduce this feature soon");
+          }}
           icon={<Gem size={16} />}
         />
       </div>

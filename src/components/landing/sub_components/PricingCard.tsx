@@ -1,8 +1,10 @@
 "use client";
 
 import CustomButton from "@/components/shared/CustomButton";
+import { TOOL_PAGE_URLS } from "@/constants/pageUrls";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { useRouter } from "next/navigation";
 ///////////////////////////////////////////////////////////////////////
 
 interface Feature {
@@ -29,6 +31,16 @@ interface PricingCardProps {
 ///////////////////////////////////////////////////////////////////////
 
 const PricingCard = ({ tier, index }: PricingCardProps) => {
+  const router = useRouter();
+  const handleGetStarted = (id: number, name: string) => {
+    if (name === "Basic") {
+      router.push(TOOL_PAGE_URLS.RESUME_ANALYZER);
+    } else if (name === "Pro") {
+      alert("We will introduce this feature soon");
+    } else if (name === "Enterprise") {
+      alert("We will introduce this feature soon");
+    }
+  };
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -83,7 +95,7 @@ const PricingCard = ({ tier, index }: PricingCardProps) => {
           className={`btn-block ${
             tier?.popular ? "btn-primary" : "btn-outline"
           }`}
-          onClick={() => {}}
+          onClick={() => handleGetStarted(tier?.id, tier?.name)}
         />
       </div>
     </motion.div>
