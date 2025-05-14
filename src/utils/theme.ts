@@ -51,7 +51,6 @@ export function getTheme(): string {
     ) {
       const seasonalTheme = SPECIAL_DATES_THEMES[todayKey];
       if (THEMES.includes(seasonalTheme)) {
-        setTheme(seasonalTheme);
         return seasonalTheme;
       }
     } else {
