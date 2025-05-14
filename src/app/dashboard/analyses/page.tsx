@@ -14,7 +14,7 @@ import ErrorState from "@/components/shared/ErrorState";
 // Define types for the response data
 type Analysis = {
   title: string;
-  analysis_uuid: string;
+  analysis: string;
   resume_count: number;
   avg_score: number;
   date: string;
@@ -38,7 +38,7 @@ const PreviousAnalysesPage = () => {
     (prev: Analysis[] | [], deletedAnalysisUuid: string) => {
       if (!prev) return [];
       return prev.filter(
-        (analysis) => analysis.analysis_uuid !== deletedAnalysisUuid
+        (analysis) => analysis.analysis !== deletedAnalysisUuid
       );
     }
   );
@@ -78,7 +78,7 @@ const PreviousAnalysesPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {optimisticResults?.map((analysis, index) => (
             <motion.div
-              key={analysis.analysis_uuid}
+              key={analysis.analysis}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
@@ -87,7 +87,7 @@ const PreviousAnalysesPage = () => {
                 title={analysis.title}
                 date={analysis.date}
                 score={analysis.avg_score}
-                analysis_uuid={analysis.analysis_uuid}
+                analysis_uuid={analysis.analysis}
                 setGroupedResults={setGroupedResults}
                 showOptimisticResults={showOptimisticResults}
               />

@@ -19,7 +19,7 @@ import { DYNAMIC_PAGE_URLS } from "@/constants/pageUrls";
 
 type Analysis = {
   title: string;
-  analysis_uuid: string;
+  analysis: string;
   resume_count: number;
   avg_score: number;
   date: string;
@@ -68,7 +68,7 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
         // If API call success, then remove actually
         setGroupedResults((prev) => {
           return prev?.filter(
-            (analysis) => analysis.analysis_uuid !== analysisToDelete
+            (analysis) => analysis.analysis !== analysisToDelete
           );
         });
       } catch (error: any) {
@@ -137,11 +137,9 @@ const AnalysisDashboardCard: React.FC<AnalysisDashboardCardProps> = ({
           <div className="flex items-center justify-between">
             <span className="text-sm">{formatDateString(date)}</span>
 
-            {score && (
-              <div className="badge badge-primary bg-primary/5 text-primary">
-                Score: {score}
-              </div>
-            )}
+            <div className="badge badge-primary bg-primary/5 text-primary">
+              Score: {score}
+            </div>
           </div>
         </div>
       </motion.div>

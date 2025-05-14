@@ -65,6 +65,7 @@ const ResumeAnalyzerPage = () => {
       const response = await resumeAnalyzerService.analyzeResume(request_data);
       setResults(response);
       handleSuccess(response, "Analyzing successfull");
+      setFiles([]);
     } catch (error: any) {
       handleError(error?.response?.data, "Analysis failed");
     } finally {

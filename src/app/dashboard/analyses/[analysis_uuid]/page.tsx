@@ -38,7 +38,6 @@ interface ResumeDetails {
 
 interface AnalysisResult {
   id: number;
-  resume: number;
   job_description: number;
   score: number;
   strengths: string[];
@@ -46,14 +45,7 @@ interface AnalysisResult {
   analysis_date: string;
   is_best_match: boolean;
   analysis: string;
-  resume_details: ResumeDetails;
-}
-
-interface JobDescription {
-  id: number;
-  user: number;
-  text: string;
-  uploaded_at: string;
+  resume: ResumeDetails;
 }
 
 ///////////////////////////////////////////////////////////////
@@ -63,18 +55,15 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
   const router = useRouter();
   const resolvedParams = use(params);
   const { analysis_uuid } = resolvedParams;
-  console.log("analysis_uuid", analysis_uuid);
   const { handleError, handleSuccess } = useResponseHandler();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isDeleteAllModalOpen, setIsDeleteAllModalOpen] = useState(false);
-  const [isFetchingAnalysis, setIsFetchingAnalysis] = useState(false);
+  const [isFetchingAnalysis, setIsFetchingAnalysis] = useState(true);
   const [isFetchingAnalysisError, setIsFetchingAnalysisError] = useState(false);
   const [isAllAnalysesDeleting, setIsAllAnalysesDeleting] = useState(false);
   const [resultToDeleteId, setResultToDeleteId] = useState<number | null>(null);
-  const [jobDescription, setJobDescription] = useState<JobDescription | null>(
-    null
-  );
-  const [analysisTitle, setAnalysisTitle] = useState<string | null>(null);
+  const [jobDescription, setJobDescription] = useState<string>("");
+  const [analysisTitle, setAnalysisTitle] = useState<string>("");
   const [analysisResults, setAnalysisResults] = useState<AnalysisResult[]>([]);
 
   const [optimisticResults, showOptimisticResults] = useOptimistic(
@@ -92,7 +81,7 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
         const response = await resumeAnalyzerService.getSingleAnalysisResult(
           analysis_uuid
         );
-        setJobDescription(response?.data?.job_description);
+        setJobDescription(response?.data?.results[0]?.job_description?.text);
         setAnalysisResults(response?.data?.results);
         setAnalysisTitle(response?.data?.title);
       } catch (error: any) {
@@ -104,6 +93,12 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
     };
     fetchAnalysisResults();
   }, [analysis_uuid]);
+
+  useEffect(() => {
+    if (analysisResults.length === 0 && !isFetchingAnalysis) {
+      router.push(DASHBOARD_PAGE_URLS.ANALYSES);
+    }
+  }, [analysisResults, isFetchingAnalysis]);
 
   const handleDeleteSingleAnalysis = () => {
     if (!resultToDeleteId) return;
@@ -123,11 +118,6 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
         setAnalysisResults((prev) =>
           prev.filter((analysis) => analysis.id !== resultToDeleteId)
         );
-        
-        // when no analysis results are left, redirect to the analyses pagess
-        if (analysisResults.length === 0) {
-          router.push(DASHBOARD_PAGE_URLS.ANALYSES);
-        }
       } catch (error: any) {
         handleError(error);
       }
@@ -183,13 +173,13 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
           </h1>
 
           {/* Top Section - Job Description */}
-          {jobDescription && <JobDescription text={jobDescription.text} />}
+          <JobDescription text={jobDescription} />
 
           {/* Middle Section - Results Grid */}
           <div className="space-y-6">
             <h2 className="text-2xl font-semibold">Analysis Results</h2>
 
-            {analysisResults.length === 0 ? (
+            {optimisticResults?.length === 0 ? (
               <EmptyState
                 heading="No Analysis Results Found"
                 message="It seems there are no analysis results available for this job description. You can try running a new analysis or check back later."
@@ -220,10 +210,9 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
                       />
                       <ResultCard
                         result={{
-                          resume_id: result.resume_details.id,
-                          original_filename:
-                            result.resume_details.original_filename,
-                          file_url: result.resume_details.file,
+                          resume_id: result.resume.id,
+                          original_filename: result.resume.original_filename,
+                          file_url: result.resume.file,
                           score: result.score,
                           strengths: result.strengths,
                           improvements: result.improvements,
