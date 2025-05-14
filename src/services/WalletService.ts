@@ -21,6 +21,21 @@ class WalletService {
       throw err;
     }
   }
+
+  /**
+   * Get the user's plan details
+   *
+   * @returns {Promise<number>} The user's plan details
+   * @throws {Error} If there is an error fetching the user's plan details
+   */
+  async getUserPlanDetails() {
+    try {
+      const response = await axiosInstance.get("/wallet/plans/user-plan/");
+      return response.data;
+    } catch (err) {
+      throw err;
+    }
+  }
 }
 
 /**
