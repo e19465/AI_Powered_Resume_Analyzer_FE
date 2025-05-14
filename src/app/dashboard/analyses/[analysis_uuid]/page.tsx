@@ -123,6 +123,11 @@ const SingleAnalysisPage = ({ params }: SingleAnalysisPageProps) => {
         setAnalysisResults((prev) =>
           prev.filter((analysis) => analysis.id !== resultToDeleteId)
         );
+        
+        // when no analysis results are left, redirect to the analyses pagess
+        if (analysisResults.length === 0) {
+          router.push(DASHBOARD_PAGE_URLS.ANALYSES);
+        }
       } catch (error: any) {
         handleError(error);
       }

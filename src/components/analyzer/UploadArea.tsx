@@ -85,7 +85,7 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
         onFilesChange([...files, ...validFiles.slice(0, remainingSlots)]);
       }
     },
-    [onFilesChange, files]
+    [onFilesChange, files, userPlanDetails]
   );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
