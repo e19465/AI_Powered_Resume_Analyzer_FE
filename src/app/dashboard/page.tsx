@@ -8,24 +8,16 @@ import UpgradePromptCard from "@/components/dashboard/dashboard/UpgradePromptCar
 import walletService from "@/services/WalletService";
 import { useEffect } from "react";
 import { useState } from "react";
-import ErrorState from "@/components/shared/ErrorState";
 import Spinner from "@/components/shared/Spinner";
-
-// Mock data - replace with actual data from your API
-// const mockData = {
-//   credits: {
-//     available: 5,
-//     totalAnalyses: 25,
-//     pricePerResume: 0.5,
-//   },
-
-// };
+///////////////////////////////////////////////////////////////
 
 interface WalletDetails {
   available_credits: number;
   resume_count: number;
   price_per_resume: number;
 }
+
+///////////////////////////////////////////////////////////////
 
 const DashboardPage = () => {
   const [walletDetails, setWalletDetails] = useState<WalletDetails | null>(
