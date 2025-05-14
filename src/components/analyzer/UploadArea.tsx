@@ -162,9 +162,7 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
                           {userPlanDetails.name}
                         </span>{" "}
                         plan. You can upload up to{" "}
-                        <span className="text-red-400">
-                          {userPlanDetails?.max_files}
-                        </span>{" "}
+                        <span className="">{userPlanDetails?.max_files}</span>{" "}
                         PDF, DOC, or DOCX files.{" "}
                         {userPlanDetails?.name !== PLAN_NAMES.ENTERPRISE && (
                           <span className="text-orange-500 font-semibold">
