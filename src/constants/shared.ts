@@ -17,6 +17,22 @@ export const COOKIE_KEYS = {
 
 export const AppSettings = {
   DEFAULT_THEME: "dark",
+  ENABLE_SEASONAL_THEMES: true,
+};
+
+// Define themes for specific dates (MM-DD)
+export const SPECIAL_DATES_THEMES: Record<string, string> = {
+  "01-01": "pastel", // New Year's Day – light and fresh start
+  "02-14": "valentine", // Valentine's Day
+  "03-17": "emerald", // St. Patrick's Day – green-themed
+  "04-22": "garden", // Earth Day – nature-inspired
+  "05-05": "fiesta", // Cinco de Mayo (approx.) – festive (closest: "lemonade" or "acid")
+  "06-21": "sunset", // Summer Solstice – warm, vibrant tones
+  "07-04": "retro", // Independence Day
+  "10-31": "halloween", // Halloween
+  "11-24": "autumn", // Thanksgiving (approximate)
+  "12-25": "winter", // Christmas
+  "12-31": "luxury", // New Year's Eve – glamorous vibe
 };
 
 export const PROMO_BANNER_DURATION = 30 * 60 * 1000; // 30 minutes in milliseconds
