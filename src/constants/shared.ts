@@ -91,3 +91,9 @@ export const SOCIAL_AUTH_PROVIDER_NAMES = {
 };
 
 export const MIN_CREDITS = 5;
+
+export const PLAN_NAMES = {
+  FREE: "FREE",
+  PRO: "PRO",
+  ENTERPRISE: "ENTERPRISE",
+};

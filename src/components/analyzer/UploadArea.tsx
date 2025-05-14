@@ -7,6 +7,7 @@ import FileListItem from "./FileListItem";
 import walletService from "@/services/WalletService";
 import Spinner from "../shared/Spinner";
 import ErrorState from "../shared/ErrorState";
+import { PLAN_NAMES } from "@/constants/shared";
 ///////////////////////////////////////////////////////////////
 
 const ACCEPTED_FILE_TYPES = {
@@ -156,9 +157,20 @@ const UploadArea: React.FC<UploadAreaProps> = ({ files, onFilesChange }) => {
                         or drag and drop
                       </p>
                       <p className="text-xs text-base-content/60">
-                        PDF, DOC, DOCX files. You are in {userPlanDetails.name}{" "}
-                        plan, only {userPlanDetails?.max_files} files allowed to
-                        upload
+                        You&apos;re on the{" "}
+                        <span className="text-emerald-400">
+                          {userPlanDetails.name}
+                        </span>{" "}
+                        plan. You can upload up to{" "}
+                        <span className="text-red-400">
+                          {userPlanDetails?.max_files}
+                        </span>{" "}
+                        PDF, DOC, or DOCX files.{" "}
+                        {userPlanDetails?.name !== PLAN_NAMES.ENTERPRISE && (
+                          <span className="text-orange-500 font-semibold">
+                            Upgrade your plan to increase this limit.
+                          </span>
+                        )}
                       </p>
                       {isMaxFilesReached() && (
                         <p className="text-xs text-error mt-1">

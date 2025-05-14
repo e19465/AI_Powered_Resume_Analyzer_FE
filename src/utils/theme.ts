@@ -42,8 +42,7 @@ export function setTheme(theme: string): void {
  * @returns {string} The theme name to use
  */
 export function getTheme(): string {
-  // const todayKey = getTodayKey();
-  const todayKey = "10-31";
+  const todayKey = getTodayKey();
 
   if (typeof window !== "undefined" && typeof localStorage !== "undefined") {
     if (
