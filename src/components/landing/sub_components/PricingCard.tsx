@@ -83,7 +83,7 @@ const PricingCard = ({ tier, index }: PricingCardProps) => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: feature?.id * 0.01 }}
-              viewport={{ once: false }}
+              viewport={{ once: true }}
             >
               <Check className="w-5 h-5 text-primary" />
               <span>{feature?.text}</span>
