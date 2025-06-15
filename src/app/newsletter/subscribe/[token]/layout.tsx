@@ -1,4 +1,6 @@
+import SuspenseContainer from "@/components/shared/SuspenseContainer";
 import { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Subscribe | Resume Analyzer",
@@ -9,5 +11,5 @@ export default function SubscribeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <Suspense fallback={<SuspenseContainer />}>{children}</Suspense>;
 }
